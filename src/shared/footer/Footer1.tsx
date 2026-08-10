@@ -30,17 +30,13 @@ const SOCIAL_LINKS = [
   { label: "Dribbble", href: "#" },
 ] as const;
 
-const NAV_LINKS = [
+const COLUMN_1_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-2" },
   { label: "Services", href: "/services-2" },
-  { label: "Portfolio", href: "/portfolio-3" },
-  { label: "Blogs", href: "/archive-2" },
-  { label: "Contact Us", href: "/contact-1" },
 ] as const;
 
-const SHOP_LINKS = [
-  { label: "Services", href: "/services-2" },
+const COLUMN_2_LINKS = [
   { label: "Portfolio", href: "/portfolio-3" },
   { label: "Blogs", href: "/archive-2" },
   { label: "Contact Us", href: "/contact-1" },
@@ -123,7 +119,7 @@ export default function Footer1() {
                 <span className="d-block fz-font-label neutral-0 opacity-50 text-uppercase mb-3">Navigation</span>
                 <div className="alt-footer-link-item col-6">
                   <ul>
-                    {NAV_LINKS.map(({ label, href }) => (
+                    {COLUMN_1_LINKS.map(({ label, href }) => (
                       <li key={label} className="mb-15">
                         <Link to={href}>{label}</Link>
                       </li>
@@ -132,7 +128,7 @@ export default function Footer1() {
                 </div>
                 <div className="alt-footer-link-item col-6">
                   <ul>
-                    {SHOP_LINKS.map(({ label, href }) => (
+                    {COLUMN_2_LINKS.map(({ label, href }) => (
                       <li key={label} className="mb-15">
                         <Link to={href}>{label}</Link>
                       </li>
