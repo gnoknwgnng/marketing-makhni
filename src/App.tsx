@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/next"
 import MainLayout from "@/layouts/MainLayout";
 import Home1Page from "@/pages/Home1Page";
 import About2Page from "@/pages/About2Page";
