@@ -118,7 +118,7 @@ export default function Section1() {
                             ))}
                         </div>
                         <h6 className="fw-500 fz-font-lg text-lg-end mt-3 mb-0">
-                            Contact@marketingmakhni.com / (212) 555-7398
+                            Contact@marketingmakhni.com / +91 98017 91695 / +91 96546 57306
                         </h6>
                     </div>
                     <div className="col-12">

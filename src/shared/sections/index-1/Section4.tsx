@@ -42,7 +42,7 @@ export default function Section4() {
                                     {ARROW_SVG}
                                 </i>
                             </span>
-                            <span className="fs-font-md fw-500 text-decoration-underline">Since 2012</span>
+                            <span className="fs-font-md fw-500 text-decoration-underline">Since 2023</span>
                         </div>
                     </div>
                     <div className="col-xxl-4 col-lg-4 col-xl-4 mb-40">

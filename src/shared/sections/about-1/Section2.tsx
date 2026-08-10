@@ -113,7 +113,7 @@ export default function Section2() {
                                 <div className="alt-portfolio-btn">
                                     <div className="content">
                                         <span className="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label">
-                                            Since 2012
+                                            Since 2023
                                         </span>
                                         <h2 className="fw-400 fz-font-3xl text-white mb-0 mt-20">
                                             Artificial intelligence and Big Data expert

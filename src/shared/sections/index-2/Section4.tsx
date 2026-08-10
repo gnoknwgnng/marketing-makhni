@@ -71,7 +71,7 @@ export default function Section4({ className }: Section4Props) {
                                     </i>
                                 </span>
                                 <span className="fs-font-md fw-500 text-decoration-underline">
-                                    © Since 2012
+                                    © Since 2023
                                 </span>
                             </div>
                         </div>

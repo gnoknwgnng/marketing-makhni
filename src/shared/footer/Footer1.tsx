@@ -83,90 +83,95 @@ export default function Footer1() {
                     </RevealText>
                   </h4>
                   <p className="mb-0">
-                    205 North Michigan Avenue, Suite 810 <br />
-                    Chicago, 60601, USA
+                    Second Floor, A-61, B-4, Spring Meadows Business Park, <br />
+                    SupremeWork Co-working Space, Sector 63, Noida, <br />
+                    Uttar Pradesh 201309 India
                   </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-xxl-4 col-lg-6 col-md-8 ms-lg-auto text-lg-end">
-              <div className="at-footer-title-wrap">
-                <h6 className="text-white">(212) 555-7398</h6>
-                <h4 className="text-white text-decoration-underline text-nowrap" style={{ fontSize: 'clamp(14px, 2vw, 24px)' }}>
-                  <a href="mailto:Contact@marketingmakhni.com" className="text-white text-decoration-underline">
-                    Contact@marketingmakhni.com
-                  </a>
-                </h4>
-                <div className="at-footer-widget at-footer-link pt-50">
-                  <div className="at-hero-social justify-content-lg-end">
-                    {SOCIAL_LINKS.map(({ label, href }) => (
-                      <a key={label} href={href} onClick={(e) => href === "#" && e.preventDefault()}>
-                        {label}
-                        {SOCIAL_ARROW}
-                      </a>
-                    ))}
-                  </div>
-                </div>
               </div>
             </div>
           </div>
-
-          <div className="at-about pt-100 pb-60 p-relative">
-            <div className="row align-items-end g-5">
-              <div className="col-xxl-3 col-lg-4 col-md-6">
-                <div className="at-footer-widget alt-footer-link-item-wrap row">
-                  <span className="d-block fz-font-label neutral-0 opacity-50 text-uppercase mb-3">Navigation</span>
-                  <div className="alt-footer-link-item col-6">
-                    <ul>
-                      {NAV_LINKS.map(({ label, href }) => (
-                        <li key={label} className="mb-15">
-                          <Link to={href}>{label}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="alt-footer-link-item col-6">
-                    <ul>
-                      {SHOP_LINKS.map(({ label, href }) => (
-                        <li key={label} className="mb-15">
-                          <Link to={href}>{label}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div className="col-xxl-9 col-lg-8 col-12 text-lg-end">
-                <h1 className="fz-160 common-white mb-0 text-scale-anim">
-                  Marketing Makhni<sup className="fz-80 fw-400">®</sup>
-                </h1>
-              </div>
-            </div>
-          </div>
-
-          <div className="at-footer-copyright-area at-about-border pt-40 pb-40">
-            <div className="row align-items-center g-3">
-              <div className="col-lg-2">
-                <div className="at-footer-copyright-wrap text">
-                  <span className="at-footer-copyright">Marketing Makhni © 2026 </span>
-                </div>
-              </div>
-              <div className="col-lg-8">
-                <ul className="d-flex flex-wrap gap-lg-4 gap-3 ps-3">
-                  {FOOTER_SERVICES.map((label) => (
-                    <li key={label}>
-                      <FooterServiceTag label={label} />
-                    </li>
+          <div className="col-xxl-4 col-lg-6 col-md-8 ms-lg-auto text-lg-end">
+            <div className="at-footer-title-wrap">
+              <h6 className="text-white">
+                <a href="tel:+919801791695" className="text-white text-decoration-none">+91 98017 91695</a>
+                {" / "}
+                <a href="tel:+919654657306" className="text-white text-decoration-none">+91 96546 57306</a>
+              </h6>
+              <h4 className="text-white text-decoration-underline text-nowrap" style={{ fontSize: 'clamp(14px, 2vw, 24px)' }}>
+                <a href="mailto:Contact@marketingmakhni.com" className="text-white text-decoration-underline">
+                  Contact@marketingmakhni.com
+                </a>
+              </h4>
+              <div className="at-footer-widget at-footer-link pt-50">
+                <div className="at-hero-social justify-content-lg-end">
+                  {SOCIAL_LINKS.map(({ label, href }) => (
+                    <a key={label} href={href} onClick={(e) => href === "#" && e.preventDefault()}>
+                      {label}
+                      {SOCIAL_ARROW}
+                    </a>
                   ))}
-                </ul>
-              </div>
-              <div className="col-lg-2">
-                <div className="at-footer-copyright-wrap text-lg-end">
-                  <span className="at-footer-copyright">[ Since 2012 ]</span>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="at-about pt-100 pb-60 p-relative">
+          <div className="row align-items-end g-5">
+            <div className="col-xxl-3 col-lg-4 col-md-6">
+              <div className="at-footer-widget alt-footer-link-item-wrap row">
+                <span className="d-block fz-font-label neutral-0 opacity-50 text-uppercase mb-3">Navigation</span>
+                <div className="alt-footer-link-item col-6">
+                  <ul>
+                    {NAV_LINKS.map(({ label, href }) => (
+                      <li key={label} className="mb-15">
+                        <Link to={href}>{label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="alt-footer-link-item col-6">
+                  <ul>
+                    {SHOP_LINKS.map(({ label, href }) => (
+                      <li key={label} className="mb-15">
+                        <Link to={href}>{label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div className="col-xxl-9 col-lg-8 col-12 text-lg-end">
+              <h1 className="fz-160 common-white mb-0 text-scale-anim">
+                Marketing Makhni<sup className="fz-80 fw-400">®</sup>
+              </h1>
+            </div>
+          </div>
+        </div>
+
+        <div className="at-footer-copyright-area at-about-border pt-40 pb-40">
+          <div className="row align-items-center g-3">
+            <div className="col-lg-2">
+              <div className="at-footer-copyright-wrap text">
+                <span className="at-footer-copyright">Marketing Makhni © 2026 </span>
+              </div>
+            </div>
+            <div className="col-lg-8">
+              <ul className="d-flex flex-wrap gap-lg-4 gap-3 ps-3">
+                {FOOTER_SERVICES.map((label) => (
+                  <li key={label}>
+                    <FooterServiceTag label={label} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="col-lg-2">
+              <div className="at-footer-copyright-wrap text-lg-end">
+                <span className="at-footer-copyright">[ Since 2023 ]</span>
+              </div>
+            </div>
+          </div>
+        </div>
         </div>
       </div>
       <div className="bg-neutral-0 pt-10" />

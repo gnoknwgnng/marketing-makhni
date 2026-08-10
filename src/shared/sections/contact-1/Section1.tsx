@@ -146,48 +146,29 @@ export default function Section1() {
                                 </RevealText>
                             </h2>
                             <div className="at-about-content d-flex flex-md-row flex-column justify-content-between gap-4 pt-40">
-                                <div className="d-flex gap-4 w-lg-50">
+                                <div className="d-flex gap-4 w-100">
                                     <div className="icon">
                                         {OFFICE_ICON_1}
                                     </div>
                                     <div>
-                                        <h6 className="fw-600">Ofice</h6>
+                                        <h6 className="fw-600">Office</h6>
                                         <span className="fz-font-md neutral-500">
-                                            205 North Michigan Avenue, Suite 810
+                                            Second Floor, A-61, B-4, Spring Meadows Business Park,
                                             <br className="d-block" />
-                                            Chicago, 60601, USA
+                                            SupremeWork Co-working Space, Sector 63, Noida,
+                                            <br className="d-block" />
+                                            Uttar Pradesh 201309 India
                                             <br className="d-block" />
                                             Phone:{" "}
                                             <span className="neutral-900">
-                                                <a href="tel:+1234567890">+1234567890</a>
+                                                <a href="tel:+919801791695">+91 98017 91695</a>
+                                                {" / "}
+                                                <a href="tel:+919654657306">+91 96546 57306</a>
                                             </span>
                                             <br className="d-block" />
                                             Email:{" "}
                                             <span className="neutral-900">
                                                 <a href="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</a>
-                                            </span>
-                                        </span>
-                                    </div>
-                                </div>
-                                <div className="d-flex gap-4 w-lg-50">
-                                    <div className="icon">
-                                        {OFFICE_ICON_2}
-                                    </div>
-                                    <div>
-                                        <h6 className="fw-600">Studio</h6>
-                                        <span className="fz-font-md neutral-500">
-                                            245 Fifth Avenue, Suite 1800
-                                            <br className="d-block" />
-                                            New York, NY 10016, USA
-                                            <br className="d-block" />
-                                            Phone:{" "}
-                                            <span className="neutral-900">
-                                                <a href="tel:+2125557398">+2125557398</a>
-                                            </span>
-                                            <br className="d-block" />
-                                            Email:{" "}
-                                            <span className="neutral-900">
-                                                <a href="mailto:sale@orisa.com">sale@orisa.com</a>
                                             </span>
                                         </span>
                                     </div>

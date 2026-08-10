@@ -163,8 +163,12 @@ export default function Section2() {
                         <div className="d-flex flex-md-row flex-column gap-md-5 gap-3 align-items-md-end justify-content-md-between">
                             <div>
                                 <h6 className="fw-600">
-                                    <Link to="tel:+2125557398" className="text-decoration-none">
-                                        +212 - 555-7398
+                                    <Link to="tel:+919801791695" className="text-decoration-none">
+                                        +91 98017 91695
+                                    </Link>
+                                    {" / "}
+                                    <Link to="tel:+919654657306" className="text-decoration-none">
+                                        +91 96546 57306
                                     </Link>
                                 </h6>
                                 <h4 className="mb-0 fw-medium text-decoration-underline">
@@ -173,8 +177,8 @@ export default function Section2() {
                             </div>
                             <h6 className="fw-600">
                                 <Link to="#" className="text-decoration-none fz-font-lg fw-500">
-                                    205 North Michigan Avenue, <br />
-                                    Suite 810, Chicago, 60601, USA
+                                    Second Floor, A-61, B-4, Spring Meadows Business Park, <br />
+                                    SupremeWork Co-working Space, Sector 63, Noida, Uttar Pradesh 201309 India
                                 </Link>
                             </h6>
                         </div>

@@ -75,33 +75,22 @@ export default function Section9() {
                                             <h6 className="fw-600">We are here</h6>
                                             <div className="d-flex flex-md-row flex-column gap-md-5 gap-4">
                                                 <span className="fz-font-md neutral-500">
-                                                    205 North Michigan Avenue, Suite 810
+                                                    Second Floor, A-61, B-4, Spring Meadows Business Park,
                                                     <br className="d-block" />
-                                                    Chicago, 60601, USA
+                                                    SupremeWork Co-working Space, Sector 63, Noida,
+                                                    <br className="d-block" />
+                                                    Uttar Pradesh 201309 India
                                                     <br className="d-block" />
                                                     Phone:{" "}
                                                     <span className="neutral-900">
-                                                        <a href="tel:+1234567890">+1234567890</a>
+                                                        <a href="tel:+919801791695">+91 98017 91695</a>
+                                                        {" / "}
+                                                        <a href="tel:+919654657306">+91 96546 57306</a>
                                                     </span>
                                                     <br className="d-block" />
                                                     Email:{" "}
                                                     <span className="neutral-900">
                                                         <a href="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</a>
-                                                    </span>
-                                                </span>
-                                                <span className="fz-font-md neutral-500 ps-md-5">
-                                                    245 Fifth Avenue, Suite 1800
-                                                    <br className="d-block" />
-                                                    New York, NY 10016, USA
-                                                    <br className="d-block" />
-                                                    Phone:{" "}
-                                                    <span className="neutral-900">
-                                                        <a href="tel:+2125557398">+2125557398</a>
-                                                    </span>
-                                                    <br className="d-block" />
-                                                    Email:{" "}
-                                                    <span className="neutral-900">
-                                                        <a href="mailto:sale@orisa.com">sale@orisa.com</a>
                                                     </span>
                                                 </span>
                                             </div>

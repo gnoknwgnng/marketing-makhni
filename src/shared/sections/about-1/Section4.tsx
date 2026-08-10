@@ -114,23 +114,15 @@ const OFFICES = [
     {
         icon: OFFICE_ICON_1,
         title: "Office",
-        address: "205 North Michigan Avenue, Suite 810",
-        city: "Chicago, 60601, USA",
-        phone: "+1234567890",
-        phoneHref: "tel:+1234567890",
+        address: "Second Floor, A-61, B-4, Spring Meadows Business Park, SupremeWork Co-working Space, Sector 63,",
+        city: "Noida, Uttar Pradesh 201309 India",
+        phones: [
+            { label: "+91 98017 91695", href: "tel:+919801791695" },
+            { label: "+91 96546 57306", href: "tel:+919654657306" }
+        ],
         email: "Contact@marketingmakhni.com",
         emailHref: "mailto:Contact@marketingmakhni.com",
-    },
-    {
-        icon: OFFICE_ICON_2,
-        title: "Office",
-        address: "245 Fifth Avenue, Suite 1800",
-        city: "New York, NY 10016, USA",
-        phone: "+2125557398",
-        phoneHref: "tel:+2125557398",
-        email: "sale@orisa.com",
-        emailHref: "mailto:sale@orisa.com",
-    },
+    }
 ];
 
 export default function Section4({ classList = "" }: { classList?: string }) {
@@ -179,7 +171,12 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                                     <br className="d-block" />
                                                     Phone:{" "}
                                                     <span className="neutral-900">
-                                                        <Link to={office.phoneHref}>{office.phone}</Link>
+                                                        {office.phones.map((phone, idx) => (
+                                                            <span key={idx}>
+                                                                {idx > 0 && " / "}
+                                                                <Link to={phone.href}>{phone.label}</Link>
+                                                            </span>
+                                                        ))}
                                                     </span>
                                                     <br className="d-block" />
                                                     Email:{" "}
