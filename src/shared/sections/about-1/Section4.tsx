@@ -118,8 +118,8 @@ const OFFICES = [
         city: "Chicago, 60601, USA",
         phone: "+1234567890",
         phoneHref: "tel:+1234567890",
-        email: "hello@orisa.com",
-        emailHref: "mailto:hello@orisa.com",
+        email: "Contact@marketingmakhni.com",
+        emailHref: "mailto:Contact@marketingmakhni.com",
     },
     {
         icon: OFFICE_ICON_2,

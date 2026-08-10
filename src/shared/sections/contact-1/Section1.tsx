@@ -164,7 +164,7 @@ export default function Section1() {
                                             <br className="d-block" />
                                             Email:{" "}
                                             <span className="neutral-900">
-                                                <a href="mailto:hello@orisa.com">hello@orisa.com</a>
+                                                <a href="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</a>
                                             </span>
                                         </span>
                                     </div>

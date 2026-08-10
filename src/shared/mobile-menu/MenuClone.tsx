@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useMobileMenuCloneRefs } from "@/shared/mobile-menu/MobileMenuCloneContext";
 
 /**
@@ -7,6 +8,7 @@ import { useMobileMenuCloneRefs } from "@/shared/mobile-menu/MobileMenuCloneCont
  */
 export default function MenuClone() {
   const { menuSourceRef, offcanvasRootRef } = useMobileMenuCloneRefs();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const sourceUl = menuSourceRef.current;
@@ -91,10 +93,6 @@ export default function MenuClone() {
         else slideDown(sub);
       };
 
-      clone.querySelectorAll(".at-submenu").forEach((sub) => {
-        (sub as HTMLElement).style.display = "none";
-      });
-
       const handleToggle = (e: Event) => {
         e.preventDefault();
         const target = e.target as HTMLElement;
@@ -109,11 +107,35 @@ export default function MenuClone() {
         toggleSubmenu(li);
       };
 
+      clone.querySelectorAll(".at-submenu").forEach((sub) => {
+        (sub as HTMLElement).style.display = "none";
+      });
+
+      const handleLinkClick = (e: Event) => {
+        const target = e.target as HTMLElement;
+        const link = target.closest("a");
+        if (!link) return;
+        const href = link.getAttribute("href");
+        if (href && !href.startsWith("#") && !href.startsWith("mailto:") && !href.startsWith("tel:")) {
+          e.preventDefault();
+          navigate(href);
+          const closeButtons = document.querySelectorAll(".close-sidebar");
+          closeButtons.forEach((btn) => (btn as HTMLElement).click());
+        }
+      };
+
+      const allLinks = clone.querySelectorAll("a");
+      allLinks.forEach((link) => link.addEventListener("click", handleLinkClick));
+
       const targets = clone.querySelectorAll(
         "button.at-menu-close, ul > li.has-dropdown > a, li.has-dropdown ul li.menu-item-has-children > a",
       );
       targets.forEach((el) => el.addEventListener("click", handleToggle));
-      return () => targets.forEach((el) => el.removeEventListener("click", handleToggle));
+
+      return () => {
+        targets.forEach((el) => el.removeEventListener("click", handleToggle));
+        allLinks.forEach((link) => link.removeEventListener("click", handleLinkClick));
+      };
     };
 
     const cleanups: Array<() => void> = [];

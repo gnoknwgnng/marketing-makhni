@@ -89,12 +89,12 @@ export default function Footer1() {
                 </div>
               </div>
             </div>
-            <div className="col-xxl-3 col-lg-5 col-md-8 ms-lg-auto text-lg-end">
+            <div className="col-xxl-4 col-lg-6 col-md-8 ms-lg-auto text-lg-end">
               <div className="at-footer-title-wrap">
                 <h6 className="text-white">(212) 555-7398</h6>
-                <h4 className="text-white text-decoration-underline text-wrap">
-                  <a href="mailto:hello@orisa.com" className="text-white text-decoration-underline">
-                    hello@orisa.com
+                <h4 className="text-white text-decoration-underline text-nowrap" style={{ fontSize: 'clamp(14px, 2vw, 24px)' }}>
+                  <a href="mailto:Contact@marketingmakhni.com" className="text-white text-decoration-underline">
+                    Contact@marketingmakhni.com
                   </a>
                 </h4>
                 <div className="at-footer-widget at-footer-link pt-50">

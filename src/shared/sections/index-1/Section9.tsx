@@ -86,7 +86,7 @@ export default function Section9() {
                                                     <br className="d-block" />
                                                     Email:{" "}
                                                     <span className="neutral-900">
-                                                        <a href="mailto:hello@orisa.com">hello@orisa.com</a>
+                                                        <a href="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</a>
                                                     </span>
                                                 </span>
                                                 <span className="fz-font-md neutral-500 ps-md-5">
