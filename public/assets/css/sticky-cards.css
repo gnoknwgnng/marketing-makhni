@@ -72,3 +72,43 @@
         aspect-ratio: 4 / 5;
     }
 }
+
+/* ============================================================
+   Hero & White Button High-Contrast Styling
+   ============================================================ */
+.hero-btn-white,
+.at-btn.bg-white {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+}
+
+.hero-btn-white span,
+.hero-btn-white span span,
+.hero-btn-white i,
+.hero-btn-white svg,
+.at-btn.bg-white span,
+.at-btn.bg-white span span,
+.at-btn.bg-white i,
+.at-btn.bg-white svg {
+    color: #111111 !important;
+    fill: #111111 !important;
+}
+
+.hero-btn-white:hover,
+.at-btn.bg-white:hover {
+    background-color: #f2f2f2 !important;
+    color: #000000 !important;
+}
+
+.hero-btn-white:hover span,
+.hero-btn-white:hover span span,
+.hero-btn-white:hover i,
+.hero-btn-white:hover svg,
+.at-btn.bg-white:hover span,
+.at-btn.bg-white:hover span span,
+.at-btn.bg-white:hover i,
+.at-btn.bg-white:hover svg {
+    color: #000000 !important;
+    fill: #000000 !important;
+}
+

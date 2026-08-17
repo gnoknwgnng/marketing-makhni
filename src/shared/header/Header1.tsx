@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import MainMenu from "@/shared/MainMenu";
-import ThemeSwitcher from "@/shared/ThemeSwitcher";
 
 interface Header1Props {
   onOpenSearch: () => void;
@@ -55,9 +54,6 @@ export default function Header1({ onOpenSearch, onToggleSidebar, onOpenHamburger
                     />
                   </svg>
                 </button>
-                <div className="dark-light-mode text-white">
-                  <ThemeSwitcher />
-                </div>
                 <button type="button" className="at-menu-bar at-header-sidebar-btn text-white" onClick={onToggleSidebar}>
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                     <path

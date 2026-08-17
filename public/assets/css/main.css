@@ -36227,6 +36227,34 @@ input.footer-15__form-input:focus {
 .at-btn:hover {
   color: #FEFEFE;
 }
+.at-btn.bg-white,
+.at-btn.btn-white {
+  color: #111111 !important;
+  background-color: #ffffff !important;
+}
+.at-btn.bg-white:hover,
+.at-btn.btn-white:hover {
+  color: #000000 !important;
+  background-color: #f2f2f2 !important;
+}
+.at-btn.bg-white span span,
+.at-btn.btn-white span span,
+.at-btn.bg-white i,
+.at-btn.btn-white i,
+.at-btn.bg-white i svg,
+.at-btn.btn-white i svg {
+  color: #111111 !important;
+  fill: #111111 !important;
+}
+.at-btn.bg-white:hover span span,
+.at-btn.btn-white:hover span span,
+.at-btn.bg-white:hover i,
+.at-btn.btn-white:hover i,
+.at-btn.bg-white:hover i svg,
+.at-btn.btn-white:hover i svg {
+  color: #000000 !important;
+  fill: #000000 !important;
+}
 .at-btn:hover span span.text-1 {
   transform: translateY(-150%);
 }

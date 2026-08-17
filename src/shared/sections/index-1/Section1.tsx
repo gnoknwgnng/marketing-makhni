@@ -52,88 +52,8 @@ export default function Section1() {
                         style={{ width: "auto", height: "auto", alignSelf: "flex-end" }} loading="lazy" />
                 </div>
                 <div className="container p-relative">
-                    <div className="p-absolute bottom-100 start-0 ms-5 mb-100 d-none d-lg-block">
-                        <a
-                            href="mailto:Contact@marketingmakhni.com"
-                            className="at-hero-button at-btn bg-transparent p-relative"
-                        >
-                            <img
-                                src="/assets/imgs/icons/badge-1.svg"
-                                alt=""
-                                width={120}
-                                height={120} loading="lazy" />
-                            <span className="position-absolute top-50 start-50 translate-middle d-flex flex-column align-items-center justify-content-center">
-                                <i className="text-white">
-                                    <ArrowIcon />
-                                </i>
-                                <span className="mt-2">
-                                    <span className="fw-700 text-white">Let&apos;s Talk</span>
-                                </span>
-                            </span>
-                        </a>
-                    </div>
-                    <div className="row align-items-end">
-                        <div className="col-xxl-2 col-xl-2 col-lg-4 col-md-5">
-                            <div className="at-hero-video mb-30 at_fade_anim">
-                                <div className="rounded-3 overflow-hidden">
-                                    <video
-                                        className="img-cover"
-                                        autoPlay
-                                        muted
-                                        loop
-                                        playsInline
-                                        poster="/assets/imgs/pages/img-2.webp"
-                                    >
-                                        <source src="/assets/imgs/video/video-1.mp4" type="video/mp4" />
-                                    </video>
-                                </div>
-                                <Link
-                                    className="at-btn text-white rounded-0 bg-transparent px-0 pt-2 pb-3 border-0"
-                                    to="/about-2"
-                                >
-                                    <span>
-                                        <span className="text-1">How we work</span>
-                                        <span className="text-2">How we work</span>
-                                    </span>
-                                    <i>
-                                        <ArrowIcon />
-                                    </i>
-                                </Link>
-                            </div>
-                        </div>
-                        <div className="col-xxl-2 col-xl-3 col-lg-5 col-md-5">
-                            <div className="alt-hero-service at-hero-service mb-30">
-                                <ul>
-                                    <li className="pb-10 at_fade_anim">
-                                        <svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            width="40"
-                                            height="40"
-                                            viewBox="0 0 40 40"
-                                            fill="none"
-                                        >
-                                            <path
-                                                fillRule="evenodd"
-                                                clipRule="evenodd"
-                                                d="M30 20H20V30L20 40H10L0 30L10 20H0V0H10L20 10V1.90735e-06L30 0L40 10L30 20ZM20 10V20H10L20 10Z"
-                                                fill="white"
-                                            />
-                                            <path
-                                                d="M30 20H40V40H30L20 30L30 20Z"
-                                                fill="white"
-                                            />
-                                        </svg>
-                                    </li>
-                                    <li className="at_fade_anim">
-                                        <span className="fz-font-md fw-500 text-white ">
-                                            We partner with brands to create digital design that drives
-                                            conversions and commands attention.
-                                        </span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div className="col-xxl-5 offset-xxl-2 col-xl-6 col-12 ms-auto order-xl-1 order-md-2">
+                    <div className="row align-items-end justify-content-between">
+                        <div className="col-xxl-6 col-xl-7 col-lg-8 col-12">
                             <div className="at-hero-content mb-30">
                                 <span className="at-hero-subtitle text-white mb-10 d-inline-block at_fade_anim">
                                     B2B Marketing Agency
@@ -153,14 +73,15 @@ export default function Section1() {
                                     data-fade-from="bottom"
                                 >
                                     <Link
-                                        className="at-btn bg-white rounded-0 text-dark"
-                                        to="/portfolio-1"
+                                        className="at-btn bg-white rounded-0 hero-btn-white"
+                                        to="/portfolio"
+                                        style={{ backgroundColor: "#ffffff", color: "#111111" }}
                                     >
-                                        <span>
-                                            <span className="text-1">Explore All Work</span>
-                                            <span className="text-2">Explore All Work</span>
+                                        <span style={{ color: "#111111" }}>
+                                            <span className="text-1" style={{ color: "#111111" }}>Explore All Work</span>
+                                            <span className="text-2" style={{ color: "#111111" }}>Explore All Work</span>
                                         </span>
-                                        <i>
+                                        <i style={{ color: "#111111" }}>
                                             <ArrowIcon />
                                         </i>
                                     </Link>
@@ -179,7 +100,7 @@ export default function Section1() {
                                 </div>
                             </div>
                         </div>
-                        <div className="col-1 ms-auto text-end align-self-start rotate-90 order-xl-2 order-md-1 d-none d-md-block">
+                        <div className="col-1 text-end align-self-start rotate-90 d-none d-md-block">
                             <a href="mailto:Contact@marketingmakhni.com" className="text-white fw-600">
                                 <span className="at_fade_anim">Contact@marketingmakhni.com</span>
                             </a>
