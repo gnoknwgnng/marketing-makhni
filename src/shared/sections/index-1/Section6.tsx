@@ -128,24 +128,6 @@ export default function Section6() {
                                 ))}
                             </SwiperDynamic>
                         </div>
-                        <div className="col-12 text-center pt-50 z-index-1">
-                            <Link to="mailto:Contact@marketingmakhni.com" className="at-btn bg-transparent p-relative">
-                                <img
-                                    className="badge-zoon-in"
-                                    src="/assets/imgs/icons/badge-2.svg"
-                                    alt="orisa"
-                                    width={120}
-                                    height={120} loading="lazy" />
-                                <span className="position-absolute top-50 start-50 translate-middle d-flex flex-column align-items-center justify-content-center overflow-unset">
-                                    <span className="mt-2 badge-text-zoom-in overflow-unset text-wrap">
-                                        <span className="fw-700 common-white text-uppercase overflow-unset">
-                                            Client <br />
-                                            Stories
-                                        </span>
-                                    </span>
-                                </span>
-                            </Link>
-                        </div>
                     </div>
                 </div>
             </section>

@@ -173,25 +173,14 @@ export default function Section3() {
                         >
                             {TESTIMONIALS.map((item, i) => (
                                 <div key={i} className="testimonial-cart-wrap style-2 p-xxl-5 p-4 bg-neutral-50">
-                                    <div className="testimonial-content-rating mb-3">
-                                        <div className="testimonial-content-rating-stars">{STARS_SVG}</div>
-                                    </div>
                                     <div className="testimonial-bottom-wrap">
                                         <div className="testimonial-content">
                                             <p className="testimonial-content-text fz-font-3xl fw-400 lh-sm text-truncate-4 neutral-900">
                                                 &quot;{item.text}&quot;
                                             </p>
-                                            <div className="testimonial-author pt-100 d-flex mb-0">
-                                                <div className="testimonial-left-img">
-                                                    <img
-                                                        src={item.avatar}
-                                                        alt="orisa"
-                                                        width={64}
-                                                        height={64}
-                                                        className="img-cover" loading="lazy" />
-                                                </div>
+                                            <div className="testimonial-author pt-60 d-flex flex-column mb-0">
                                                 <div className="testimonial-content">
-                                                    <h6 className="testimonial-content-author-name fw-600 mb-0">
+                                                    <h6 className="testimonial-content-author-name fw-600 mb-1">
                                                         {item.name}
                                                     </h6>
                                                     <p className="testimonial-content-author-position m-0">
