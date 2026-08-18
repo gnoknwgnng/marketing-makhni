@@ -8,6 +8,8 @@ type ScrollSmootherInstance = {
     config?: { speed?: unknown; lag?: unknown; effectsPadding?: number; refresh?: boolean },
   ) => unknown;
   refresh?: (safe?: boolean) => void;
+  scrollTo?: (target: number | string | Element, smooth?: boolean, position?: string) => void;
+  scrollTop?: (value?: number) => number | void;
 };
 type TimelineInstance = { kill?: () => void };
 
@@ -119,6 +121,20 @@ export default function SmoothScrollEffect() {
   // once, so SPA navigation needs us to re-apply manually for the new page's sections.
   const firstRenderRef = useRef(true);
   useEffect(() => {
+    // Reset scroll to top on every route change
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+
+    const smoother = scrollSmootherRef.current;
+    if (smoother) {
+      if (typeof smoother.scrollTo === "function") {
+        smoother.scrollTo(0, false);
+      } else if (typeof smoother.scrollTop === "function") {
+        smoother.scrollTop(0);
+      }
+    }
+
     if (firstRenderRef.current) {
       firstRenderRef.current = false;
       return;
@@ -128,19 +144,27 @@ export default function SmoothScrollEffect() {
 
     const apply = () => {
       if (cancelled) return;
-      const smoother = scrollSmootherRef.current;
-      if (!smoother?.effects) {
+      const currentSmoother = scrollSmootherRef.current;
+      if (!currentSmoother?.effects) {
         if (attempts++ < 60) requestAnimationFrame(apply);
         return;
+      }
+      if (typeof currentSmoother.scrollTo === "function") {
+        currentSmoother.scrollTo(0, false);
+      } else if (typeof currentSmoother.scrollTop === "function") {
+        currentSmoother.scrollTop(0);
       }
       const els = Array.from(
         document.querySelectorAll<HTMLElement>(
           "#smooth-content [data-speed], #smooth-content [data-lag]",
         ),
       );
-      if (els.length === 0) return;
-      smoother.effects(els, { refresh: false });
-      smoother.refresh?.(true);
+      if (els.length === 0) {
+        currentSmoother.refresh?.(true);
+        return;
+      }
+      currentSmoother.effects(els, { refresh: false });
+      currentSmoother.refresh?.(true);
     };
 
     requestAnimationFrame(apply);

@@ -30,7 +30,7 @@ export default function Header1({ onOpenSearch, onToggleSidebar, onOpenHamburger
             <div className="col-xl-2 col-6">
               <div className="at-header-logo">
                 <Link to="/" className="d-inline-flex align-items-center text-decoration-none">
-                  <img src="/assets/imgs/template/logo/mm-full-logo.svg" alt="Marketing Makhni" style={{ height: "40px", width: "auto" }} />
+                  <img src="/assets/imgs/MM circle Full Logo.svg" alt="Marketing Makhni" style={{ height: "40px", width: "auto" }} />
                 </Link>
               </div>
             </div>

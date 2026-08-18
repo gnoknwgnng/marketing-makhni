@@ -3,12 +3,14 @@ import RevealText from "@/shared/effects/RevealText";
 import PortfolioCard1 from "@/shared/cards/PortfolioCard1";
 
 const CUBE_SVG = (
-    <svg className="fill-primary mb-10" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
-        <path d="M17 18L30 5H43V18L30 31V18H17Z" fill="#F0460E" />
-        <path d="M30 31H43V44H30V31Z" fill="#F0460E" />
-        <path d="M17 18L4 31V44H17L30 31H17V18Z" fill="#F0460E" />
-        <path d="M17 18H4V5H17V18Z" fill="#F0460E" />
-    </svg>
+    <img
+        className="mb-10"
+        src="/assets/imgs/MM square.png"
+        alt="Marketing Makhni"
+        width={48}
+        height={48}
+        style={{ objectFit: "contain" }}
+    />
 );
 
 const ARROW_CIRCLE_SVG = (

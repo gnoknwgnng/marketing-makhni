@@ -118,7 +118,7 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
           <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
             <div className="at-offcanvas-logo">
               <Link to="/" className="d-inline-flex align-items-center text-decoration-none">
-                <img src="/assets/imgs/template/logo/mm-full-logo.svg" alt="Marketing Makhni" style={{ height: "35px", width: "auto" }} />
+                <img src="/assets/imgs/MM circle Full Logo.svg" alt="Marketing Makhni" style={{ height: "35px", width: "auto" }} />
               </Link>
             </div>
             <div className="at-offcanvas-close-btn">
@@ -191,7 +191,7 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
           <div className="at-offcanvas-2-left">
             <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
               <Link to="/" className="d-inline-flex align-items-center text-decoration-none">
-                <img src="/assets/imgs/template/logo/mm-full-logo.svg" alt="Marketing Makhni" style={{ height: "35px", width: "auto" }} />
+                <img src="/assets/imgs/MM circle Full Logo.svg" alt="Marketing Makhni" style={{ height: "35px", width: "auto" }} />
               </Link>
               <span className="hamburger-close-btn close-sidebar" role="button" tabIndex={0} aria-label="Close" onClick={onClose}>
                 <CloseIconSvg />

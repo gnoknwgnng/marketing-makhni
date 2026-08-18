@@ -111,7 +111,7 @@ export default function Footer1() {
               <div className="d-flex flex-wrap align-items-start gap-4">
                 <img
                   className="mt-2"
-                  src="/assets/imgs/template/logo/mm-full-logo.svg"
+                  src="/assets/imgs/MM circle Full Logo.svg"
                   alt="Marketing Makhni"
                   style={{ height: "45px", width: "auto" }}
                 />

@@ -70,7 +70,7 @@ export default function Section12() {
                             <div className="d-flex justify-content-between pt-100">
                                 <div className="at-header-logo">
                                     <Link to="/" className="d-inline-flex align-items-center text-decoration-none">
-                                        <img src="/assets/imgs/template/logo/mm-full-logo.svg" alt="Marketing Makhni" style={{ height: "40px", width: "auto" }} loading="lazy" />
+                                        <img src="/assets/imgs/MM Full Logo.svg" alt="Marketing Makhni" style={{ height: "40px", width: "auto" }} loading="lazy" />
                                     </Link>
                                 </div>
                                 <Link

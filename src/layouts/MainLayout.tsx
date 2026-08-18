@@ -9,6 +9,7 @@ import GlobalEffects from "@/shared/effects/GlobalEffects";
 import ThemeRouteSync from "@/shared/effects/ThemeRouteSync";
 import BackToTop from "@/shared/elements/BackToTop";
 import SmoothScrollEffect from "@/shared/effects/SmoothScrollEffect";
+import ScrollToTop from "@/shared/effects/ScrollToTop";
 
 type HeaderHandlers = {
   onOpenSearch?: () => void;
@@ -109,6 +110,7 @@ export default function MainLayout({
 
   return (
     <MobileMenuCloneProvider>
+      <ScrollToTop />
       <div className="px-blur-bottom" />
       <SmoothScrollEffect />
       <GlobalEffects />
