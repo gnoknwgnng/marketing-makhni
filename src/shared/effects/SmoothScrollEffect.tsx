@@ -63,7 +63,7 @@ export default function SmoothScrollEffect() {
 
       if (!mounted) return;
 
-      // ScrollSmoother — let any plugin error surface in console for diagnostics.
+      // ScrollSmoother — optimized for Safari and smooth 60/120Hz scrolling
       if (smoothWrapper && smoothContent) {
         const ScrollSmootherMod = await import("gsap/ScrollSmoother");
         const ScrollSmoother = ScrollSmootherMod.default as unknown as {
@@ -71,12 +71,18 @@ export default function SmoothScrollEffect() {
         };
         gsap.registerPlugin(ScrollSmoother as never);
         if (!mounted) return;
+
+        // Hardware acceleration hints for WebKit / Safari rendering
+        smoothContent.style.willChange = "transform";
+        smoothContent.style.backfaceVisibility = "hidden";
+        (smoothContent.style as unknown as { webkitBackfaceVisibility?: string }).webkitBackfaceVisibility = "hidden";
+
         scrollSmootherRef.current = ScrollSmoother.create({
           wrapper: smoothWrapper,
           content: smoothContent,
-          smooth: 1.35,
+          smooth: 0.85,
           effects: true,
-          smoothTouch: 0.15,
+          smoothTouch: 0,
           ignoreMobileResize: true,
         });
       }

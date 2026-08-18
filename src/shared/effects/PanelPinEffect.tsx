@@ -50,23 +50,20 @@ export default function PanelPinEffect() {
                     const panels = document.querySelectorAll<HTMLElement>(panelSelector);
                     if (panels.length === 0) return;
 
-                    const tl = gsap.timeline();
                     panels.forEach((section) => {
                         if (section) {
-                            tl.to(section, {
-                                scrollTrigger: {
-                                    trigger: section,
-                                    pin: section,
-                                    scrub: 1,
-                                    start: start ?? "top 5%",
-                                    end: end ?? "bottom 90%",
-                                    endTrigger,
-                                    pinSpacing: false,
-                                },
+                            const st = ScrollTrigger.create({
+                                trigger: section,
+                                pin: section,
+                                scrub: 1,
+                                start: start ?? "top 5%",
+                                end: end ?? "bottom 90%",
+                                endTrigger,
+                                pinSpacing: false,
                             });
+                            killFns.push(() => st.kill());
                         }
                     });
-                    killFns.push(() => tl.kill());
                 });
 
                 return () => {
