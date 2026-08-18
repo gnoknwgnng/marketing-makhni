@@ -105,20 +105,8 @@ export default function Section1() {
                         </p>
                     </div>
                     <div className="col-xxl-3 col-lg-5 ms-lg-auto">
-                        <div className="sec-2-home-5__avatars-row d-flex justify-content-lg-end gap-2">
-                            {AVATARS.map((src, i) => (
-                                <div key={i} className="sec-2-home-5__avatar-sm at-offcanvas-gallery-img">
-                                    <img
-                                        className="img-cover"
-                                        src={src}
-                                        alt="orisa"
-                                        width={48}
-                                        height={48} loading="lazy" />
-                                </div>
-                            ))}
-                        </div>
                         <h6 className="fw-500 fz-font-lg text-lg-end mt-3 mb-0">
-                            Contact@marketingmakhni.com / +91 98017 91695 / +91 96546 57306
+                            Contact@marketingmakhni.com <br /> +91 98017 91695 / +91 96546 57306
                         </h6>
                     </div>
                     <div className="col-12">

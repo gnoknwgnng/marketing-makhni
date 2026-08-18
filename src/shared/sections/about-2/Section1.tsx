@@ -6,9 +6,9 @@ import Marquee from "react-fast-marquee";
 
 const SOCIAL_ITEMS = [
     {
-        label: "Twitter",
+        label: "X",
         href: "#",
-        ariaLabel: "Twitter",
+        ariaLabel: "X",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 15" fill="none" aria-hidden>
                 <path
@@ -59,21 +59,6 @@ const SOCIAL_ITEMS = [
             </svg>
         ),
     },
-    {
-        label: "Youtube",
-        href: "#",
-        ariaLabel: "Youtube",
-        icon: (
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="13" viewBox="0 0 18 13" fill="none" aria-hidden>
-                <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M16.0322 0.388283C16.8071 0.602295 17.4162 1.23059 17.6237 2.03009C17.9985 3.47775 18 6.49997 18 6.49997C18 6.49997 18 9.52214 17.6237 10.9698C17.4162 11.7694 16.8071 12.3977 16.0322 12.6116C14.6291 13 8.99997 13 8.99997 13C8.99997 13 3.37092 13 1.96772 12.6116C1.1928 12.3977 0.583804 11.7694 0.376354 10.9698C-3.83173e-08 9.52214 0 6.49997 0 6.49997C0 6.49997 -3.83173e-08 3.47775 0.376354 2.03009C0.583804 1.23059 1.1928 0.602295 1.96772 0.388283C3.37092 1.18595e-07 8.99997 0 8.99997 0C8.99997 0 14.6291 1.18595e-07 16.0322 0.388283ZM11.8751 6.50027L7.19879 9.2855V3.71499L11.8751 6.50027Z"
-                    fill="currentColor"
-                />
-            </svg>
-        ),
-    },
 ];
 
 const BRAND_DIMS: Record<number, { width: number; height: number }> = {
@@ -94,16 +79,22 @@ export default function Section1() {
     return (
         <section className="sec-1-about pt-150 border-bottom-100 overflow-hidden">
             <div className="container">
-                <div className="row g-4 align-items-end">
-                    <div className="col-xxl-9 col-lg-8">
-                        <h1 className="section-title d-flex fw-600 lh-1 fz-200 reveal-text mb-0">
+                <div className="row g-4 align-items-end justify-content-between">
+                    <div className="col-xxl-8 col-xl-7 col-lg-7 col-12">
+                        <h1
+                            className="section-title d-flex fw-600 lh-1 reveal-text mb-0"
+                            style={{
+                                fontSize: "clamp(38px, 5.8vw, 96px)",
+                                letterSpacing: "-0.03em",
+                            }}
+                        >
                             <RevealText>
-                                Orisa Studio<sup>®</sup>
+                                Marketing Makhni<sup>®</sup>
                             </RevealText>
                         </h1>
                     </div>
-                    <div className="col-xxl-3 col-lg-4 ms-auto">
-                        <ul className="at-social-list list-unstyled d-flex flex-wrap align-items-end gap-md-4 gap-3 pb-4">
+                    <div className="col-xxl-4 col-xl-5 col-lg-5 col-12 ms-auto">
+                        <ul className="at-social-list list-unstyled d-flex flex-wrap align-items-end justify-content-lg-end gap-md-4 gap-3 pb-2 mb-0">
                             {SOCIAL_ITEMS.map((item, i) => (
                                 <li key={i}>
                                     <Link

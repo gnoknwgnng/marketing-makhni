@@ -57,7 +57,7 @@ const AVATARS = [
 
 const SOCIAL_ITEMS = [
     {
-        label: "Twitter",
+        label: "X",
         href: "#",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 16 15" fill="none">

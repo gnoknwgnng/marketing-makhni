@@ -33,9 +33,9 @@ function CloseIconSvg() {
 
 const socialLinks = [
   {
-    label: "Twitter",
+    label: "X",
     href: "#",
-    ariaLabel: "Twitter",
+    ariaLabel: "X",
     path: "M0 0H5.25L8.98421 5.21053L13.5 0H15.5L9.8895 6.47368L16 15H10.75L7.01579 9.7895L2.5 15H0.5L6.11053 8.52632L0 0ZM11.5204 13.5L2.92043 1.5H4.47957L13.0796 13.5H11.5204Z",
   },
   {
