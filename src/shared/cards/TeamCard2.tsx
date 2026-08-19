@@ -27,37 +27,149 @@ export default function TeamCard2({
     link,
     position,
     classList = "",
-    delay = "0",
     socialLinks,
 }: TeamCard2Props) {
     const links = socialLinks ?? DEFAULT_SOCIAL_LINKS.map(({ key, label }) => ({ href: "#", label, key }));
 
     return (
         <div className={[classList].filter(Boolean).join(" ")}>
-            <div className="team-card-2">
-                <div className="team-card-2__image">
-                    <div className="anim-zoomin">
-                        <img src={img} alt={name} className="img-cover" width={450} height={550} loading="lazy" />
+            <div className="team-card-2" style={{ position: "relative", borderRadius: "20px", overflow: "hidden" }}>
+                <div
+                    className="team-card-2__image"
+                    style={{
+                        position: "relative",
+                        borderRadius: "20px",
+                        overflow: "hidden",
+                        border: "none",
+                        background: "transparent",
+                    }}
+                >
+                    <div className="anim-zoomin" style={{ width: "100%", height: "100%" }}>
+                        <img
+                            src={img}
+                            alt={name}
+                            className="img-cover"
+                            width={450}
+                            height={550}
+                            loading="lazy"
+                            style={{
+                                display: "block",
+                                width: "100%",
+                                height: "auto",
+                                aspectRatio: "4/5",
+                                objectFit: "cover",
+                            }}
+                        />
                     </div>
-                    <div className="team-card-2__social">
-                        {links.map((item) => (
-                            <a
-                                key={item.key}
-                                href={item.href}
-                                className="team-card-2__social-link"
-                                aria-label={item.label}
+
+                    {/* Bottom overlay with gradient, always visible */}
+                    <div
+                        className="team-card-2__inner-overlay"
+                        style={{
+                            position: "absolute",
+                            inset: 0,
+                            background:
+                                "linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.7) 80%, rgba(0, 0, 0, 0.9) 100%)",
+                            display: "flex",
+                            alignItems: "flex-end",
+                            justifyContent: "space-between",
+                            gap: "12px",
+                            padding: "24px 20px 20px 20px",
+                            zIndex: 2,
+                            pointerEvents: "none",
+                        }}
+                    >
+                        {/* Left: Name and Designation on top of each other */}
+                        <div
+                            style={{
+                                display: "flex",
+                                flexDirection: "column",
+                                alignItems: "flex-start",
+                                gap: "6px",
+                                pointerEvents: "auto",
+                                minWidth: 0,
+                            }}
+                        >
+                            <Link to={link} className="text-white text-decoration-none">
+                                <h5
+                                    className="fw-600 m-0 text-white"
+                                    style={{
+                                        fontSize: "clamp(18px, 1.4vw, 22px)",
+                                        letterSpacing: "-0.02em",
+                                        lineHeight: 1.2,
+                                    }}
+                                >
+                                    {name}
+                                </h5>
+                            </Link>
+                            <span
+                                style={{
+                                    display: "inline-block",
+                                    padding: "3px 10px",
+                                    fontSize: "11px",
+                                    fontWeight: 600,
+                                    textTransform: "uppercase",
+                                    letterSpacing: "0.04em",
+                                    color: "rgba(255, 255, 255, 0.9)",
+                                    background: "rgba(255, 255, 255, 0.12)",
+                                    backdropFilter: "blur(6px)",
+                                    WebkitBackdropFilter: "blur(6px)",
+                                    border: "1px solid rgba(255, 255, 255, 0.25)",
+                                    borderRadius: "100px",
+                                    lineHeight: 1.3,
+                                }}
                             >
-                                {SOCIAL_ICONS[item.key]}
-                                <span>{item.label}</span>
-                            </a>
-                        ))}
+                                {position}
+                            </span>
+                        </div>
+
+                        {/* Right: LinkedIn button */}
+                        <div
+                            style={{
+                                display: "flex",
+                                alignItems: "center",
+                                pointerEvents: "auto",
+                                flexShrink: 0,
+                            }}
+                        >
+                            {links.map((item) => (
+                                <a
+                                    key={item.key}
+                                    href={item.href}
+                                    className="team-card-2__social-link"
+                                    aria-label={item.label}
+                                    style={{
+                                        display: "inline-flex",
+                                        alignItems: "center",
+                                        gap: "6px",
+                                        padding: "6px 12px",
+                                        background: "rgba(255, 255, 255, 0.15)",
+                                        backdropFilter: "blur(6px)",
+                                        WebkitBackdropFilter: "blur(6px)",
+                                        border: "1px solid rgba(255, 255, 255, 0.3)",
+                                        borderRadius: "100px",
+                                        color: "#FEFEFE",
+                                        fontSize: "12px",
+                                        fontWeight: 500,
+                                        textDecoration: "none",
+                                        whiteSpace: "nowrap",
+                                        transition: "background 0.25s ease, color 0.25s ease",
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        e.currentTarget.style.background = "rgba(255, 255, 255, 0.95)";
+                                        e.currentTarget.style.color = "#111111";
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        e.currentTarget.style.background = "rgba(255, 255, 255, 0.15)";
+                                        e.currentTarget.style.color = "#FEFEFE";
+                                    }}
+                                >
+                                    {SOCIAL_ICONS[item.key]}
+                                    <span>{item.label}</span>
+                                </a>
+                            ))}
+                        </div>
                     </div>
-                </div>
-                <div className="team-card-2__content at_fade_anim" data-delay={delay}>
-                    <Link to={link} className="team-card-2__name">
-                        <h6 className="fz-font-2xl fw-600 m-0">{name}</h6>
-                    </Link>
-                    <span className="team-card-2__position">{position}</span>
                 </div>
             </div>
         </div>
