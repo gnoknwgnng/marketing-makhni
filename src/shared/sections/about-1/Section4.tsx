@@ -116,10 +116,6 @@ const OFFICES = [
         title: "Office",
         address: "Second Floor, A-61, B-4, Spring Meadows Business Park, SupremeWork Co-working Space, Sector 63,",
         city: "Noida, Uttar Pradesh 201309 India",
-        phones: [
-            { label: "+91 98017 91695", href: "tel:+919801791695" },
-            { label: "+91 96546 57306", href: "tel:+919654657306" }
-        ],
         email: "Contact@marketingmakhni.com",
         emailHref: "mailto:Contact@marketingmakhni.com",
     }
@@ -168,16 +164,6 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                                     {office.address}
                                                     <br className="d-block" />
                                                     {office.city}
-                                                    <br className="d-block" />
-                                                    Phone:{" "}
-                                                    <span className="neutral-900">
-                                                        {office.phones.map((phone, idx) => (
-                                                            <span key={idx}>
-                                                                {idx > 0 && " / "}
-                                                                <Link to={phone.href}>{phone.label}</Link>
-                                                            </span>
-                                                        ))}
-                                                    </span>
                                                     <br className="d-block" />
                                                     Email:{" "}
                                                     <span className="neutral-900">

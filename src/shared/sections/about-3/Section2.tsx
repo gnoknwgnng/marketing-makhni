@@ -162,15 +162,6 @@ export default function Section2() {
                     <div className="offset-xxl-4 col-xxl-6 col-12">
                         <div className="d-flex flex-md-row flex-column gap-md-5 gap-3 align-items-md-end justify-content-md-between">
                             <div>
-                                <h6 className="fw-600">
-                                    <Link to="tel:+919801791695" className="text-decoration-none">
-                                        +91 98017 91695
-                                    </Link>
-                                    {" / "}
-                                    <Link to="tel:+919654657306" className="text-decoration-none">
-                                        +91 96546 57306
-                                    </Link>
-                                </h6>
                                 <h4 className="mb-0 fw-medium text-decoration-underline">
                                     <Link to="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</Link>
                                 </h4>

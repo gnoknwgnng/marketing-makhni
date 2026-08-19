@@ -75,7 +75,6 @@ export default function Section1({ classList }: { classList?: string }) {
                                         </Link>
                                     ))}
                                 </div>
-                                <p className="fz-font-lg fw-500 mb-0">[ +91 98017 91695 / +91 96546 57306 ]</p>
                             </div>
                         </div>
                     </div>

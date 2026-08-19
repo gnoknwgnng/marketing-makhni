@@ -101,15 +101,6 @@ export default function Section3() {
                                     {DECO_SVG_3}
                                 </div>
                                 <div>
-                                    <h6 className="fw-600">
-                                        <a href="tel:+919801791695" className="text-decoration-none">
-                                            +91 98017 91695
-                                        </a>
-                                        {" / "}
-                                        <a href="tel:+919654657306" className="text-decoration-none">
-                                            +91 96546 57306
-                                        </a>
-                                    </h6>
                                     <h4 className="mb-0 fw-medium text-decoration-underline">
                                         <a href="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</a>
                                     </h4>

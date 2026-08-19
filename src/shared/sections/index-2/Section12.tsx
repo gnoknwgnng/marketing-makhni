@@ -115,11 +115,6 @@ export default function Section12({ className = "", showNoise = true }: Section1
                             <h6 className="fw-600">
                                 <a href="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</a>
                             </h6>
-                            <h6 className="fw-600">
-                                <a href="tel:+919801791695">+91 98017 91695</a>
-                                {" / "}
-                                <a href="tel:+919654657306">+91 96546 57306</a>
-                            </h6>
                         </div>
                     </div>
                 </div>

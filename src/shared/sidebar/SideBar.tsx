@@ -153,16 +153,6 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
             <h5 className="at-offcanvas-title sm">Get in touch</h5>
             <ul>
               <li>
-                <a className="fz-font-lg" href="tel:+919801791695">
-                  +91 98017 91695
-                </a>
-              </li>
-              <li>
-                <a className="fz-font-lg" href="tel:+919654657306">
-                  +91 96546 57306
-                </a>
-              </li>
-              <li>
                 <a className="fz-font-lg" href="mailto:Contact@marketingmakhni.com">
                   Contact@marketingmakhni.com
                 </a>

@@ -100,11 +100,6 @@ export default function Section1() {
                                 </div>
                             </div>
                         </div>
-                        <div className="col-1 text-end align-self-start rotate-90 d-none d-md-block">
-                            <a href="mailto:Contact@marketingmakhni.com" className="text-white fw-600">
-                                <span className="at_fade_anim">Contact@marketingmakhni.com</span>
-                            </a>
-                        </div>
                     </div>
                     <div className="row pt-60 at_fade_anim">
                         <div className="col-xxl-8 col-xl-9 mx-auto">

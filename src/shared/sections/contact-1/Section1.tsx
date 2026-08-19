@@ -137,13 +137,6 @@ export default function Section1() {
                                             <br className="d-block" />
                                             Uttar Pradesh 201309 India
                                             <br className="d-block" />
-                                            Phone:{" "}
-                                            <span className="neutral-900">
-                                                <a href="tel:+919801791695">+91 98017 91695</a>
-                                                {" / "}
-                                                <a href="tel:+919654657306">+91 96546 57306</a>
-                                            </span>
-                                            <br className="d-block" />
                                             Email:{" "}
                                             <span className="neutral-900">
                                                 <a href="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</a>

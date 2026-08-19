@@ -25,21 +25,6 @@ const DECO_SVG_3 = (
     </svg>
 );
 
-const STAT_SVG_1 = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
-        <path fillRule="evenodd" clipRule="evenodd" d="M30 20H20V30L20 40H10L0 30L10 20H0V0H10L20 10V1.90735e-06L30 0L40 10L30 20ZM20 10V20H10L20 10Z" fill="currentColor" />
-        <path d="M30 20H40V40H30L20 30L30 20Z" fill="currentColor" />
-    </svg>
-);
-
-const STAT_SVG_2 = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38" fill="none">
-        <path d="M38 12L31 19L19 7L26 0H38V12Z" fill="currentColor" />
-        <path d="M7 19L19 7L12 0H0V12L7 19Z" fill="currentColor" />
-        <path d="M19 31L12 38H0V26L7 19V31H19Z" fill="currentColor" />
-        <path d="M19 31H31V19L38 26V38H26L19 31Z" fill="currentColor" />
-    </svg>
-);
 
 export default function Section7() {
     return (
@@ -146,7 +131,6 @@ export default function Section7() {
                                                 live cases
                                             </h6>
                                             <div className="pt-150">
-                                                {STAT_SVG_1}
                                                 <p className="fz-font-lg mt-3 mb-0">
                                                     We always provide people a complete solution upon focused of any
                                                     business
@@ -164,7 +148,6 @@ export default function Section7() {
                                                 Partners
                                             </h6>
                                             <div className="pt-150">
-                                                {STAT_SVG_2}
                                                 <p className="fz-font-lg mt-3 mb-0">
                                                     Because sometimes the best design is the one you don&apos;t have to
                                                     think about.

@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
-import Marquee from "react-fast-marquee";
 
-// About 2 Section 1 - Hero (Orisa Studio) + image + brand ticker
+// About 2 Section 1 - Hero (Orisa Studio) + image
 
 const SOCIAL_ITEMS = [
     {
@@ -61,19 +60,6 @@ const SOCIAL_ITEMS = [
     },
 ];
 
-const BRAND_DIMS: Record<number, { width: number; height: number }> = {
-    1: { width: 147, height: 40 },
-    2: { width: 173, height: 43 },
-    3: { width: 162, height: 47 },
-    4: { width: 167, height: 35 },
-    5: { width: 105, height: 24 },
-    6: { width: 170, height: 48 },
-};
-
-// Order from HTML: 1,2,3,4,5,6, 1,2,3, 5,6, 1,2,3,4,5,6, 1,2,3,4,5,6, 1,2,3,4,5
-const BRANDS = [1, 2, 3, 4, 5, 6, 1, 2, 3, 5, 6, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5].map(
-    (n) => ({ src: `/assets/imgs/icons/brand-${n}.webp`, ...BRAND_DIMS[n] })
-);
 
 export default function Section1() {
     return (
@@ -111,7 +97,7 @@ export default function Section1() {
                     </div>
                 </div>
 
-                <div className="row pt-60">
+                <div className="row pt-60 pb-100">
                     <div className="col-12">
                         <div className="rounded-5 overflow-hidden">
                             <div className="img anim-zoomin">
@@ -121,44 +107,6 @@ export default function Section1() {
                                     width={1700}
                                     height={830}
                                     className="img-cover" loading="lazy" />
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-12 pt-80 pb-60">
-                        <div className="at-brand-area border-0">
-                            <div className="carouselTicker carouselTicker-left position-relative z-1">
-                                <Marquee
-                                    speed={40}
-                                    direction="left"
-                                    pauseOnHover={false}
-                                    gradient={false}
-                                    className="carouselTicker__marquee"
-                                >
-                                    <ul
-                                        className="carouselTicker__list"
-                                        style={{
-                                            display: "flex",
-                                            listStyle: "none",
-                                            margin: 0,
-                                            padding: 0,
-                                            overflow: "visible",
-                                            gap: "0 2rem",
-                                        }}
-                                    >
-                                        {BRANDS.map((brand, i) => (
-                                            <li key={i} className="carouselTicker__item" style={{ margin: "0 1.5rem", float: "none" }}>
-                                                <div className="brand-item dark-mode-invert">
-                                                    <img
-                                                        src={brand.src}
-                                                        alt="logo-brand"
-                                                        width={brand.width}
-                                                        height={brand.height}
-                                                        style={{ height: 35, width: "auto" }} loading="lazy" />
-                                                </div>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </Marquee>
                             </div>
                         </div>
                     </div>
