@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "samir-passi",
+    "name": "Samir Passi",
+    "role": "Founder",
+    "department": "Founders",
+    "linkedin": "https://www.linkedin.com/in/samir-passi-b7041622a/",
+    "isFounder": true,
+    "approved": true,
+    "photo": "/assets/imgs/team/samir-passi.jpg"
+  },
+  {
+    "slug": "amit-raj",
+    "name": "Amit Raj",
+    "role": "Founder",
+    "department": "Founders",
+    "linkedin": "https://www.linkedin.com/in/7amitraj7/",
+    "isFounder": true,
+    "approved": true,
+    "photo": "/assets/imgs/team/amit-raj.jpg"
+  },
+  {
+    "slug": "kanan-gangwar",
+    "name": "Kanan Gangwar",
+    "role": "Co-Founder",
+    "department": "Founders",
+    "linkedin": "https://www.linkedin.com/in/kanangangwar/",
+    "isFounder": true,
+    "approved": true,
+    "photo": "/assets/imgs/team/kanan-gangwar.jpg"
+  },
+  {
+    "slug": "mayank-dhulia",
+    "name": "Mayank Dhulia",
+    "role": "Partner",
+    "department": "Leadership",
+    "linkedin": "https://www.linkedin.com/in/mayank-dhulia/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/mayank-dhulia.jpg"
+  },
+  {
+    "slug": "simran-sehgal",
+    "name": "Simran Sehgal",
+    "role": "Creative Media Director",
+    "department": "Creative & Design",
+    "linkedin": "https://www.linkedin.com/in/simran-sehgal291003/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/simran-sehgal.jpg"
+  },
+  {
+    "slug": "shivangi-tayal",
+    "name": "Shivangi Tayal",
+    "role": "Content Team Lead",
+    "department": "Content",
+    "linkedin": "https://www.linkedin.com/in/shivangi-tayal-542b57331/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/shivangi-tayal.jpg"
+  },
+  {
+    "slug": "manpreet-kaur",
+    "name": "Manpreet Kaur",
+    "role": "HR Lead",
+    "department": "People & Operations",
+    "linkedin": "https://www.linkedin.com/in/manpreet04/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/manpreet-kaur.jpg"
+  },
+  {
+    "slug": "koustubhi-yadav",
+    "name": "Koustubhi Yadav",
+    "role": "Research & Development Lead",
+    "department": "Research & Development",
+    "linkedin": "https://www.linkedin.com/in/koustubhiyfly/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/koustubhi-yadav.jpg"
+  },
+  {
+    "slug": "vedant-sharma",
+    "name": "Vedant Sharma",
+    "role": "Research & Development Lead",
+    "department": "Research & Development",
+    "linkedin": "https://www.linkedin.com/in/vedant-sharma-b422343b2/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/vedant-sharma.jpg"
+  },
+  {
+    "slug": "abdhija-k",
+    "name": "Abdhija K.",
+    "role": "Growth & Partnerships",
+    "department": "Growth & Strategy",
+    "linkedin": "https://www.linkedin.com/in/abdhija-k-8a8112381/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/abdhija-k.jpg"
+  },
+  {
+    "slug": "vineet-dudeja",
+    "name": "Vineet Dudeja",
+    "role": "Growth & Strategy",
+    "department": "Growth & Strategy",
+    "linkedin": "https://www.linkedin.com/in/vineet-dudeja-88958a225/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/vineet-dudeja.jpg"
+  },
+  {
+    "slug": "devansh-kamboj",
+    "name": "Devansh Kamboj",
+    "role": "Founder's Office",
+    "department": "People & Operations",
+    "linkedin": "https://www.linkedin.com/in/devansh-kamboj-4a1537328/",
+    "isFounder": false,
+    "approved": true,
+    "photo": null
+  },
+  {
+    "slug": "rahul-bera",
+    "name": "Rahul Bera",
+    "role": "Visual Storyteller & Animator",
+    "department": "Video & Motion",
+    "linkedin": "https://www.linkedin.com/in/rahul-bera-80b050289/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/rahul-bera.jpg"
+  },
+  {
+    "slug": "sayanta-saha",
+    "name": "Sayanta Saha",
+    "role": "3D Artist & Video Editor",
+    "department": "Video & Motion",
+    "linkedin": "https://www.linkedin.com/in/sayanta-saha-82a719214/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/sayanta-saha.jpg"
+  },
+  {
+    "slug": "ipshita-gupta",
+    "name": "Ipshita Gupta",
+    "role": "Graphic Designer",
+    "department": "Creative & Design",
+    "linkedin": "https://www.linkedin.com/in/ipshita-gupta-88a646332/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/ipshita-gupta.jpg"
+  },
+  {
+    "slug": "jahanvi-bhandari",
+    "name": "Jahanvi Bhandari",
+    "role": "Digital Marketing (SEO & Ads)",
+    "department": "Digital Marketing",
+    "linkedin": "https://www.linkedin.com/in/jahanvi-bhandari-711a241b4/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/jahanvi-bhandari.jpg"
+  },
+  {
+    "slug": "shreya-saraswat",
+    "name": "Shreya Saraswat",
+    "role": "Content Writer",
+    "department": "Content",
+    "linkedin": "https://www.linkedin.com/in/shreya-saraswat-370488288/",
+    "isFounder": false,
+    "approved": true,
+    "photo": "/assets/imgs/team/shreya-saraswat.jpg"
+  },
+  {
+    "slug": "suhani-verma",
+    "name": "Suhani Verma",
+    "role": "Co-Founder",
+    "department": "Founders",
+    "linkedin": "https://www.linkedin.com/in/suhani-verma-4984a9239/",
+    "isFounder": true,
+    "approved": true,
+    "photo": "/assets/imgs/team/suhani-verma.jpg"
+  }
+]

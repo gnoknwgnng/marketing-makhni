@@ -47,9 +47,7 @@ export default function Section7() {
                                 </span>
                                 <h3 className="at-section-title reveal-text mb-80">
                                     <RevealText>
-                                        Delivering measurable results through a strong balance of design excellence and
-                                        functional performance.
-                                    </RevealText>
+                                   We bring strategy, creativity and performance together to build brands that grow. </RevealText>
                                 </h3>
                             </div>
                         </div>
@@ -111,9 +109,7 @@ export default function Section7() {
                                 <div className="col-lg-7 col-md-8 col-12">
                                     <h6 className="reveal-text neutral-800 mb-60">
                                         <RevealText>
-                                            Orisa™ goes beyond aesthetics—bringing clarity through motion, flexible
-                                            structure, and practical tools that help you move faster without defining
-                                            your identity.
+                                          We go beyond marketing campaigns. From building your brand foundation to scaling across digital platforms, we bring the right strategy, creative thinking and execution together to turn business ambitions into measurable progress.
                                         </RevealText>
                                     </h6>
                                 </div>
@@ -121,20 +117,18 @@ export default function Section7() {
                                     <div className="hover-unborder">
                                         <div className="bg-neutral-0 rounded-4 px-5 py-3">
                                             <h4 className="d-flex justify-content-between align-items-center mb-0">
-                                                <span>1.8M</span>
-                                                <span>+</span>
+                                                <span>360°</span>
+                                               
                                             </h4>
                                         </div>
                                         <div className="bg-neutral-0 rounded-4 p-5 mt-2">
                                             <h6 className="text-end mb-0">
-                                                Active <br />
-                                                live cases
+                                                Marketing Solutions
                                             </h6>
                                             <div className="pt-150">
                                                 <p className="fz-font-lg mt-3 mb-0">
-                                                    We always provide people a complete solution upon focused of any
-                                                    business
-                                                </p>
+                                                  From brand positioning and digital presence to performance marketing and marketplace growth.
+                                               </p>
                                             </div>
                                         </div>
                                     </div>
@@ -143,21 +137,17 @@ export default function Section7() {
                                     <div className="hover-unborder">
                                         <div className="bg-neutral-0 rounded-4 p-5 mb-2">
                                             <h6 className="text-end mb-0">
-                                                Trusted
-                                                <br />
-                                                Partners
+                                              End-to-End Execution
                                             </h6>
                                             <div className="pt-150">
                                                 <p className="fz-font-lg mt-3 mb-0">
-                                                    Because sometimes the best design is the one you don&apos;t have to
-                                                    think about.
-                                                </p>
+                                                 Strategy, creativity and execution working together to move your business forward.    </p>
                                             </div>
                                         </div>
                                         <div className="bg-neutral-0 rounded-4 px-5 py-3">
                                             <h4 className="d-flex justify-content-between align-items-center mb-0">
-                                                <span>16K</span>
-                                                <span>+</span>
+                                                <span>Your Growth Partner</span>
+                                               
                                             </h4>
                                         </div>
                                     </div>

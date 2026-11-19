@@ -17,12 +17,12 @@ const SERVICE_IMAGES = [
 ];
 
 const SERVICES = [
-    { num: "01", title: "UI/UX Design", text: "We help you build successful products by understanding your market and users.", thumb: "/assets/imgs/pages/img-5-sm.webp" },
-    { num: "02", title: "Branding", text: "We help you build successful products by understanding your market and users.", thumb: "/assets/imgs/pages/img-6-sm.webp" },
-    { num: "03", title: "Development", text: "We help you build successful products by understanding your market and users.", thumb: "/assets/imgs/pages/img-7-sm.webp" },
-    { num: "04", title: "3D Animations", text: "We help you build successful products by understanding your market and users.", thumb: "/assets/imgs/pages/img-8-sm.webp" },
-    { num: "05", title: "Marketing", text: "We help you build successful products by understanding your market and users.", thumb: "/assets/imgs/pages/img-9-sm.webp" },
-    { num: "06", title: "Graphics", text: "We help you build successful products by understanding your market and users.", thumb: "/assets/imgs/pages/img-10-sm.webp" },
+    { num: "01", title: "Brand Identity & Communication", text: "A strong brand is more than a name, a logo or a visual identity. It's the way people recognise you, understand what you stand for and connect with what you offer. We help businesses build distinctive brand identities through thoughtful strategy, meaningful positioning and compelling communication. From discovering your brand's personality and defining its voice to developing visual systems, messaging, storytelling and go-to-market strategies, we bring every element together to create a consistent and recognisable brand experience. Our goal is to give your business a clear identity, a compelling story and a distinctive place in the minds of your audience." },
+    { num: "02", title: "Creative Direction & Production", text: "Great creative work doesn't happen by simply following trends. It comes from understanding the idea, finding an interesting perspective and bringing it to life in a way that captures attention. We develop creative concepts and translate them into compelling visual experiences across platforms and formats. From art direction, graphic design and campaign development to photography, video production, animation, motion graphics and 3D content, we bring imagination and execution together. Whether we're creating a brand campaign, developing social content or producing a complete visual experience, every piece of work is designed to communicate with purpose, express the brand's personality and leave a lasting impression." },
+    { num: "03", title: "Digital Design & Experiences", text: "A brand's digital presence is often where its first impression is formed and its customer relationships begin. We design and develop digital experiences that bring together visual appeal, intuitive functionality and business objectives. From websites and e-commerce platforms to Shopify stores, landing pages and user interfaces, we focus on creating experiences that are easy to navigate, engaging to explore and built around the needs of the audience. Our approach connects thoughtful design with reliable development, ensuring that every digital touchpoint reflects the brand, communicates its value and makes it easier for customers to take the next step." },
+    { num: "04", title: "Demand Generation & Growth", text: "Growth is not just about reaching more people; it's about reaching the right people, creating demand and turning interest into action. We develop marketing strategies that connect audience understanding, creative communication and performance-driven execution. From paid advertising across Meta and Google to social media, search engine optimisation, lead generation, audience development and conversion optimisation, we work across the customer journey to create meaningful opportunities for businesses. We continuously study campaign performance, identify opportunities and refine our approach to improve efficiency and outcomes. The focus is on building stronger brand visibility, attracting qualified audiences and creating sustainable momentum for business growth." },
+    { num: "05", title: "Culture, Influence & PR", text: "Brands become more meaningful when they become part of conversations, communities and culture. We help businesses build those connections through relevant collaborations, creator partnerships and strategic communication. From influencer discovery and campaign management to creator-led content, brand collaborations, public relations and media outreach, we create opportunities for brands to connect with audiences through voices they already know and trust. Our approach goes beyond follower counts and visibility; we focus on finding the right people, developing authentic collaborations and creating stories that audiences want to engage with and share. The result is stronger brand credibility, deeper connections and a more meaningful presence in the cultural conversation." },
+    { num: "06", title: "Commerce & Expansion", text: "Building a great product is only one part of building a successful business. The real opportunity lies in making that product discoverable, accessible and easy to buy wherever customers choose to shop. We help brands expand their commercial presence across e-commerce websites, online marketplaces and emerging commerce channels. From marketplace onboarding and catalogue management to product listings, advertising, pricing, promotions, inventory coordination and marketplace optimisation, we bring together the different elements required to grow online sales. Whether it's Amazon, Flipkart, Myntra, Ajio, Blinkit, Zepto or a brand's own D2C storefront, we focus on strengthening digital commerce operations, improving product visibility and creating new avenues for business expansion." },
 ];
 
 export default function Section4() {
@@ -42,32 +42,11 @@ export default function Section4() {
                                     {ARROW_SVG}
                                 </i>
                             </span>
-                            <span className="fs-font-md fw-500 text-decoration-underline">Since 2023</span>
+                          
                         </div>
                     </div>
-                    <div className="col-xxl-4 col-lg-4 col-xl-4 mb-40">
-                        <div className="at-service-content mr-60 mt-20">
-                            <div className="at-service-sales-wrap at-panel-pin fix p-relative">
-                                <div className="at-service-img-wrapper image-container">
-                                    {SERVICE_IMAGES.map((src, i) => (
-                                        <div key={i} className="hover-image">
-                                            <img
-                                                className="thumb"
-                                                src={src}
-                                                alt="Service Image"
-                                                width={800}
-                                                height={600} loading="lazy" />
-                                        </div>
-                                    ))}
-                                </div>
-                                <h5 className="fw-600 mb-0 mt-10">
-                                    <OdometerCounter count={38} suffix="+" />
-                                </h5>
-                                <span className="fz-font-lg neutral-500 fw-500">Completed projects</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col-xxl-7 ms-auto col-lg-8 col-xl-8 mb-40">
+                   
+                    <div className="col-xxl-12 ms-auto col-lg-12 col-xl-12 mb-40">
                         <div className="at-service-list-wrap">
                             {SERVICES.map((s) => (
                                 <Link key={s.num} to="/services-details">
@@ -77,21 +56,18 @@ export default function Section4() {
                                         </div>
                                         <div className="content">
                                             <h1 className="title">{s.title}</h1>
-                                            <p className="text">
-                                                We help you build successful products by <br /> understanding your market and users.
-                                            </p>
+                                            <p className="">
+                                              {s.text}   </p>
                                         </div>
-                                        <div className="thumb anim-zoomin">
-                                            <img src={s.thumb} alt="orisa" width={200} height={200} loading="lazy" />
-                                        </div>
+                                       
                                     </div>
                                 </Link>
                             ))}
                             <div className="at-service-btn pt-30">
                                 <Link className="at-btn" to="/contact-1">
                                     <span>
-                                        <span className="text-1">Get a free quote</span>
-                                        <span className="text-2">Get a free quote</span>
+                                        <span className="text-1">Contact Us</span>
+                                        <span className="text-2">Contact Us</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}

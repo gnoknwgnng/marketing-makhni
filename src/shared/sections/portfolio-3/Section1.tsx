@@ -1,73 +1,18 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PortfolioCard3 from "@/shared/cards/PortfolioCard3";
-import OdometerCounter from "@/shared/elements/OdometerCounter";
-import PortfolioFilterSort, { type FilterValue } from "@/shared/sections/portfolio-1/PortfolioFilterSort";
+import {
+    PORTFOLIO_CATEGORIES,
+    PORTFOLIO_ITEMS,
+    categoryLabel,
+    projectLink,
+    projectName,
+} from "@/data/portfolio";
 
-type PortfolioItem = {
-    classList: string;
-    category: FilterValue;
-    link: string;
-    img: string;
-    title: string;
-    metricPrefix: string;
-    metricValue: string;
-    metricLabel: string;
-    tags: string[];
-};
+// Portfolio page - real projects from src/data/portfolio.json
 
-const PORTFOLIO_DATA: PortfolioItem[] = [
-    {
-        classList: "col-lg-6",
-        category: "design",
-        link: "/portfolio-details-2",
-        img: "/assets/imgs/pages/img-87.webp",
-        title: "Smart Automation",
-        metricPrefix: "+",
-        metricValue: "30",
-        metricLabel: "Operational Speed",
-        tags: ["AI Models", "Deployment", "Scalability", "Engineering"],
-    },
-    {
-        classList: "col-lg-6",
-        category: "marketing",
-        link: "/portfolio-details-2",
-        img: "/assets/imgs/pages/img-88.webp",
-        title: "Data Intelligence",
-        metricPrefix: "-",
-        metricValue: "20",
-        metricLabel: "Planning Risk",
-        tags: ["Decision Systems", "Analytics", "Systems", "Engineering"],
-    },
-    {
-        classList: "col-lg-6",
-        category: "design",
-        link: "/portfolio-details-2",
-        img: "/assets/imgs/pages/img-172.webp",
-        title: "Cognitive Systems",
-        metricPrefix: "-",
-        metricValue: "18",
-        metricLabel: "Planning Risk",
-        tags: ["Decision Systems", "Analytics", "Systems", "Engineering"],
-    },
-    {
-        classList: "col-lg-6",
-        category: "photography",
-        link: "/portfolio-details-2",
-        img: "/assets/imgs/pages/img-173.webp",
-        title: "Machine Reasoning",
-        metricPrefix: "-",
-        metricValue: "36",
-        metricLabel: "Planning Risk",
-        tags: ["Decision Systems", "Analytics", "Systems", "Engineering"],
-    },
-];
-
-const AVATARS = [
-    "/assets/imgs/template/avatar/avatar-10.webp",
-    "/assets/imgs/template/avatar/avatar-11.webp",
-    "/assets/imgs/template/avatar/avatar-12.webp",
-    "/assets/imgs/template/avatar/avatar-13.webp",
-];
+const FEATURED_ID = "headshot-website";
+const PAGE_SIZE = 6;
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -84,16 +29,25 @@ const PLUS_ICON = (
     </svg>
 );
 
-const PLAY_ICON = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="44" viewBox="0 0 35 44" fill="none">
-        <path
-            d="M6.40193e-06 5.72002V38.28C6.40193e-06 40.7629 2.76819 42.2714 4.90001 40.92L30.8 24.64C31.2534 24.3566 31.6269 23.9644 31.8858 23.5001C32.1446 23.0358 32.2803 22.5144 32.2803 21.9843C32.2803 21.4543 32.1446 20.9328 31.8858 20.4685C31.6269 20.0042 31.2534 19.612 30.8 19.3286L4.90001 3.08002C4.42009 2.77341 3.86529 2.60044 3.29413 2.57934C2.72298 2.55824 2.15665 2.6898 1.65488 2.96014C1.15312 3.23048 0.734523 3.62957 0.443259 4.11532C0.151995 4.60107 -0.00114111 5.15546 6.40193e-06 5.72002Z"
-            fill="#FEFEFE"
-        />
-    </svg>
-);
+const FILTERS = [{ id: "all", label: "All Work" }, ...PORTFOLIO_CATEGORIES];
 
 export default function Section1() {
+    const [activeFilter, setActiveFilter] = useState("all");
+    const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+    const featured = PORTFOLIO_ITEMS.find((item) => item.id === FEATURED_ID);
+    const showFeatured = activeFilter === "all" && featured;
+
+    const filteredItems = useMemo(
+        () =>
+            PORTFOLIO_ITEMS.filter((item) =>
+                activeFilter === "all" ? item.id !== FEATURED_ID : item.categories.includes(activeFilter),
+            ),
+        [activeFilter],
+    );
+    const visibleItems = filteredItems.slice(0, visibleCount);
+    const hasMore = visibleCount < filteredItems.length;
+
     return (
         <section className="sec-1-portfolio-3 overflow-hidden pt-150 pb-110 border-bottom-100">
             <div className="container pb-60">
@@ -105,9 +59,7 @@ export default function Section1() {
                         </p>
                     </div>
                     <div className="col-xxl-3 col-lg-5 ms-lg-auto">
-                        <h6 className="fw-500 fz-font-lg text-lg-end mt-3 mb-0">
-                            Contact@marketingmakhni.com
-                        </h6>
+                        <h6 className="fw-500 fz-font-lg text-lg-end mt-3 mb-0">Contact@marketingmakhni.com</h6>
                     </div>
                     <div className="col-12">
                         <div className="border-bottom-100 pb-30" />
@@ -115,135 +67,109 @@ export default function Section1() {
                 </div>
             </div>
             <div className="container">
-                <PortfolioFilterSort items={PORTFOLIO_DATA}>
-                    {(visibleItems, { hasMore, onLoadMore }) => (
-                        <div className="row align-items-center g-4">
-                            <div className="col-12">
-                                <div className="card_case__studies-list card_case__studies">
-                                    <div className="card_case__studies-card">
-                                        <div className="card_case__studies-left">
-                                            <span className="card_case__studies-featured-tag">
-                                                Featured case
-                                            </span>
-                                            <h4 className="card_case__studies-title">
-                                                <Link to="#">
-                                                    AI-Driven Demand <br /> Forecasting System
-                                                </Link>
-                                            </h4>
-                                            <p className="card_case__studies-desc">
-                                                We built an intelligent forecasting platform that helps
-                                                enterprises predict demand, optimize inventory, and reduce
-                                                operational risk using real-time data and machine learning
-                                                models.
-                                            </p>
-                                            <div className="card_case__studies-metrics">
-                                                <div className="card_case__studies-metric">
-                                                    <h4 className="card_case__studies-metric-value mb-0">
-                                                        <OdometerCounter
-                                                            count={72}
-                                                            prefix="+"
-                                                            suffix="%"
-                                                        />
-                                                    </h4>
-                                                    <span className="card_case__studies-metric-label">
-                                                        Planning Efficiency
+                <div className="row align-items-center">
+                    <div className="col-12">
+                        <div className="filter-portfolio d-flex flex-wrap align-items-center gap-2">
+                            {FILTERS.map(({ id, label }) => (
+                                <button
+                                    key={id}
+                                    type="button"
+                                    className={`at-btn filter-btn btn-sm ${activeFilter === id ? "active" : ""}`}
+                                    aria-pressed={activeFilter === id}
+                                    onClick={() => {
+                                        setActiveFilter(id);
+                                        setVisibleCount(PAGE_SIZE);
+                                    }}
+                                >
+                                    {label}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="col-12 pb-30" />
+                </div>
+                <div className="row align-items-center g-4">
+                    {showFeatured ? (
+                        <div className="col-12">
+                            <div className="card_case__studies-list card_case__studies">
+                                <div className="card_case__studies-card">
+                                    <div className="card_case__studies-left">
+                                        <span className="card_case__studies-featured-tag">Featured case</span>
+                                        <h4 className="card_case__studies-title">
+                                            <Link to={projectLink(featured)}>
+                                                {featured.client}
+                                                <br />
+                                                {featured.title}
+                                            </Link>
+                                        </h4>
+                                        {featured.description ? (
+                                            <p className="card_case__studies-desc">{featured.description}</p>
+                                        ) : null}
+                                        <div className="d-flex align-items-end justify-content-between mt-auto">
+                                            <div className="card_case__studies-tags">
+                                                {featured.categories.map((cat) => (
+                                                    <span key={cat} className="card_case__studies-tag">
+                                                        {categoryLabel(cat)}
                                                     </span>
-                                                </div>
-                                                <div className="card_case__studies-metric-divider" />
-                                                <div className="card_case__studies-metric">
-                                                    <h4 className="card_case__studies-metric-value mb-0">
-                                                        <OdometerCounter
-                                                            count={18}
-                                                            prefix="-"
-                                                            suffix="%"
-                                                        />
-                                                    </h4>
-                                                    <span className="card_case__studies-metric-label">
-                                                        Inventory Cost
-                                                    </span>
-                                                </div>
+                                                ))}
                                             </div>
-                                            <div className="d-flex align-items-end justify-content-between mt-auto">
-                                                <div className="card_case__studies-tags">
-                                                    <Link to="#" className="card_case__studies-tag">
-                                                        AI Application
-                                                    </Link>
-                                                    <Link to="#" className="card_case__studies-tag">
-                                                        Data Pipelines
-                                                    </Link>
-                                                    <Link to="#" className="card_case__studies-tag">
-                                                        Enterprise Systems
-                                                    </Link>
-                                                    <Link to="#" className="card_case__studies-tag">
-                                                        Experimental
-                                                    </Link>
-                                                </div>
-                                                <Link
-                                                    to="#"
-                                                    className="card_case__studies-link text-white"
-                                                >
-                                                    <span className="text-white text-nowrap">View case</span>
-                                                    {PLUS_ICON}
-                                                </Link>
-                                            </div>
+                                            <Link
+                                                to={projectLink(featured)}
+                                                className="card_case__studies-link text-white"
+                                            >
+                                                <span className="text-white text-nowrap">View case</span>
+                                                {PLUS_ICON}
+                                            </Link>
                                         </div>
-                                        <div className="card_case__studies-right">
-                                            <div className="card_case__studies-thumb anim-zoomin">
-                                                <Link to="#">
-                                                    <img
-                                                        src="/assets/imgs/pages/img-86.webp"
-                                                        alt="AI-Driven Demand Forecasting System"
-                                                        width={800}
-                                                        height={500}
-                                                        className="img-cover" loading="lazy" />
-                                                </Link>
-                                                <div className="card_case__studies-play p-relative postbox-play-btn">
-                                                    <a
-                                                        className="popup-video size-100"
-                                                        href="https://www.youtube.com/watch?v=VCPGMjCW0is"
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        aria-label="Play video"
-                                                    >
-                                                        <span className="text-white">{PLAY_ICON}</span>
-                                                    </a>
-                                                </div>
-                                            </div>
+                                    </div>
+                                    <div className="card_case__studies-right">
+                                        <div className="card_case__studies-thumb anim-zoomin">
+                                            <Link to={projectLink(featured)}>
+                                                <img
+                                                    src={featured.images[0]}
+                                                    alt={projectName(featured)}
+                                                    width={1600}
+                                                    height={900}
+                                                    className="img-cover"
+                                                    loading="lazy"
+                                                />
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            {visibleItems.map((item, idx) => (
-                                <PortfolioCard3
-                                    key={`${item.title}-${idx}`}
-                                    classList={item.classList}
-                                    category={item.category}
-                                    link={item.link}
-                                    img={item.img}
-                                    title={item.title}
-                                    metricPrefix={item.metricPrefix}
-                                    metricValue={item.metricValue}
-                                    metricLabel={item.metricLabel}
-                                    tags={item.tags}
-                                />
-                            ))}
-                            {hasMore && (
-                                <div className="col-12 text-center pt-40">
-                                    <button type="button" className="at-btn" onClick={onLoadMore}>
-                                        <span>
-                                            <span className="text-1">LOAD MORE PROJECTS</span>
-                                            <span className="text-2">LOAD MORE PROJECTS</span>
-                                        </span>
-                                        <i>
-                                            {ARROW_SVG}
-                                            {ARROW_SVG}
-                                        </i>
-                                    </button>
-                                </div>
-                            )}
+                        </div>
+                    ) : null}
+                    {visibleItems.map((item) => (
+                        <PortfolioCard3
+                            key={item.id}
+                            classList="col-lg-6"
+                            category={item.categories[0]}
+                            link={projectLink(item)}
+                            img={item.images[0]}
+                            title={projectName(item)}
+                            tags={item.categories.map(categoryLabel)}
+                        />
+                    ))}
+                    {hasMore && (
+                        <div className="col-12 text-center pt-40">
+                            <button
+                                type="button"
+                                className="at-btn"
+                                onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+                            >
+                                <span>
+                                    <span className="text-1">LOAD MORE PROJECTS</span>
+                                    <span className="text-2">LOAD MORE PROJECTS</span>
+                                </span>
+                                <i>
+                                    {ARROW_SVG}
+                                    {ARROW_SVG}
+                                </i>
+                            </button>
                         </div>
                     )}
-                </PortfolioFilterSort>
+                </div>
             </div>
         </section>
     );

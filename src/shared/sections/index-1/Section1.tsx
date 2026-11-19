@@ -13,10 +13,10 @@ function ArrowIcon() {
 }
 
 const heroServices = [
-    "Web Development",
-    "Motion Graphics",
-    "Brand Strategy",
-    "Product Design",
+    "Brand Identity & Communication",
+    "Creative Direction & Production",
+    "Digital Design & Experiences",
+    "Demand Generation & Growth",
 ];
 
 export default function Section1() {
@@ -56,7 +56,9 @@ export default function Section1() {
                         <div className="col-xxl-6 col-xl-7 col-lg-8 col-12">
                             <div className="at-hero-content mb-30">
                                 <span className="at-hero-subtitle text-white mb-10 d-inline-block at_fade_anim">
-                                    B2B Marketing Agency
+                                  
+
+Your Brand, Our Flavours.
                                 </span>
                                 <h2 className="at-hero-title text-white">
                                     <span
@@ -64,7 +66,9 @@ export default function Section1() {
                                         data-delay="0.5"
                                         data-fade-from="top"
                                     >
-                                        Designing with <br /> imagination, <br /> driven by purpose.
+                                        DECODE. <br /> DISTURB. <br /> 
+
+DOMINATE.
                                     </span>
                                 </h2>
                                 <div
@@ -90,8 +94,8 @@ export default function Section1() {
                                         to="/contact-1"
                                     >
                                         <span>
-                                            <span className="text-1">Get a free quote</span>
-                                            <span className="text-2">Get a free quote</span>
+                                            <span className="text-1">Book Consultation</span>
+                                            <span className="text-2">Book Consultation</span>
                                         </span>
                                         <i>
                                             <ArrowIcon />
@@ -102,7 +106,7 @@ export default function Section1() {
                         </div>
                     </div>
                     <div className="row pt-60 at_fade_anim">
-                        <div className="col-xxl-8 col-xl-9 mx-auto">
+                        <div className="col-xxl-12 col-xl-12 mx-auto">
                             <div className="border-bottom border-white opacity-25 mb-20"></div>
                             <div className="at-hero-service-2">
                                 <ul className="d-flex flex-wrap justify-content-lg-between justify-content-around gap-lg-4 gap-2 ps-3">

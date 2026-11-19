@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 import TeamCard1 from "@/shared/cards/TeamCard1";
+import { FOUNDERS } from "@/data/team";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -20,13 +21,6 @@ const LOCATION_SVG = (
         <path d="M0 20L20 40H0V20Z" fill="currentColor" />
     </svg>
 );
-
-const TEAM_MEMBERS = [
-    { linkPost: "/team-details", img: "/assets/imgs/pages/img-17.webp", name: "Darrell Steward", position: "UI/UX Designer" },
-    { linkPost: "/team-details", img: "/assets/imgs/pages/img-18.webp", name: "Amelia Courtney", position: "Project Manager" },
-    { linkPost: "/team-details", img: "/assets/imgs/pages/img-19.webp", name: "Esther Howard", position: "Software Developer" },
-    { linkPost: "/team-details", img: "/assets/imgs/pages/img-20.webp", name: "Jacob Jones", position: "Marketing CEO" },
-];
 
 export default function Section9() {
     return (
@@ -48,7 +42,7 @@ export default function Section9() {
                                 </span>
                                 <h3 className="at-section-title reveal-text mb-lg-0 mb-4">
                                     <RevealText>
-                                        Meet the minds behind Orisa Studio. Rely on our experienced professionals to find
+                                        Meet the minds behind Marketing Makhni. Rely on our experienced professionals to find
                                         solutions tailored just for you.
                                     </RevealText>
                                 </h3>
@@ -95,14 +89,14 @@ export default function Section9() {
                         <div className="col-xxl-4 ms-xxl-auto col-lg-8">
                             <div className="team-grid-wrap">
                                 <div className="row g-2">
-                                    {TEAM_MEMBERS.map((member) => (
+                                    {FOUNDERS.filter((member) => member.photo).map((member) => (
                                         <TeamCard1
-                                            key={member.name}
+                                            key={member.slug}
                                             classList="col-lg-6 col-md-6 col-sm-6"
-                                            linkPost={member.linkPost}
-                                            img={member.img}
+                                            linkPost="/about"
+                                            img={member.photo!}
                                             name={member.name}
-                                            position={member.position}
+                                            position={member.role}
                                         />
                                     ))}
                                 </div>

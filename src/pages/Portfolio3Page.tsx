@@ -5,7 +5,7 @@ import Section2 from "@/shared/sections/about-3/Section7";
 export default function Portfolio3Page() {
   return (
     <>
-      <PageMeta title="Orisa - Portfolio3" />
+      <PageMeta title="Marketing Makhni - Portfolio" />
             <Section1 />
             <Section2 />
         

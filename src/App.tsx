@@ -1,16 +1,11 @@
-import { Route, Routes } from "react-router-dom";
-import { Analytics } from "@vercel/analytics/next"
+import { Navigate, Route, Routes } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import MainLayout from "@/layouts/MainLayout";
 import Home1Page from "@/pages/Home1Page";
 import About2Page from "@/pages/About2Page";
 import Services2Page from "@/pages/Services2Page";
 import Portfolio3Page from "@/pages/Portfolio3Page";
-import PortfolioDetails1Page from "@/pages/PortfolioDetails1Page";
-import PortfolioDetails2Page from "@/pages/PortfolioDetails2Page";
-import PortfolioDetails3Page from "@/pages/PortfolioDetails3Page";
-import PortfolioDetails4Page from "@/pages/PortfolioDetails4Page";
-import PortfolioDetails5Page from "@/pages/PortfolioDetails5Page";
-import PortfolioDetails6Page from "@/pages/PortfolioDetails6Page";
+import PortfolioDetailPage from "@/pages/PortfolioDetailPage";
 import Archive2Page from "@/pages/Archive2Page";
 import BlogDetailsPage from "@/pages/BlogDetailsPage";
 import Contact1Page from "@/pages/Contact1Page";
@@ -18,6 +13,8 @@ import NotFoundPage from "@/pages/NotFoundPage";
 
 export default function App() {
   return (
+    <>
+    <Analytics />
     <Routes>
       <Route element={<MainLayout headerStyle={1} footerStyle={1} />}>
         {/* Main Index Page - Marketing Makhni Home */}
@@ -35,14 +32,15 @@ export default function App() {
         <Route path="/portfolio-3" element={<Portfolio3Page />} />
         <Route path="/portfolio" element={<Portfolio3Page />} />
 
-        {/* Marketing Makhni Portfolio Details */}
-        <Route path="/portfolio-details-1" element={<PortfolioDetails1Page />} />
-        <Route path="/portfolio-details-2" element={<PortfolioDetails2Page />} />
-        <Route path="/portfolio-details-3" element={<PortfolioDetails3Page />} />
-        <Route path="/portfolio-details-4" element={<PortfolioDetails4Page />} />
-        <Route path="/portfolio-details-5" element={<PortfolioDetails5Page />} />
-        <Route path="/portfolio-details-6" element={<PortfolioDetails6Page />} />
-        <Route path="/portfolio-details" element={<PortfolioDetails1Page />} />
+        {/* Marketing Makhni Portfolio Details - one page per project in src/data/portfolio.json */}
+        <Route path="/portfolio/:id" element={<PortfolioDetailPage />} />
+        <Route path="/portfolio-details" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/portfolio-details-1" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/portfolio-details-2" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/portfolio-details-3" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/portfolio-details-4" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/portfolio-details-5" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/portfolio-details-6" element={<Navigate to="/portfolio" replace />} />
 
         {/* Marketing Makhni Blogs Page */}
         <Route path="/archive-2" element={<Archive2Page />} />
@@ -57,9 +55,20 @@ export default function App() {
         <Route path="/contact-1" element={<Contact1Page />} />
         <Route path="/contact" element={<Contact1Page />} />
 
+        {/* Legacy theme paths without their own page: redirect to the closest real page */}
+        <Route path="/portfolio-1" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/portfolio-2" element={<Navigate to="/portfolio" replace />} />
+        <Route path="/archive-1" element={<Navigate to="/blogs" replace />} />
+        <Route path="/services-details" element={<Navigate to="/services" replace />} />
+        <Route path="/team" element={<Navigate to="/about" replace />} />
+        <Route path="/team-details" element={<Navigate to="/about" replace />} />
+        <Route path="/pricing" element={<Navigate to="/contact" replace />} />
+        <Route path="/faqs" element={<Navigate to="/contact" replace />} />
+
         {/* 404 Not Found Page */}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    </>
   );
 }

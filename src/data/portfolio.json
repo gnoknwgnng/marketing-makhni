@@ -1,0 +1,344 @@
+{
+  "categories": [
+    {
+      "id": "web",
+      "label": "Websites"
+    },
+    {
+      "id": "brand",
+      "label": "Branding"
+    },
+    {
+      "id": "product",
+      "label": "Product design & 3D"
+    },
+    {
+      "id": "video",
+      "label": "Video production"
+    },
+    {
+      "id": "motion",
+      "label": "Motion design"
+    },
+    {
+      "id": "influencer",
+      "label": "Influencer collaborations"
+    },
+    {
+      "id": "social",
+      "label": "Social media"
+    },
+    {
+      "id": "outdoor",
+      "label": "Outdoor & print"
+    }
+  ],
+  "items": [
+    {
+      "id": "headshot-campaign",
+      "client": "Headshot Energy Drink",
+      "title": "“Dimaag Khol De” campaign",
+      "categories": [
+        "brand",
+        "outdoor"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p07.webp",
+        "/assets/imgs/portfolio/p06.webp",
+        "/assets/imgs/portfolio/p05.webp"
+      ]
+    },
+    {
+      "id": "headshot-website",
+      "client": "Headshot Energy Drink",
+      "title": "Website",
+      "categories": [
+        "web"
+      ],
+      "description": "UI meets identity. UX meets clarity. We designed the entire website from layout to interactions for seamless product discovery and conversion.",
+      "links": [
+        {
+          "label": "Visit preview website",
+          "url": "https://fulfilled-style-519134.framer.app/"
+        }
+      ],
+      "images": [
+        "/assets/imgs/portfolio/p08.webp"
+      ]
+    },
+    {
+      "id": "silk-tea-store",
+      "client": "Silk Tea",
+      "title": "Shopify store",
+      "categories": [
+        "web"
+      ],
+      "description": "Tradition meets tech. We designed and developed Silk Tea’s entire Shopify store from storytelling visuals to seamless shopping UX.",
+      "links": [
+        {
+          "label": "Visit website",
+          "url": "https://silktea.in/"
+        }
+      ],
+      "images": [
+        "/assets/imgs/portfolio/p14.webp"
+      ]
+    },
+    {
+      "id": "silk-tea-brand",
+      "client": "Silk Tea",
+      "title": "Branding, social media & website design",
+      "categories": [
+        "brand",
+        "social"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p13.webp"
+      ]
+    },
+    {
+      "id": "product-3d",
+      "client": null,
+      "title": "Product design, 3D modelling & rendering",
+      "categories": [
+        "product"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p10.webp"
+      ]
+    },
+    {
+      "id": "trip-trip-landing",
+      "client": "Trip Trip",
+      "title": "Pre-launch landing page",
+      "categories": [
+        "web",
+        "brand"
+      ],
+      "description": "Coming soon, but crafted already. From identity to interactivity, this landing page is just the beginning of Trip Trip.",
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p15.webp",
+        "/assets/imgs/portfolio/p16.webp"
+      ]
+    },
+    {
+      "id": "trip-trip-creatives",
+      "client": "Trip Trip",
+      "title": "Travel creatives",
+      "categories": [
+        "social",
+        "outdoor"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p27.webp",
+        "/assets/imgs/portfolio/p28.webp"
+      ]
+    },
+    {
+      "id": "inclusif-posters",
+      "client": "Inclusif",
+      "title": "Cosmetics product posters",
+      "categories": [
+        "product",
+        "outdoor"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p12.webp",
+        "/assets/imgs/portfolio/p11.webp"
+      ]
+    },
+    {
+      "id": "oigs",
+      "client": "Online Indian Grocery Store",
+      "title": "Brand identity & social media",
+      "categories": [
+        "brand",
+        "social"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p19.webp",
+        "/assets/imgs/portfolio/p37.webp"
+      ]
+    },
+    {
+      "id": "resellpur-creators",
+      "client": "Resellpur",
+      "title": "Creator collaboration",
+      "categories": [
+        "influencer",
+        "video"
+      ],
+      "description": "When creators talk, your audience listens. We managed this creator collaboration for Resellpur, from influencer sourcing to content strategy and execution.",
+      "links": [
+        {
+          "label": "View reel",
+          "url": "https://www.instagram.com/reel/DItXjGNSpie/"
+        }
+      ],
+      "images": [
+        "/assets/imgs/portfolio/p29.webp"
+      ]
+    },
+    {
+      "id": "video-production",
+      "client": null,
+      "title": "Video production",
+      "categories": [
+        "video"
+      ],
+      "description": "Every detail, every word, every shot crafted by our team. Full-service production that brings your stories to life.",
+      "links": [
+        {
+          "label": "View reel 1",
+          "url": "https://www.instagram.com/reel/DEHx4DQB4vs/"
+        },
+        {
+          "label": "View reel 2",
+          "url": "https://www.instagram.com/reel/DFxQMoOTPbM/"
+        },
+        {
+          "label": "View reel 3",
+          "url": "https://www.instagram.com/reel/DItj5vjz5N_/"
+        }
+      ],
+      "images": [
+        "/assets/imgs/portfolio/p24.webp",
+        "/assets/imgs/portfolio/p26.webp"
+      ]
+    },
+    {
+      "id": "motion-design",
+      "client": null,
+      "title": "Scene creation & motion design",
+      "categories": [
+        "motion",
+        "video"
+      ],
+      "description": "We didn’t just film this: we imagined it, built it, moved it. Scene creation, motion design, parallax animation. Fully crafted in-house.",
+      "links": [
+        {
+          "label": "View reel",
+          "url": "https://www.instagram.com/reel/DGu-J1TMYkB/"
+        }
+      ],
+      "images": [
+        "/assets/imgs/portfolio/p25.webp"
+      ]
+    },
+    {
+      "id": "rotaract",
+      "client": "Rotaract Club",
+      "title": "Rotalympics poster & event badges",
+      "categories": [
+        "outdoor",
+        "brand"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p17.webp",
+        "/assets/imgs/portfolio/p22.webp"
+      ]
+    },
+    {
+      "id": "boxx-era",
+      "client": "Boxx Era",
+      "title": "Social media",
+      "categories": [
+        "social"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p35.webp"
+      ]
+    },
+    {
+      "id": "genesis",
+      "client": "Genesis Midwest",
+      "title": "Social media",
+      "categories": [
+        "social"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p38.webp",
+        "/assets/imgs/portfolio/p39.webp"
+      ]
+    },
+    {
+      "id": "social-content",
+      "client": null,
+      "title": "Social media & content creation",
+      "categories": [
+        "social"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p23.webp",
+        "/assets/imgs/portfolio/p32.webp",
+        "/assets/imgs/portfolio/p31.webp",
+        "/assets/imgs/portfolio/p34.webp",
+        "/assets/imgs/portfolio/p30.webp",
+        "/assets/imgs/portfolio/p33.webp",
+        "/assets/imgs/portfolio/p36.webp"
+      ]
+    },
+    {
+      "id": "outdoor-print",
+      "client": null,
+      "title": "Outdoor, event & print creatives",
+      "categories": [
+        "outdoor"
+      ],
+      "description": null,
+      "links": [],
+      "images": [
+        "/assets/imgs/portfolio/p04.webp",
+        "/assets/imgs/portfolio/p18.webp",
+        "/assets/imgs/portfolio/p20.webp",
+        "/assets/imgs/portfolio/p21.webp",
+        "/assets/imgs/portfolio/p09.webp"
+      ]
+    },
+    {
+      "id": "uttarakhand",
+      "client": "Govt. of Uttarakhand",
+      "title": "Mukhyamantri Yuva Vidyarthi Manthan",
+      "categories": [
+        "social",
+        "video"
+      ],
+      "description": "Full social media strategy plus campaign brand film; 2,67,744 student entries.",
+      "links": [],
+      "images": []
+    },
+    {
+      "id": "panthera",
+      "client": "Panthera (Alcoverse)",
+      "title": "Title Sponsor, Great Indian Beer Fest Delhi",
+      "categories": [
+        "outdoor",
+        "brand"
+      ],
+      "description": "Creatives, operations, standees, bar counters and interviews.",
+      "links": [],
+      "images": []
+    }
+  ]
+}

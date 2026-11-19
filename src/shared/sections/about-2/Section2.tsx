@@ -1,6 +1,7 @@
 import RevealText from "@/shared/effects/RevealText";
 import OdometerCounter from "@/shared/elements/OdometerCounter";
 import TeamCard2 from "@/shared/cards/TeamCard2";
+import { TEAM } from "@/data/team";
 
 // About 2 Section 2 - Our Team
 
@@ -12,33 +13,6 @@ const ARROW_SVG = (
         />
     </svg>
 );
-
-const TEAM_MEMBERS = [
-    {
-        classList: "col-xxl-4 col-lg-6 col-12",
-        link: "/team-details",
-        img: "/assets/imgs/pages/img-123.webp",
-        name: "Alex Morgan",
-        delay: ".2",
-        position: "Creative Director",
-    },
-    {
-        classList: "col-xxl-4 col-lg-6 col-12",
-        link: "/team-details",
-        img: "/assets/imgs/pages/img-124.webp",
-        name: "Lena Park",
-        delay: ".5",
-        position: "Data & Analytics Lead",
-    },
-    {
-        classList: "col-xxl-4 col-lg-6 col-12",
-        link: "/team-details",
-        img: "/assets/imgs/pages/img-125.webp",
-        name: "Daniel Park",
-        delay: ".8",
-        position: "Technology Architect",
-    },
-];
 
 export default function Section2() {
     return (
@@ -74,15 +48,15 @@ export default function Section2() {
                     </div>
                 </div>
                 <div className="row g-4">
-                    {TEAM_MEMBERS.map((member, i) => (
+                    {TEAM.map((member) => (
                         <TeamCard2
-                            key={i}
-                            classList={member.classList}
-                            link={member.link}
-                            img={member.img}
+                            key={member.slug}
+                            classList="col-xl-3 col-lg-4 col-sm-6 col-12"
+                            link={member.linkedin}
+                            img={member.photo}
                             name={member.name}
-                            delay={member.delay}
-                            position={member.position}
+                            position={member.role}
+                            socialLinks={[{ key: "linkedin", label: "LinkedIn", href: member.linkedin }]}
                         />
                     ))}
                 </div>

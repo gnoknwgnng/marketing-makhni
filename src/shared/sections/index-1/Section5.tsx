@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 import PortfolioCard1 from "@/shared/cards/PortfolioCard1";
+import { PORTFOLIO_ITEMS, categoryLabel, projectLink, type PortfolioItem } from "@/data/portfolio";
 
 const CUBE_SVG = (
     <img
@@ -19,57 +20,12 @@ const ARROW_CIRCLE_SVG = (
     </svg>
 );
 
-const PORTFOLIO_ITEMS = [
-    {
-        classList: "mb-55",
-        link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-11.webp",
-        title: "Noirform",
-        description: "Brand art direction & visual identity",
-        tags: [
-            { label: "Branding", href: "#" },
-            { label: "Web Design", href: "#" },
-            { label: "Web development", href: "#" },
-        ],
-    },
-    {
-        classList: "mb-55",
-        link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-12.webp",
-        title: "Nebula",
-        description: "UI/UX & product design for digital platforms",
-        tags: [
-            { label: "Branding", href: "#" },
-            { label: "Web Design", href: "#" },
-            { label: "Web development", href: "#" },
-        ],
-    },
-    {
-        classList: "mb-55",
-        link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-13.webp",
-        title: "Voidline",
-        description: "3D animation & motion branding",
-        tags: [
-            { label: "Branding", href: "#" },
-            { label: "Web Design", href: "#" },
-            { label: "Web development", href: "#" },
-        ],
-    },
-    {
-        classList: "mb-55",
-        link: "/portfolio-details-1",
-        img: "/assets/imgs/pages/img-14.webp",
-        title: "Lumen",
-        description: "Branding system for modern startups",
-        tags: [
-            { label: "brand strategy", href: "#" },
-            { label: "visual identity", href: "#" },
-            { label: "startup branding", href: "#" },
-            { label: "design system", href: "#" },
-        ],
-    },
-];
+// Projects shown on the home page, in this order (ids from src/data/portfolio.json)
+const FEATURED_IDS = ["headshot-campaign", "silk-tea-store", "trip-trip-landing", "oigs"];
+
+const FEATURED_PROJECTS = FEATURED_IDS.map((id) => PORTFOLIO_ITEMS.find((item) => item.id === id)).filter(
+    (item): item is PortfolioItem => Boolean(item && item.images.length),
+);
 
 export default function Section5({ classList = "" }: { classList?: string }) {
     return (
@@ -81,22 +37,22 @@ export default function Section5({ classList = "" }: { classList?: string }) {
                             {CUBE_SVG}
                             <h2 className="alt-section-title lh-1 mb-30 reveal-text">
                                 <RevealText>
-                                    Selected work we&apos;re proud of
+                                   Selected work  
+built to make brands grow.
                                 </RevealText>
                             </h2>
                             <div className="at_fade_anim" data-delay=".3">
                                 <p className="mg-portfolio-dec mb-50">
-                                    A curated selection of projects where strategy, creativity, and craftsmanship come together to build meaningful and enduring brand experiences.
-                                </p>
+                                  A curated collection of brands we've partnered with, challenges we've solved, and ideas we've brought to life. From brand strategy and digital experiences to marketing and growth, every project is driven by purpose and measurable impact.    </p>
                             </div>
                             <div className="at-btn-group at_fade_anim" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
-                                <Link className="at-btn-circle" to="/portfolio-1">
+                                <Link className="at-btn-circle" to="/portfolio">
                                     {ARROW_CIRCLE_SVG}
                                 </Link>
-                                <Link className="at-btn z-index-1" to="/portfolio-1">
+                                <Link className="at-btn z-index-1" to="/portfolio">
                                     View latest projects
                                 </Link>
-                                <Link className="at-btn-circle" to="/portfolio-1">
+                                <Link className="at-btn-circle" to="/portfolio">
                                     {ARROW_CIRCLE_SVG}
                                 </Link>
                             </div>
@@ -104,15 +60,15 @@ export default function Section5({ classList = "" }: { classList?: string }) {
                     </div>
                     <div className="col-lg-7 ms-auto">
                         <div className="mg-portfolio-item-wrap ml-130 mb-40">
-                            {PORTFOLIO_ITEMS.map((item, idx) => (
+                            {FEATURED_PROJECTS.map((item) => (
                                 <PortfolioCard1
-                                    key={idx}
-                                    link={item.link}
-                                    img={item.img}
-                                    title={item.title}
-                                    description={item.description}
-                                    tags={item.tags}
-                                    classList={item.classList}
+                                    key={item.id}
+                                    link={projectLink(item)}
+                                    img={item.images[0]}
+                                    title={item.client ?? item.title}
+                                    description={item.client ? item.title : ""}
+                                    tags={item.categories.map((cat) => ({ label: categoryLabel(cat), href: "#" }))}
+                                    classList="mb-55"
                                 />
                             ))}
                         </div>

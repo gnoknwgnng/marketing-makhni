@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import { initials } from "@/data/team";
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 const SOCIAL_ICONS = {
     linkedin: (
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -12,8 +15,10 @@ const DEFAULT_SOCIAL_LINKS: { key: keyof typeof SOCIAL_ICONS; label: string }[] 
 ];
 
 export type TeamCard2Props = {
-    img: string;
+    /** Photo URL. When missing, the card shows the initials instead. */
+    img?: string | null;
     name: string;
+    /** Where the name links to. External URLs open in a new tab. */
     link: string;
     position: string;
     classList?: string;
@@ -31,6 +36,19 @@ export default function TeamCard2({
 }: TeamCard2Props) {
     const links = socialLinks ?? DEFAULT_SOCIAL_LINKS.map(({ key, label }) => ({ href: "#", label, key }));
 
+    const nameHeading = (
+        <h5
+            className="fw-600 m-0 text-white"
+            style={{
+                fontSize: "clamp(16px, 1.3vw, 20px)",
+                letterSpacing: "-0.02em",
+                lineHeight: 1.2,
+            }}
+        >
+            {name}
+        </h5>
+    );
+
     return (
         <div className={[classList].filter(Boolean).join(" ")}>
             <div className="team-card-2" style={{ position: "relative", borderRadius: "20px", overflow: "hidden" }}>
@@ -45,21 +63,41 @@ export default function TeamCard2({
                     }}
                 >
                     <div className="anim-zoomin" style={{ width: "100%", height: "100%" }}>
-                        <img
-                            src={img}
-                            alt={name}
-                            className="img-cover"
-                            width={450}
-                            height={550}
-                            loading="lazy"
-                            style={{
-                                display: "block",
-                                width: "100%",
-                                height: "auto",
-                                aspectRatio: "4/5",
-                                objectFit: "cover",
-                            }}
-                        />
+                        {img ? (
+                            <img
+                                src={img}
+                                alt={name}
+                                className="img-cover"
+                                width={400}
+                                height={400}
+                                loading="lazy"
+                                style={{
+                                    display: "block",
+                                    width: "100%",
+                                    height: "auto",
+                                    aspectRatio: "1/1",
+                                    objectFit: "cover",
+                                }}
+                            />
+                        ) : (
+                            <div
+                                aria-hidden="true"
+                                style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    width: "100%",
+                                    aspectRatio: "1/1",
+                                    background: "linear-gradient(135deg, #2a2a2a 0%, #111111 100%)",
+                                    color: "rgba(255, 255, 255, 0.85)",
+                                    fontSize: "clamp(48px, 6vw, 84px)",
+                                    fontWeight: 600,
+                                    letterSpacing: "-0.02em",
+                                }}
+                            >
+                                {initials(name)}
+                            </div>
+                        )}
                     </div>
 
                     {/* Bottom overlay with gradient, always visible */}
@@ -90,18 +128,20 @@ export default function TeamCard2({
                                 minWidth: 0,
                             }}
                         >
-                            <Link to={link} className="text-white text-decoration-none">
-                                <h5
-                                    className="fw-600 m-0 text-white"
-                                    style={{
-                                        fontSize: "clamp(18px, 1.4vw, 22px)",
-                                        letterSpacing: "-0.02em",
-                                        lineHeight: 1.2,
-                                    }}
+                            {isExternal(link) ? (
+                                <a
+                                    href={link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-white text-decoration-none"
                                 >
-                                    {name}
-                                </h5>
-                            </Link>
+                                    {nameHeading}
+                                </a>
+                            ) : (
+                                <Link to={link} className="text-white text-decoration-none">
+                                    {nameHeading}
+                                </Link>
+                            )}
                             <span
                                 style={{
                                     display: "inline-block",
@@ -136,13 +176,14 @@ export default function TeamCard2({
                                 <a
                                     key={item.key}
                                     href={item.href}
+                                    {...(isExternal(item.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                                     className="team-card-2__social-link"
-                                    aria-label={item.label}
+                                    aria-label={`${name} on ${item.label}`}
                                     style={{
                                         display: "inline-flex",
                                         alignItems: "center",
                                         gap: "6px",
-                                        padding: "6px 12px",
+                                        padding: "9px",
                                         background: "rgba(255, 255, 255, 0.15)",
                                         backdropFilter: "blur(6px)",
                                         WebkitBackdropFilter: "blur(6px)",
@@ -165,7 +206,6 @@ export default function TeamCard2({
                                     }}
                                 >
                                     {SOCIAL_ICONS[item.key]}
-                                    <span>{item.label}</span>
                                 </a>
                             ))}
                         </div>

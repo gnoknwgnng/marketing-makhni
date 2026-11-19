@@ -31,8 +31,7 @@ export default function Section2() {
                             </span>
                             <h3 className="at-section-title mb-0">
                                 <span className="">
-                                    We shape animated stories that inspire and engage, uniting thoughtful design, fluid motion, and digital craftsmanship.
-                                </span>
+                                  We shape brands that connect with people, inspire possibilities and grow through thoughtful strategy, creative expression and digital craftsmanship.  </span>
                                 <span className="at-about-btn-transform ml-20">
                                     <Link className="at-btn" to="/contact-1">
                                         <span>
@@ -46,42 +45,11 @@ export default function Section2() {
                         </div>
                     </div>
                 </div>
-                <div className="at-about-border mt-20 pt-55">
+                <div className="at-about-border">
                     <div className="row">
-                        <div className="col-xxl-2 col-lg-3 col-md-7 mb-md-5">
-                            <div className="at-about-subtitle-wrap mb-30">
-                                <span className="at-about-subtitle">
-                                    <img
-                                        className="mb-10"
-                                        src="/assets/imgs/MM square.png"
-                                        alt="Marketing Makhni"
-                                        width={40}
-                                        height={40}
-                                        style={{ objectFit: "contain" }}
-                                    />
-                                    <br className="d-block" />
-                                    We build <span className="fw-700">bold</span>, resilient brands designed to leave a lasting <br />
-                                    mark on the world.
-                                </span>
-                            </div>
-                            <div className="d-flex align-items-center">
-                                <div className="block-author d-flex align-items-center position-relative">
-                                    {AVATARS.map((avatar, i) => (
-                                        <div key={i} className={`avatar overflow-hidden ${avatar.zClass}`}>
-                                            <Link to="/team-details">
-                                                <img
-                                                    src={avatar.src}
-                                                    alt={avatar.alt}
-                                                    width={48}
-                                                    height={48} loading="lazy" />
-                                            </Link>
-                                        </div>
-                                    ))}
-                                </div>
-                                <div className="fz-font-md fw-600 text-nowrap">
-                                    <OdometerCounter count={15} suffix="+" />
-                                </div>
-                            </div>
+                        <div className="col-xxl-2 col-lg-6 col-md-7 mb-md-5">
+                           
+                       
                         </div>
                         <div className="col-lg-1 col-md-3 col-5 align-self-end ms-auto">
                             <div className="at-about-svg-wrap move-up">
@@ -96,7 +64,7 @@ export default function Section2() {
                                 </svg>
                             </div>
                         </div>
-                        <div className="col-lg-8 ms-auto">
+                        <div className="col-lg-12  ms-auto">
                             <div className="at-about-thumb-wrap ml-75">
                                 <div className="row gx-80">
                                     <div className="col-lg-6 col-md-6">
@@ -118,20 +86,26 @@ export default function Section2() {
                                                 </div>
                                             </div>
                                             <div className="at-about-content">
-                                                <h3 className="at-about-title mb-10 at-char-animation">Creative Expertise</h3>
+                                                <h3 className="at-about-title mb-10 at-char-animation">Creative Thinking</h3>
                                                 <p className="at-about-dec at_fade_anim">
-                                                    With over a decade of design expertise, we create tailored solutions that engage audiences, build meaningful connections, and elevate brands with creativity and intent.
-                                                </p>
+                                               We believe creativity is more than making things look good. It's about finding interesting ways to communicate ideas, express a brand's personality and make people feel something. It is the difference between simply being seen and actually being remembered.<br/><br/>
+
+From developing distinctive visual identities and creative concepts to producing compelling campaigns, engaging content, films, motion graphics and digital experiences, we turn ideas into expressions that give brands character. We bring together imagination, design sensibility and a clear understanding of the audience to create work that feels fresh, purposeful and unmistakably its own.<br/><br/>
+
+Whether it's a complete brand identity, a campaign that challenges the ordinary or content that sparks conversation, we approach every project with curiosity, intent and a willingness to explore what hasn't been done before.   </p>
                                             </div>
                                         </div>
                                     </div>
                                     <div className="col-lg-6 col-md-6">
                                         <div className="at-about-item mb-40 d-flex flex-column gap-4">
                                             <div className="at-about-content order-2 order-md-1">
-                                                <h3 className="at-about-title mb-10 at-char-animation">Experience & Innovation</h3>
+                                                <h3 className="at-about-title mb-10 at-char-animation">Strategy & Growth</h3>
                                                 <p className="at-about-dec at_fade_anim">
-                                                    Backed by a decade of creative experience, we craft visual experiences that bring together strategy, design, and technology to grow brands, inspire audiences, and create meaningful impact.
-                                                </p>
+                                                Creative ideas create possibilities, but the right strategy gives them direction and purpose. We believe meaningful growth begins with understanding how a business works, what its customers value, where the opportunities lie and what it takes to move forward.<br/><br/>
+
+We combine market intelligence, consumer understanding and commercial thinking to develop strategies that connect brand-building with business objectives. From positioning and go-to-market planning to digital marketing, performance campaigns, audience development and commerce expansion, we bring the different pieces of growth together.<br/><br/>
+
+Our approach doesn't end with planning or launching a campaign. We stay close to execution, understand what the numbers are telling us, identify what can be improved and continuously look for ways to create better outcomes. The goal is simple: help businesses build stronger market positions, reach the right people and turn opportunities into sustainable growth.  </p>
                                             </div>
                                             <div className="anim-zoomin-wrap order-1 order-md-2">
                                                 <div className="at-about-thumb fix anim-zoomin">
