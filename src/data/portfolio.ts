@@ -24,3 +24,12 @@ export const projectName = (item: PortfolioItem) => (item.client ? `${item.clien
 export const projectLink = (item: PortfolioItem) => `/portfolio/${item.id}`;
 
 export const findProject = (id: string | undefined) => PORTFOLIO_ITEMS.find((item) => item.id === id);
+
+export type PortfolioClient = {
+    name: string;
+    logo: string;
+    /** Logo is light-coloured and needs a dark tile behind it. */
+    dark?: boolean;
+};
+
+export const PORTFOLIO_CLIENTS = portfolioData.clients as PortfolioClient[];

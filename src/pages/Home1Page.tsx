@@ -1,4 +1,5 @@
 import PageMeta from "@/seo/PageMeta";
+import ClientLogos from "@/shared/sections/clients/ClientLogos";
 import ServiceImageHoverEffect from "@/shared/effects/ServiceImageHoverEffect";
 import Section1 from "@/shared/sections/index-1/Section1";
 import Section2 from "@/shared/sections/index-1/Section2";
@@ -23,6 +24,7 @@ export default function Home1Page() {
                     <Section4 />
                 </ServiceImageHoverEffect>
                 <Section5 />
+                <ClientLogos />
                 <Section6 />
                 <Section7 />
                 <Section8 />

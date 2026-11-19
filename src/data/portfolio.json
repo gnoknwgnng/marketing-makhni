@@ -340,5 +340,60 @@
       "links": [],
       "images": []
     }
+  ],
+  "clients": [
+    {
+      "name": "Silk Tea",
+      "logo": "/assets/imgs/clients/silk-tea.png"
+    },
+    {
+      "name": "Online Indian Grocery Store",
+      "logo": "/assets/imgs/clients/oigs.png"
+    },
+    {
+      "name": "mio.",
+      "logo": "/assets/imgs/clients/mio.png"
+    },
+    {
+      "name": "Trip Trip",
+      "logo": "/assets/imgs/clients/trip-trip.png"
+    },
+    {
+      "name": "Inclusif",
+      "logo": "/assets/imgs/clients/inclusif.png"
+    },
+    {
+      "name": "MJ Wealth",
+      "logo": "/assets/imgs/clients/mj-wealth.png"
+    },
+    {
+      "name": "Rotaract RI District 3011",
+      "logo": "/assets/imgs/clients/rotaract-3011.png"
+    },
+    {
+      "name": "Boxx Era",
+      "logo": "/assets/imgs/clients/boxx-era.png"
+    },
+    {
+      "name": "Business Co-ordination House",
+      "logo": "/assets/imgs/clients/bch.png"
+    },
+    {
+      "name": "StumpMike",
+      "logo": "/assets/imgs/clients/stumpmike.png"
+    },
+    {
+      "name": "Antidote11",
+      "logo": "/assets/imgs/clients/antidote11.png",
+      "dark": true
+    },
+    {
+      "name": "OGMEN",
+      "logo": "/assets/imgs/clients/ogmen.png"
+    },
+    {
+      "name": "Resellpur",
+      "logo": "/assets/imgs/clients/resellpur.png"
+    }
   ]
 }
