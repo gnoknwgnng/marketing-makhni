@@ -25,32 +25,13 @@ export default function Section1() {
             {/* at-hero-area */}
             <div
                 className="at-hero-area scene p-relative z-index-1 bg-position fix at-hero-spacing bg-primary-1 overflow-hidden"
-                data-background="/assets/imgs/pages/bg-img.webp"
+                data-background="/assets/imgs/brand/hero-maze.webp"
                 data-parallax-scene
                 data-scalar-x="18"
                 data-scalar-y="18"
                 data-friction-x="0.12"
                 data-friction-y="0.12"
             >
-                <div
-                    className="at-hero-bg at_fade_anim overflow-visible"
-                    data-speed=".8"
-                    data-delay=".4"
-                    data-fade-from="bottom"
-                    data-ease="bounce"
-                    data-parallax
-                    data-parallax-speed="0.45"
-                    data-parallax-range="100"
-                >
-                    <img
-                        width={1190}
-                        height={1043}
-                        className="layer"
-                        data-depth=".1"
-                        src="/assets/imgs/pages/img-1.webp"
-                        alt="orisa"
-                        style={{ width: "auto", height: "auto", alignSelf: "flex-end" }} loading="lazy" />
-                </div>
                 <div className="container p-relative">
                     <div className="row align-items-end justify-content-between">
                         <div className="col-xxl-6 col-xl-7 col-lg-8 col-12">

@@ -60,8 +60,8 @@ export default function Section12() {
                 <img
                     data-speed=".4"
                     className="img-cover"
-                    src="/assets/imgs/pages/img-22.webp"
-                    alt="orisa" loading="lazy" />
+                    src="/assets/imgs/brand/red-backdrop.webp"
+                    alt="" loading="lazy" />
             </div>
             <div className="position-absolute top-0 bottom-0 start-0 end-0">
                 <div className="container">

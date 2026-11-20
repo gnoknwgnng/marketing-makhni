@@ -79,8 +79,8 @@ export default function Section2() {
                                                         data-parallax
                                                         data-parallax-speed="0.45"
                                                         data-parallax-range="100"
-                                                        src="/assets/imgs/pages/img-3.webp"
-                                                        alt="orisa"
+                                                        src="/assets/imgs/brand/creative-blocks.webp"
+                                                        alt="A hand holding blocks of creative tools"
                                                         width={600}
                                                         height={450} loading="lazy" />
                                                 </div>
@@ -114,8 +114,8 @@ Our approach doesn't end with planning or launching a campaign. We stay close to
                                                         data-delay=".4"
                                                         data-fade-from="bottom"
                                                         data-ease="bounce"
-                                                        src="/assets/imgs/pages/img-4.webp"
-                                                        alt="orisa"
+                                                        src="/assets/imgs/brand/strategy-chess.webp"
+                                                        alt="A hand placing a chess queen beside a knight"
                                                         width={500}
                                                         height={450} loading="lazy" />
                                                 </div>
