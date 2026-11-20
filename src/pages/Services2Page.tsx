@@ -8,7 +8,10 @@ import Section5 from "@/shared/sections/services-2/Section3";
 export default function Services2Page() {
   return (
     <>
-      <PageMeta title="Marketing Makhni - Our Services" />
+      <PageMeta
+        title="Services - Marketing Makhni"
+        description="Brand identity and communication, creative direction and production, digital design and experiences, and demand generation and growth."
+      />
                 <Section1 />
                 <Section2 />
                 <Section3 />

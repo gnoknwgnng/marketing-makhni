@@ -7,7 +7,10 @@ import Section6 from "@/shared/sections/about-1/Section4";
 export default function About2Page() {
   return (
     <>
-      <PageMeta title="Marketing Makhni - About Us" />
+      <PageMeta
+        title="About Us - Marketing Makhni"
+        description="Meet the founders and team behind Marketing Makhni, the strategists, designers, writers and filmmakers who build and grow brands."
+      />
       <Section1 />
       <Section2 />
       <Section5 />

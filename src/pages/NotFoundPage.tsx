@@ -54,24 +54,8 @@ export default function NotFoundPage() {
                                 <RevealText>Oops! That page can&apos;t be found.</RevealText>
                             </h1>
                             <p className="fw-400 fz-font-3xl neutral-900 mb-40 w-75 lh-sm">
-                                It looks like nothing was found at this location. Maybe try one of the links below or a search?
+                                It looks like nothing was found at this location. Head back home, or use the menu to find what you need.
                             </p>
-                            <form action="/page-search-results" method="get" className="w-75 pt-50 pb-60">
-                                <div className="at-search-form-input opacity-100">
-                                    <input type="text" name="q" placeholder="Search..." required />
-                                    <span className="at-search-focus-border"></span>
-                                    <button className="at-search-form-btn at-btn" type="submit">
-                                        <span>
-                                            <span className="text-1">Search</span>
-                                            <span className="text-2">Search</span>
-                                        </span>
-                                        <i className="icon-arrow-right">
-                                            {ARROW_RIGHT_SVG}
-                                            {ARROW_RIGHT_SVG}
-                                        </i>
-                                    </button>
-                                </div>
-                            </form>
                             <Link
                                 to="/"
                                 className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0 border-bottom-900 pb-2"
@@ -92,7 +76,7 @@ export default function NotFoundPage() {
                                     data-speed=".8"
                                     className="img-cover"
                                     src="/assets/imgs/pages/img-168.webp"
-                                    alt="Amelia Courtney"
+                                    alt=""
                                     width={480}
                                     height={600}
                                     loading="lazy"

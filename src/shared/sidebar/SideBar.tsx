@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { EXTERNAL_LINK, socialUrl } from "@/data/site";
+import { EXTERNAL_LINK, OFFICE_MAP_URL, socialUrl } from "@/data/site";
 import { OffcanvasMenuMount } from "@/shared/mobile-menu/MobileMenuCloneContext";
 import MenuClone from "@/shared/mobile-menu/MenuClone";
 
@@ -159,7 +159,7 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
                 </a>
               </li>
               <li>
-                <a className="fz-font-lg" href="#" onClick={(e) => e.preventDefault()}>
+                <a className="fz-font-lg" href={OFFICE_MAP_URL} {...EXTERNAL_LINK}>
                   Second Floor, A-61, B-4, Spring Meadows Business Park, <br />
                   SupremeWork Co-working Space, Sector 63, Noida, <br />
                   Uttar Pradesh 201309 India

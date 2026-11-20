@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -9,7 +9,19 @@ const ARROW_SVG = (
     </svg>
 );
 
+const officeTime = () =>
+    new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(
+        new Date(),
+    );
+
 export default function Section12() {
+    const [time, setTime] = useState(officeTime);
+
+    useEffect(() => {
+        const timer = window.setInterval(() => setTime(officeTime()), 30_000);
+        return () => window.clearInterval(timer);
+    }, []);
+
     const sectionRef = useRef<HTMLDivElement>(null);
     const scaleUpRef = useRef<HTMLDivElement>(null);
 
@@ -73,12 +85,9 @@ export default function Section12() {
                                         <img src="/assets/imgs/MM Full Logo.svg" alt="Marketing Makhni" style={{ height: "40px", width: "auto" }} loading="lazy" />
                                     </Link>
                                 </div>
-                                <Link
-                                    className="bg-transparent border px-3 py-1 rounded-pill common-white fz-font-lg"
-                                    to="#"
-                                >
-                                    Local time: 12:30
-                                </Link>
+                                <span className="bg-transparent border px-3 py-1 rounded-pill common-white fz-font-lg">
+                                    Noida time: {time}
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -106,7 +115,7 @@ export default function Section12() {
                         </div>
                         <div className="col-lg-4 col-md-6 ms-auto text-end">
                             <span className="common-white fz-font-lg">
-                                [ A creative studio crafting bold, user-focused digital experiences. At Orisa, we blend
+                                [ A creative studio crafting bold, user-focused digital experiences. At Marketing Makhni, we blend
                                 strategy, design, and innovation to help brands stand out and grow. ]
                             </span>
                         </div>

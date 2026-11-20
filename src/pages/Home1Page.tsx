@@ -17,7 +17,10 @@ import Section13 from "@/shared/sections/index-1/Section13";
 export default function Home1Page() {
   return (
     <>
-      <PageMeta title="Marketing Makhni - Home" />
+      <PageMeta
+        title="Marketing Makhni - Creative Marketing Agency"
+        description="Marketing Makhni is a creative marketing agency in Noida. Brand identity, creative production, digital design and growth marketing for brands that want to be remembered."
+      />
                 <Section1 />
                 <Section2 />
                 <ServiceImageHoverEffect>

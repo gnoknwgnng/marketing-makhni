@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import ContactForm from "@/shared/components/ContactForm";
 import { EXTERNAL_LINK, socialUrl } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
@@ -199,71 +200,7 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                         </div>
                     </div>
                     <div className="col-xxl-8 col-lg-7 ms-auto pt-lg-0 pt-30">
-                        <form className="sec-4-about-form" action="#" method="post">
-                            <div className="sec-4-about-form__field">
-                                <input
-                                    type="text"
-                                    className="sec-4-about-form__input"
-                                    name="name"
-                                    placeholder="Your name *"
-                                    required
-                                    aria-label="Your name"
-                                />
-                            </div>
-                            <div className="sec-4-about-form__field">
-                                <input
-                                    type="email"
-                                    className="sec-4-about-form__input"
-                                    name="email"
-                                    placeholder="Your email *"
-                                    required
-                                    aria-label="Your email"
-                                />
-                            </div>
-                            <div className="sec-4-about-form__field">
-                                <input
-                                    type="tel"
-                                    className="sec-4-about-form__input"
-                                    name="phone"
-                                    placeholder="Your phone *"
-                                    required
-                                    aria-label="Your phone"
-                                />
-                            </div>
-                            <div className="sec-4-about-form__field">
-                                <textarea
-                                    className="sec-4-about-form__input sec-4-about-form__textarea"
-                                    name="message"
-                                    placeholder="Your message *"
-                                    rows={5}
-                                    required
-                                    aria-label="Your message"
-                                />
-                            </div>
-                            <div className="sec-4-about-form__actions">
-                                <button type="submit" className="sec-4-about-form__btn at-btn">
-                                    <span>
-                                        <span className="text-1 text-capitalize">Send Message</span>
-                                        <span className="text-2 text-capitalize">Send Message</span>
-                                    </span>
-                                    <i>
-                                        {ARROW_SVG}
-                                        {ARROW_SVG}
-                                    </i>
-                                </button>
-                            </div>
-                            <p className="sec-4-about-form__disclaimer">
-                                By submitting, you agree to our{" "}
-                                <Link to="#" className="sec-4-about-form__link">
-                                    Terms
-                                </Link>{" "}
-                                and{" "}
-                                <Link to="#" className="sec-4-about-form__link">
-                                    Privacy Policy
-                                </Link>
-                                .
-                            </p>
-                        </form>
+                        <ContactForm />
                     </div>
                 </div>
             </div>

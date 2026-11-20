@@ -8,11 +8,11 @@ const ARROW_SVG = (
 );
 
 const AVATARS = [
-    { src: "/assets/imgs/template/avatar/avatar-1.webp", alt: "orisa", zClass: "z-2" },
-    { src: "/assets/imgs/template/avatar/avatar-2.webp", alt: "orisa", zClass: "z-3" },
-    { src: "/assets/imgs/template/avatar/avatar-3.webp", alt: "orisa", zClass: "z-4" },
-    { src: "/assets/imgs/template/avatar/avatar-4.webp", alt: "orisa", zClass: "z-5" },
-    { src: "/assets/imgs/template/avatar/avatar-5.webp", alt: "orisa", zClass: "z-5" },
+    { src: "/assets/imgs/template/avatar/avatar-1.webp", alt: "", zClass: "z-2" },
+    { src: "/assets/imgs/template/avatar/avatar-2.webp", alt: "", zClass: "z-3" },
+    { src: "/assets/imgs/template/avatar/avatar-3.webp", alt: "", zClass: "z-4" },
+    { src: "/assets/imgs/template/avatar/avatar-4.webp", alt: "", zClass: "z-5" },
+    { src: "/assets/imgs/template/avatar/avatar-5.webp", alt: "", zClass: "z-5" },
 ] as const;
 
 export default function Section2() {

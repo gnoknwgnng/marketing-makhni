@@ -202,7 +202,7 @@ export default function Section1() {
                             <figure className="mt-60 mb-60">
                                 <img
                                     src="/assets/imgs/pages/img-215.webp"
-                                    alt="orisa"
+                                    alt=""
                                     width={1200}
                                     height={600} loading="lazy" />
                                 <figcaption className="text-center neutral-700 fst-italic mt-2">
@@ -249,7 +249,7 @@ export default function Section1() {
                             </div>
                             <div className="row">
                                 <div className="col-md-5 me-auto d-flex flex-column gap-2">
-                                    <Link to="#" aria-label="Previous">
+                                    <Link to="/blog-details" aria-label="Previous">
                                         {PREV_SVG}
                                         <span className="text-uppercase"> Prev</span>
                                     </Link>
@@ -261,7 +261,7 @@ export default function Section1() {
                                     </h6>
                                 </div>
                                 <div className="col-md-5 ms-auto d-flex flex-column gap-2 text-end">
-                                    <Link to="#" aria-label="Next">
+                                    <Link to="/blog-details" aria-label="Next">
                                         <span className="text-uppercase">Next</span>
                                         {NEXT_SVG}
                                     </Link>

@@ -1,19 +1,40 @@
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { PORTFOLIO_CATEGORIES, PORTFOLIO_ITEMS, categoryLabel, projectLink, projectName } from "@/data/portfolio";
+import { TEAM } from "@/data/team";
 
-const POPULAR_SEARCHES = [
-  "UI / UX Design",
-  "Photography",
-  "Digital Marketing",
-  "Creative",
-  "Innovative",
-  "Visionary",
-  "Disruptive",
-  "Adaptive",
-  "Reliable",
-  "Scalable",
-  "Impactful",
-  "Dynamic",
+// Site search: looks through the main pages, the portfolio projects and the team.
+
+type SearchEntry = { label: string; hint: string; to: string; text: string };
+
+const PAGES: SearchEntry[] = [
+  { label: "Home", hint: "Page", to: "/", text: "home marketing makhni agency" },
+  { label: "About Us", hint: "Page", to: "/about", text: "about us team founders story who we are" },
+  { label: "Services", hint: "Page", to: "/services", text: "services what we do branding marketing design" },
+  { label: "Portfolio", hint: "Page", to: "/portfolio", text: "portfolio work projects case studies clients" },
+  { label: "Blogs", hint: "Page", to: "/blogs", text: "blogs articles news insights" },
+  { label: "Contact Us", hint: "Page", to: "/contact", text: "contact us email address enquiry consultation" },
 ];
+
+const ENTRIES: SearchEntry[] = [
+  ...PAGES,
+  ...PORTFOLIO_ITEMS.map((item) => ({
+    label: projectName(item),
+    hint: item.categories.map(categoryLabel).join(", "),
+    to: projectLink(item),
+    text: [item.client, item.title, item.description, ...item.categories.map(categoryLabel)].join(" ").toLowerCase(),
+  })),
+  ...TEAM.map((member) => ({
+    label: member.name,
+    hint: member.role,
+    to: "/about",
+    text: `${member.name} ${member.role} ${member.department} team`.toLowerCase(),
+  })),
+];
+
+const POPULAR_SEARCHES = PORTFOLIO_CATEGORIES.map((category) => category.label);
+
+const MAX_RESULTS = 8;
 
 interface PopupSearchProps {
   open: boolean;
@@ -21,12 +42,35 @@ interface PopupSearchProps {
 }
 
 export default function PopupSearch({ open, onClose }: PopupSearchProps) {
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 150);
+    return () => window.clearTimeout(timer);
+  }, [open]);
+
+  const results = useMemo(() => {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    return ENTRIES.filter((entry) => {
+      const haystack = `${entry.label.toLowerCase()} ${entry.text}`;
+      return words.every((word) => haystack.includes(word));
+    }).slice(0, MAX_RESULTS);
+  }, [query]);
+
+  const close = () => {
+    setQuery("");
+    onClose();
+  };
+
   return (
     <>
       <div
         className={`at-search-body-overlay ${open ? "active" : ""}`}
-        onClick={onClose}
-        onKeyDown={(e) => e.key === "Escape" && onClose()}
+        onClick={close}
+        onKeyDown={(e) => e.key === "Escape" && close()}
         role="button"
         tabIndex={0}
         aria-label="Close search"
@@ -37,11 +81,11 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
             <div className="col-lg-12">
               <div className="at-search-top d-flex justify-content-between align-items-center">
                 <div className="at-header-logo at-search-logo">
-                  <Link to="/" className="d-inline-flex align-items-center text-decoration-none">
+                  <Link to="/" className="d-inline-flex align-items-center text-decoration-none" onClick={close}>
                     <img src="/assets/imgs/MM circle Full Logo.svg" alt="Marketing Makhni" style={{ height: "35px", width: "auto" }} />
                   </Link>
                 </div>
-                <button type="button" className="at-search-close" onClick={onClose} aria-label="Close search">
+                <button type="button" className="at-search-close" onClick={close} aria-label="Close search">
                   <i className="fa-light fa-xmark" />
                 </button>
               </div>
@@ -50,52 +94,61 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
           <div className="row justify-content-center">
             <div className="col-lg-12">
               <div className="at-search-form">
-                <form action="#" onSubmit={(e) => e.preventDefault()}>
+                <form role="search" onSubmit={(e) => e.preventDefault()}>
                   <div className="at-search-form-input">
-                    <input type="text" placeholder="Find what you need…" required />
+                    <input
+                      ref={inputRef}
+                      type="search"
+                      placeholder="Search projects, pages and people…"
+                      aria-label="Search the site"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                    />
                     <span className="at-search-focus-border" />
-                    <button className="at-search-form-btn at-btn" type="submit">
-                      <span>
-                        <span className="text-1">Search</span>
-                        <span className="text-2">Search</span>
-                      </span>
-                      <i className="icon-arrow-right">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" viewBox="0 0 14 12" fill="none">
-                          <path
-                            d="M8.33333 1L13 5.66667M13 5.66667L8.33333 10.3333M13 5.66667H1"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" viewBox="0 0 14 12" fill="none">
-                          <path
-                            d="M8.33333 1L13 5.66667M13 5.66667L8.33333 10.3333M13 5.66667H1"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </i>
-                    </button>
                   </div>
                 </form>
               </div>
             </div>
             <div className="col-12">
-              <div className="at-categories">
-                <h3 className="at-categories-title">Popular searches</h3>
-                <ul className="at-categories-list">
-                  {POPULAR_SEARCHES.map((label) => (
-                    <li key={label}>
-                      <a href="#" className="at-categories-item" onClick={(e) => e.preventDefault()}>
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+              <div className="at-categories" aria-live="polite">
+                {query.trim() ? (
+                  <>
+                    <h3 className="at-categories-title">
+                      {results.length ? "Results" : `Nothing found for “${query.trim()}”`}
+                    </h3>
+                    <ul className="list-unstyled m-0 p-0">
+                      {results.map((entry) => (
+                        <li key={`${entry.to}-${entry.label}`} className="border-bottom-100 py-3">
+                          <Link
+                            to={entry.to}
+                            onClick={close}
+                            className="d-flex flex-wrap justify-content-between align-items-baseline gap-2 text-decoration-none"
+                          >
+                            <span className="fz-font-xl fw-500 neutral-900">{entry.label}</span>
+                            <span className="fz-font-sm neutral-500">{entry.hint}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <>
+                    <h3 className="at-categories-title">Popular searches</h3>
+                    <ul className="at-categories-list">
+                      {POPULAR_SEARCHES.map((label) => (
+                        <li key={label}>
+                          <button
+                            type="button"
+                            className="at-categories-item bg-transparent"
+                            onClick={() => setQuery(label)}
+                          >
+                            {label}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -104,4 +157,3 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
     </>
   );
 }
-

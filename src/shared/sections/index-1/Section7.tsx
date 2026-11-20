@@ -67,24 +67,21 @@ export default function Section7() {
                                         <img
                                             className="zoom-blur-image img-cover"
                                             src="/assets/imgs/pages/img-15.webp"
-                                            alt="orisa"
+                                            alt=""
                                             width={600}
                                             height={400} loading="lazy" />
                                     </div>
                                     <img
                                         className="p-absolute bottom-0 start-0 m-4"
-                                        src="/assets/imgs/template/logo/logo-w-lg.svg"
-                                        alt="orisa"
+                                        src="/assets/imgs/MM Full Logo.svg"
+                                        alt="Marketing Makhni"
                                         width={227}
                                         height={70}
-                                        style={{ width: "auto", height: "auto" }} loading="lazy" />
+                                        style={{ width: "auto", height: 44 }} loading="lazy" />
                                     <div className="content position-absolute top-0 end-0 m-4">
-                                        <Link
-                                            className="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label"
-                                            to="#"
-                                        >
+                                        <span className="bg-transparent text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label">
                                             Creative
-                                        </Link>
+                                        </span>
                                     </div>
                                 </div>
                                 <div className="at-image-hover p-relative rounded-4 overflow-hidden">
@@ -92,7 +89,7 @@ export default function Section7() {
                                         <img
                                             className="zoom-blur-image img-cover"
                                             src="/assets/imgs/pages/img-16.webp"
-                                            alt="orisa"
+                                            alt=""
                                             width={600}
                                             height={450} loading="lazy" />
                                     </div>

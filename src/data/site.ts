@@ -18,3 +18,10 @@ export const socialUrl = (label: string) => SOCIAL_URLS[label.toLowerCase()] ?? 
 
 /** Props for a link that opens in a new tab. */
 export const EXTERNAL_LINK = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+export const CONTACT_EMAIL = "contact@marketingmakhni.com";
+
+/** Opens the office address in Google Maps. */
+export const OFFICE_MAP_URL =
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("SupremeWork Co-working Space, A-61, Sector 63, Noida, Uttar Pradesh 201309");
