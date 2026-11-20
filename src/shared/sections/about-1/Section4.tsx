@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { EXTERNAL_LINK, socialUrl } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
 // About 1 Section 4 - Contact Us / Get in touch
@@ -40,9 +41,9 @@ const OFFICE_ICON_2 = (
 
 const SOCIAL_ITEMS = [
     {
-        label: "Twitter",
-        href: "#",
-        ariaLabel: "Twitter",
+        label: "X",
+        href: socialUrl("X"),
+        ariaLabel: "X",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 15" fill="none" aria-hidden>
                 <path
@@ -56,7 +57,7 @@ const SOCIAL_ITEMS = [
     },
     {
         label: "Facebook",
-        href: "#",
+        href: socialUrl("Facebook"),
         ariaLabel: "Facebook",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
@@ -69,7 +70,7 @@ const SOCIAL_ITEMS = [
     },
     {
         label: "LinkedIn",
-        href: "#",
+        href: socialUrl("LinkedIn"),
         ariaLabel: "LinkedIn",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
@@ -82,7 +83,7 @@ const SOCIAL_ITEMS = [
     },
     {
         label: "Instagram",
-        href: "#",
+        href: socialUrl("Instagram"),
         ariaLabel: "Instagram",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
@@ -95,7 +96,7 @@ const SOCIAL_ITEMS = [
     },
     {
         label: "Youtube",
-        href: "#",
+        href: socialUrl("Youtube"),
         ariaLabel: "Youtube",
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="13" viewBox="0 0 18 13" fill="none" aria-hidden>
@@ -179,16 +180,17 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                         <div className="row">
                             <div className="col-xxl-6 col-lg-8 mx-auto">
                                 <ul className="at-social-list list-unstyled d-flex flex-wrap gap-md-4 gap-3 pt-50">
-                                    {SOCIAL_ITEMS.map((item, i) => (
-                                        <li key={i}>
-                                            <Link
-                                                to={item.href}
+                                    {SOCIAL_ITEMS.filter((item) => item.href).map((item) => (
+                                        <li key={item.label}>
+                                            <a
+                                                href={item.href}
+                                                {...EXTERNAL_LINK}
                                                 className="at-social__link d-flex align-items-center gap-2"
                                                 aria-label={item.ariaLabel}
                                             >
                                                 {item.icon}
                                                 <span className="fw-500">{item.label}</span>
-                                            </Link>
+                                            </a>
                                         </li>
                                     ))}
                                 </ul>

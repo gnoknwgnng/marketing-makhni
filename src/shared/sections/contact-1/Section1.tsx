@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { EXTERNAL_LINK, socialUrl } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
 // Contact 1 Section 1 - Reach out / Contact form
@@ -50,7 +51,7 @@ const ARROW_ICON_SM = (
 const SOCIAL_ITEMS = [
     {
         label: "X",
-        href: "#",
+        href: socialUrl("X"),
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 16 15" fill="none">
                 <path
@@ -64,7 +65,7 @@ const SOCIAL_ITEMS = [
     },
     {
         label: "Facebook",
-        href: "#",
+        href: socialUrl("Facebook"),
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path
@@ -76,7 +77,7 @@ const SOCIAL_ITEMS = [
     },
     {
         label: "Linkedin",
-        href: "#",
+        href: socialUrl("Linkedin"),
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path
@@ -88,7 +89,7 @@ const SOCIAL_ITEMS = [
     },
     {
         label: "Instagram",
-        href: "#",
+        href: socialUrl("Instagram"),
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path
@@ -232,9 +233,9 @@ export default function Section1() {
                         <h6 className="fw-600 mb-3">Follow Us</h6>
                         <div className="alt-footer-social-item white-mode w-50">
                             <ul>
-                                {SOCIAL_ITEMS.map((item, i) => (
-                                    <li key={i}>
-                                        <a href={item.href}>
+                                {SOCIAL_ITEMS.filter((item) => item.href).map((item) => (
+                                    <li key={item.label}>
+                                        <a href={item.href} {...EXTERNAL_LINK}>
                                             <span className="d-flex align-items-center gap-2">
                                                 <div className="icon-social">{item.icon}</div>
                                                 {item.label}

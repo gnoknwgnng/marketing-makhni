@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { EXTERNAL_LINK, socialUrl } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
 const ARROW_SVG = (
@@ -24,7 +25,7 @@ const FOOTER_SERVICES = ["Web Development", "Motion Graphics", "Brand Strategy",
 const SOCIAL_LINKS = [
   {
     label: "X",
-    href: "#",
+    href: socialUrl("X"),
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 16 15" fill="none" aria-hidden="true">
         <path
@@ -38,7 +39,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: "Facebook",
-    href: "#",
+    href: socialUrl("Facebook"),
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 18 18" fill="none" aria-hidden="true">
         <path
@@ -50,7 +51,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: "Instagram",
-    href: "#",
+    href: socialUrl("Instagram"),
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 18 18" fill="none" aria-hidden="true">
         <path
@@ -62,7 +63,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: "Linkedin",
-    href: "#",
+    href: socialUrl("Linkedin"),
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 18 18" fill="none" aria-hidden="true">
         <path
@@ -138,35 +139,14 @@ export default function Footer1() {
                 </a>
               </h4>
               <div className="at-footer-widget at-footer-link pt-50">
-                <div className="at-hero-social d-inline-flex flex-column align-items-start gap-2">
-                  <div className="d-flex flex-wrap align-items-center gap-2 justify-content-start">
-                    {SOCIAL_LINKS.slice(0, 2).map(({ label, href, icon }) => (
-                      <a
-                        key={label}
-                        href={href}
-                        className="d-inline-flex align-items-center gap-2"
-                        onClick={(e) => href === "#" && e.preventDefault()}
-                      >
-                        {icon}
-                        <span>{label}</span>
-                        {SOCIAL_ARROW}
-                      </a>
-                    ))}
-                  </div>
-                  <div className="d-flex flex-wrap align-items-center gap-2 justify-content-start">
-                    {SOCIAL_LINKS.slice(2, 4).map(({ label, href, icon }) => (
-                      <a
-                        key={label}
-                        href={href}
-                        className="d-inline-flex align-items-center gap-2"
-                        onClick={(e) => href === "#" && e.preventDefault()}
-                      >
-                        {icon}
-                        <span>{label}</span>
-                        {SOCIAL_ARROW}
-                      </a>
-                    ))}
-                  </div>
+                <div className="at-hero-social d-inline-flex flex-wrap align-items-center gap-2 justify-content-start">
+                  {SOCIAL_LINKS.filter(({ href }) => href).map(({ label, href, icon }) => (
+                    <a key={label} href={href} {...EXTERNAL_LINK} className="d-inline-flex align-items-center gap-2">
+                      {icon}
+                      <span>{label}</span>
+                      {SOCIAL_ARROW}
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
