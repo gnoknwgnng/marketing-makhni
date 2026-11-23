@@ -8,8 +8,8 @@
 export const SOCIAL_URLS: Record<string, string> = {
     instagram: "https://www.instagram.com/marketing_makhni/",
     linkedin: "https://www.linkedin.com/company/marketing-makhni/",
-    // Not confirmed yet, so these stay hidden until a real profile is added.
-    facebook: "",
+    facebook: "https://www.facebook.com/marketing.makhni",
+    // No profile yet, so these stay hidden until a real one is added.
     x: "",
     youtube: "",
 };
