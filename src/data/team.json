@@ -2,7 +2,7 @@
   {
     "slug": "samir-passi",
     "name": "Samir Passi",
-    "role": "Founder",
+    "role": "Founder & Director",
     "department": "Founders",
     "linkedin": "https://www.linkedin.com/in/samir-passi-b7041622a/",
     "isFounder": true,
@@ -12,7 +12,7 @@
   {
     "slug": "kanan-gangwar",
     "name": "Kanan Gangwar",
-    "role": "Co-Founder",
+    "role": "Co-Founder & Director",
     "department": "Founders",
     "linkedin": "https://www.linkedin.com/in/kanangangwar/",
     "isFounder": true,
@@ -22,7 +22,7 @@
   {
     "slug": "mayank-dhulia",
     "name": "Mayank Dhulia",
-    "role": "Partner",
+    "role": "Partner & Director",
     "department": "Leadership",
     "linkedin": "https://www.linkedin.com/in/mayank-dhulia/",
     "isFounder": false,
@@ -34,7 +34,7 @@
     "name": "Simran Sehgal",
     "role": "Creative Media Director",
     "department": "Creative & Design",
-    "linkedin": "https://www.linkedin.com/in/simran-sehgal291003/",
+    "linkedin": "",
     "isFounder": false,
     "approved": true,
     "photo": "/assets/imgs/team/simran-sehgal.jpg"
@@ -54,7 +54,7 @@
     "name": "Manpreet Kaur",
     "role": "HR Lead",
     "department": "People & Operations",
-    "linkedin": "https://www.linkedin.com/in/manpreet04/",
+    "linkedin": "",
     "isFounder": false,
     "approved": true,
     "photo": "/assets/imgs/team/manpreet-kaur.jpg"
@@ -62,7 +62,7 @@
   {
     "slug": "koustubhi-yadav",
     "name": "Koustubhi Yadav",
-    "role": "Research & Development Lead",
+    "role": "Research & Development Team Lead",
     "department": "Research & Development",
     "linkedin": "https://www.linkedin.com/in/koustubhiyfly/",
     "isFounder": false,
@@ -72,7 +72,7 @@
   {
     "slug": "vedant-sharma",
     "name": "Vedant Sharma",
-    "role": "Research & Development Lead",
+    "role": "Research & Development Team Lead",
     "department": "Research & Development",
     "linkedin": "https://www.linkedin.com/in/vedant-sharma-b422343b2/",
     "isFounder": false,

@@ -7,11 +7,18 @@
  */
 export const SOCIAL_URLS: Record<string, string> = {
     instagram: "https://www.instagram.com/marketing_makhni/",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/company/marketing-makhni/",
+    // Not confirmed yet, so these stay hidden until a real profile is added.
     facebook: "",
     x: "",
     youtube: "",
 };
+
+/** The company motto, used since its earliest posts. */
+export const MOTTO = "Your Brand, Our Flavours.";
+
+/** The year the agency started, as shown in the footer and copyright line. */
+export const FOUNDED_YEAR = 2024;
 
 /** Profile link for a platform label such as "Instagram" or "LinkedIn"; "" when not set. */
 export const socialUrl = (label: string) => SOCIAL_URLS[label.toLowerCase()] ?? "";
@@ -21,7 +28,10 @@ export const EXTERNAL_LINK = { target: "_blank", rel: "noopener noreferrer" } as
 
 export const CONTACT_EMAIL = "contact@marketingmakhni.com";
 
+/** Ready-made mailto link for CONTACT_EMAIL. */
+export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
+
 /** Opens the office address in Google Maps. */
 export const OFFICE_MAP_URL =
     "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent("SupremeWork Co-working Space, A-61, Sector 63, Noida, Uttar Pradesh 201309");
+    encodeURIComponent("SupremeWork Co-working Space, Spring Meadows Business Park, Sector 63, Noida, Uttar Pradesh");

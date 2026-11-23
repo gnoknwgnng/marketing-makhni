@@ -3,7 +3,7 @@ import { BLOG_CATEGORIES, BLOG_POSTS, authorProfile, blogLink, formatDate, type 
 import ArticleCard1 from "@/shared/cards/ArticleCard1";
 import Sidebar from "@/shared/elements/Sidebar";
 
-// archive-2 section 1 – The Journal with filter, blog grid (ArticleCard1), load more, sidebar
+// archive-2 section 1 – Makhni Bites intro with filter, blog grid (ArticleCard1), load more, sidebar
 // GSAP ScrollTrigger: sticky pin for .sidebar_right when viewport >= 992px
 
 const ARROW_SVG = (
@@ -122,8 +122,8 @@ export default function Section1() {
                     <div className="col-12">
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
-                                <span className="text-1">The Journal</span>
-                                <span className="text-2">The Journal</span>
+                                <span className="text-1">From the kitchen</span>
+                                <span className="text-2">From the kitchen</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -148,6 +148,18 @@ export default function Section1() {
                                 </button>
                             ))}
                         </div>
+                    </div>
+                    <div className="col-xl-8 col-12 pt-lg-4">
+                        <p className="fz-font-xl neutral-900 mb-3">
+                            Small plates of marketing, cooked from everyday India. The sabzi wala who never says no
+                            to free dhaniya. The pani puri bhaiya and his one free puri. The wedding photographer
+                            with three packages on the table. They all know something about brands that most
+                            brands forget.
+                        </p>
+                        <p className="fz-font-xl neutral-500 mb-0">
+                            Alongside the numbered Makhni Bites episodes you&apos;ll find our brand breakdowns and
+                            notes from the founders. Short, specific and served hot.
+                        </p>
                     </div>
                 </div>
                 <div className="row pt-80">
@@ -174,8 +186,8 @@ export default function Section1() {
                                         onClick={handleLoadMore}
                                     >
                                         <span>
-                                            <span className="text-1">LOAD MORE POSTS</span>
-                                            <span className="text-2">LOAD MORE POSTS</span>
+                                            <span className="text-1">LOAD MORE BITES</span>
+                                            <span className="text-2">LOAD MORE BITES</span>
                                         </span>
                                         <i>
                                             {ARROW_SVG}

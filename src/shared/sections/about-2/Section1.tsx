@@ -1,7 +1,7 @@
 import { EXTERNAL_LINK, socialUrl } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
-// About page - hero + banner image
+// About page - hero, one-line intro and banner image
 
 const SOCIAL_ITEMS = [
     {
@@ -74,10 +74,12 @@ export default function Section1() {
                                 letterSpacing: "-0.03em",
                             }}
                         >
-                            <RevealText>
-                                Marketing Makhni<sup>®</sup>
-                            </RevealText>
+                            <RevealText>Marketing Makhni</RevealText>
                         </h1>
+                        <p className="fz-font-xl neutral-500 mt-4 mb-0" style={{ maxWidth: 640 }}>
+                            We help brands figure out their flavour, make it sharper, then serve it to the people
+                            who&apos;ll actually care.
+                        </p>
                     </div>
                     <div className="col-xxl-4 col-xl-5 col-lg-5 col-12 ms-auto">
                         <ul className="at-social-list list-unstyled d-flex flex-wrap align-items-end justify-content-lg-end gap-md-4 gap-3 pb-2 mb-0">
@@ -110,7 +112,7 @@ export default function Section1() {
                                     className="img-cover"
                                     style={{ aspectRatio: "1700 / 830", height: "auto" }}
                                     loading="lazy"
-                                    />
+                                />
                             </div>
                         </div>
                     </div>

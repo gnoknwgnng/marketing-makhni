@@ -1,5 +1,6 @@
 import ContactForm from "@/shared/components/ContactForm";
-import { EXTERNAL_LINK, socialUrl } from "@/data/site";
+import { Fragment } from "react";
+import { CONTACT_EMAIL, CONTACT_MAILTO, EXTERNAL_LINK, MOTTO, SOCIAL_URLS, socialUrl } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
 // Contact 1 Section 1 - Reach out / Contact form
@@ -28,14 +29,6 @@ const OFFICE_ICON_1 = (
     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
         <path d="M20 40V20H0L20 0L40 20V40H20Z" fill="currentColor" />
         <path d="M0 20L20 40H0V20Z" fill="currentColor" />
-    </svg>
-);
-
-const OFFICE_ICON_2 = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
-        <path d="M20 20V10L30 0H40V10L30 20H20Z" fill="currentColor" />
-        <path d="M20 30V20H10L20 10L10 0H0V20H10L0 30V40H10L20 30Z" fill="currentColor" />
-        <path d="M20 30L30 40H40V20H30L20 30Z" fill="currentColor" />
     </svg>
 );
 
@@ -76,8 +69,8 @@ const SOCIAL_ITEMS = [
         ),
     },
     {
-        label: "Linkedin",
-        href: socialUrl("Linkedin"),
+        label: "LinkedIn",
+        href: socialUrl("LinkedIn"),
         icon: (
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
                 <path
@@ -101,6 +94,12 @@ const SOCIAL_ITEMS = [
     },
 ];
 
+/**
+ * Where people can DM "MAKHNI" for a free consultation. Hidden when a profile link is not set.
+ * LinkedIn only: the research sources the offer to the LinkedIn page; Instagram is unconfirmed.
+ */
+const DM_CHANNELS = [{ label: "LinkedIn", href: SOCIAL_URLS.linkedin }].filter((channel) => channel.href);
+
 export default function Section1() {
     return (
         <section className="sec-1-contact overflow-hidden pt-120">
@@ -110,20 +109,19 @@ export default function Section1() {
                         <div className="at-about-title-wrap mb-30">
                             <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
-                                    <span className="text-1">cONTACT US</span>
-                                    <span className="text-2">cONTACT US</span>
+                                    <span className="text-1">Contact us</span>
+                                    <span className="text-2">Contact us</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}
                                     {ARROW_SVG}
                                 </i>
                             </span>
-                            <h2 className="at-section-title reveal-text mb-lg-0 mb-4">
+                            <h1 className="at-section-title reveal-text mb-lg-0 mb-4">
                                 <RevealText>
-                                    Reach out to discuss
-                                    your project requirements
+                                    Got a brand? Let&apos;s add the tadka.
                                 </RevealText>
-                            </h2>
+                            </h1>
                             <div className="at-about-content d-flex flex-md-row flex-column justify-content-between gap-4 pt-40">
                                 <div className="d-flex gap-4 w-100">
                                     <div className="icon">
@@ -132,15 +130,15 @@ export default function Section1() {
                                     <div>
                                         <h6 className="fw-600">Office</h6>
                                         <span className="fz-font-md neutral-500">
-                                            Second Floor, A-61, B-4, Spring Meadows Business Park,
+                                            SupremeWork Co-working Space,
                                             <br className="d-block" />
-                                            SupremeWork Co-working Space, Sector 63, Noida,
+                                            Spring Meadows Business Park, Sector 63,
                                             <br className="d-block" />
-                                            Uttar Pradesh 201309 India
+                                            Noida, Uttar Pradesh, India
                                             <br className="d-block" />
                                             Email:{" "}
                                             <span className="neutral-900">
-                                                <a href="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</a>
+                                                <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
                                             </span>
                                         </span>
                                     </div>
@@ -155,18 +153,34 @@ export default function Section1() {
                             </div>
                         </div>
                         <h6 className="mb-4 fz-font-lg">
-                            Start the conversation by sharing your vision. <br />
-                            Our team will respond within 1–2 business days.
+                            {MOTTO} The first conversation is a free consultation.
+                            <br />
+                            Tell us about your brand in the form, write to{" "}
+                            <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
+                            {DM_CHANNELS.length > 0 && (
+                                <>
+                                    , or DM &ldquo;MAKHNI&rdquo; on{" "}
+                                    {DM_CHANNELS.map((channel, i) => (
+                                        <Fragment key={channel.label}>
+                                            {i > 0 && " or "}
+                                            <a href={channel.href} {...EXTERNAL_LINK} className="text-decoration-underline">
+                                                {channel.label}
+                                            </a>
+                                        </Fragment>
+                                    ))}
+                                </>
+                            )}
+                            .
                         </h6>
                     </div>
                 </div>
                 <div className="row g-5 pt-120 align-items-end">
                     <div className="col-xxl-6 col-lg-7">
-                        <h4>Drop us a line</h4>
+                        <h4>Tell us what you&apos;re cooking</h4>
                         <ContactForm />
                     </div>
                     <div className="col-xxl-4 col-lg-5 ms-auto pb-40">
-                        <h6 className="fw-600 mb-3">Follow Us</h6>
+                        <h6 className="fw-600 mb-3">Follow us</h6>
                         <div className="alt-footer-social-item white-mode w-50">
                             <ul>
                                 {SOCIAL_ITEMS.filter((item) => item.href).map((item) => (

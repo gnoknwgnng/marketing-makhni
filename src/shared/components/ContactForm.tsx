@@ -29,7 +29,7 @@ export default function ContactForm() {
             "—",
             `Name: ${name}`,
             `Email: ${field("email")}`,
-            `Phone: ${field("phone")}`,
+            ...(field("phone") ? [`Phone: ${field("phone")}`] : []),
         ].join("\n");
         window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         setSent(true);
@@ -64,20 +64,19 @@ export default function ContactForm() {
                     type="tel"
                     className="sec-4-about-form__input"
                     name="phone"
-                    placeholder="Your phone *"
+                    placeholder="Your phone (optional)"
                     autoComplete="tel"
-                    required
-                    aria-label="Your phone"
+                    aria-label="Your phone (optional)"
                 />
             </div>
             <div className="sec-4-about-form__field">
                 <textarea
                     className="sec-4-about-form__input sec-4-about-form__textarea"
                     name="message"
-                    placeholder="Your message *"
+                    placeholder="Tell us about your brand *"
                     rows={5}
                     required
-                    aria-label="Your message"
+                    aria-label="Tell us about your brand"
                 />
             </div>
             <div className="sec-4-about-form__actions">

@@ -29,9 +29,11 @@ export default function ArticleCard3({ card }: CardProps) {
             {card.title}
           </Link>
         </h6>
-        <ul className="blog-card-3__meta ps-3">
-          <li className="blog-card-3__meta-date">{card.date}</li>
-        </ul>
+        {card.date ? (
+          <ul className="blog-card-3__meta ps-3">
+            <li className="blog-card-3__meta-date">{card.date}</li>
+          </ul>
+        ) : null}
       </div>
     </article>
   );

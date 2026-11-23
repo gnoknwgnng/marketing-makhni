@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { EXTERNAL_LINK, OFFICE_MAP_URL, socialUrl } from "@/data/site";
+import { CONTACT_EMAIL, CONTACT_MAILTO, EXTERNAL_LINK, OFFICE_MAP_URL, socialUrl } from "@/data/site";
+import { TEAM } from "@/data/team";
 import { OffcanvasMenuMount } from "@/shared/mobile-menu/MobileMenuCloneContext";
 import MenuClone from "@/shared/mobile-menu/MenuClone";
 
@@ -9,7 +10,17 @@ interface SideBarProps {
   onClose: () => void;
 }
 
-const AVATARS = ["avatar-10", "avatar-11", "avatar-12", "avatar-13", "avatar-14"] as const;
+/** The first five team members with a photo (founders first), shown as "the chefs". */
+const CHEFS = TEAM.filter((member) => member.photo).slice(0, 5);
+
+type SocialLink = {
+  label: string;
+  href: string;
+  ariaLabel: string;
+  path: string;
+  viewBox?: string;
+  h?: number;
+};
 
 function CloseIconSvg() {
   return (
@@ -32,7 +43,7 @@ function CloseIconSvg() {
   );
 }
 
-const socialLinks = [
+const socialLinks: SocialLink[] = [
   {
     label: "X",
     href: socialUrl("X"),
@@ -46,8 +57,8 @@ const socialLinks = [
     path: "M12.4024 18V11.0344H14.7347L15.0838 8.3265H12.4024V6.59765C12.4024 5.81364 12.62 5.27934 13.7443 5.27934L15.1783 5.27867V2.85676C14.9302 2.82382 14.0791 2.75006 13.0888 2.75006C11.0213 2.75006 9.606 4.01198 9.606 6.32952V8.3265H7.2677V11.0344H9.606V18H1C0.44772 18 0 17.5523 0 17V1C0 0.44772 0.44772 0 1 0H17C17.5523 0 18 0.44772 18 1V17C18 17.5523 17.5523 18 17 18H12.4024Z",
   },
   {
-    label: "Linkedin",
-    href: socialUrl("Linkedin"),
+    label: "LinkedIn",
+    href: socialUrl("LinkedIn"),
     ariaLabel: "LinkedIn",
     path: "M15.3352 15.339H12.6697V11.1622C12.6697 10.1662 12.6495 8.8845 11.2807 8.8845C9.89102 8.8845 9.67872 9.9683 9.67872 11.0887V15.339H7.01322V6.75H9.57372V7.9207H9.60822C9.96602 7.2457 10.836 6.53325 12.1357 6.53325C14.8365 6.53325 15.336 8.3108 15.336 10.6245L15.3352 15.339ZM4.00275 5.57475C3.14475 5.57475 2.4555 4.88025 2.4555 4.026C2.4555 3.1725 3.1455 2.47875 4.00275 2.47875C4.85775 2.47875 5.55075 3.1725 5.55075 4.026C5.55075 4.88025 4.857 5.57475 4.00275 5.57475ZM5.33925 15.339H2.66625V6.75H5.33925V15.339ZM16.6687 0H1.32825C0.594 0 0 0.5805 0 1.29675V16.7033C0 17.4202 0.594 18 1.32825 18H16.6665C17.4 18 18 17.4202 18 16.7033V1.29675C18 0.5805 17.4 0 16.6665 0H16.6687Z",
   },
@@ -65,7 +76,7 @@ const socialLinks = [
     viewBox: "0 0 18 13",
     h: 13,
   },
-] as const;
+];
 
 function SocialGrid() {
   return (
@@ -130,9 +141,10 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
           </div>
 
           <div className="at-offcanvas-content d-none d-xl-block">
-            <h3 className="at-offcanvas-title">Howdy!</h3>
+            <h3 className="at-offcanvas-title">Welcome to the kitchen!</h3>
             <p className="fz-font-lg">
-              We blend strategy, creativity, and technology to help brands grow, connect, and stand out in an ever-evolving digital world.
+              We&apos;re Marketing Makhni, a full-service marketing and PR agency. We help brands figure out their
+              flavour, make it sharper, then serve it to the people who&apos;ll actually care.
             </p>
           </div>
 
@@ -142,9 +154,17 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
 
           <div className="at-offcanvas-gallery d-none d-xl-block">
             <div className="sec-2-home-5__avatars-row d-flex gap-2">
-              {AVATARS.map((name) => (
-                <div key={name} className="sec-2-home-5__avatar-sm at-offcanvas-gallery-img">
-                  <img className="img-cover" src={`/assets/imgs/template/avatar/${name}.webp`} alt="" width={80} height={80} />
+              {CHEFS.map((member) => (
+                <div key={member.slug} className="sec-2-home-5__avatar-sm at-offcanvas-gallery-img">
+                  <img
+                    className="img-cover"
+                    src={member.photo ?? ""}
+                    alt={`${member.name}, ${member.role}`}
+                    title={`${member.name}, ${member.role}`}
+                    width={80}
+                    height={80}
+                    loading="lazy"
+                  />
                 </div>
               ))}
             </div>
@@ -154,22 +174,22 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
             <h5 className="at-offcanvas-title sm">Get in touch</h5>
             <ul>
               <li>
-                <a className="fz-font-lg" href="mailto:Contact@marketingmakhni.com">
-                  Contact@marketingmakhni.com
+                <a className="fz-font-lg" href={CONTACT_MAILTO}>
+                  {CONTACT_EMAIL}
                 </a>
               </li>
               <li>
                 <a className="fz-font-lg" href={OFFICE_MAP_URL} {...EXTERNAL_LINK}>
-                  Second Floor, A-61, B-4, Spring Meadows Business Park, <br />
-                  SupremeWork Co-working Space, Sector 63, Noida, <br />
-                  Uttar Pradesh 201309 India
+                  SupremeWork Co-working Space, <br />
+                  Spring Meadows Business Park, Sector 63, <br />
+                  Noida, Uttar Pradesh, India
                 </a>
               </li>
             </ul>
           </div>
 
           <div className="at-offcanvas-social">
-            <h3 className="at-offcanvas-title sm">Follow Us</h3>
+            <h3 className="at-offcanvas-title sm">Follow us</h3>
             <SocialGrid />
           </div>
         </div>

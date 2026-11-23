@@ -48,8 +48,8 @@ export default function Section13() {
                         <div className="at-service-btn pt-30">
                             <Link className="at-btn" to="/blogs">
                                 <span>
-                                    <span className="text-1">ALL ARTICLES</span>
-                                    <span className="text-2">ALL ARTICLES</span>
+                                    <span className="text-1">ALL BITES</span>
+                                    <span className="text-2">ALL BITES</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}

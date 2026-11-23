@@ -28,12 +28,12 @@ export default function Section1() {
                     </div>
                     <div className="col-lg-8">
                         <h1 className="section-title d-flex fw-600 fz-200 reveal-text mb-0">
-                            Our Services
+                            Our services
                         </h1>
                     </div>
                     <div className="col-lg-4 ms-auto">
                         <h6 className="fw-500 fz-font-lg reveal-text mb-0 ps-xxl-5">
-                            We help brands figure out their flavour, make it sharper, then serve it to the people who will actually care — from identity and content to websites, ads, creators and PR.
+                            We help brands figure out their flavour, make it sharper, then serve it to the people who will actually care — from identity and packaging to content, websites, ads, creators and PR.
                         </h6>
                     </div>
                 </div>
@@ -42,10 +42,12 @@ export default function Section1() {
                 <img
                     className="img-cover scale-up"
                     data-speed=".4"
-                    src="/assets/imgs/pages/img-154.webp"
-                    alt=""
-                    width={1920}
-                    height={800} loading="lazy" />
+                    src="/assets/imgs/brand/footer-puzzle.webp"
+                    alt="A team fitting together a giant puzzle on a red stage"
+                    width={2400}
+                    height={1443}
+                    loading="lazy"
+                />
             </div>
         </section>
     );

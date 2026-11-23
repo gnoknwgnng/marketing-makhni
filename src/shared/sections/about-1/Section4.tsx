@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom";
 import ContactForm from "@/shared/components/ContactForm";
-import { EXTERNAL_LINK, socialUrl } from "@/data/site";
+import { CONTACT_EMAIL, EXTERNAL_LINK, OFFICE_MAP_URL, socialUrl } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
 // About 1 Section 4 - Contact Us / Get in touch
@@ -29,14 +28,6 @@ const OFFICE_ICON_1 = (
     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
         <path d="M20 40V20H0L20 0L40 20V40H20Z" fill="currentColor" />
         <path d="M0 20L20 40H0V20Z" fill="currentColor" />
-    </svg>
-);
-
-const OFFICE_ICON_2 = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
-        <path d="M20 20V10L30 0H40V10L30 20H20Z" fill="currentColor" />
-        <path d="M20 30V20H10L20 10L10 0H0V20H10L0 30V40H10L20 30Z" fill="currentColor" />
-        <path d="M20 30L30 40H40V20H30L20 30Z" fill="currentColor" />
     </svg>
 );
 
@@ -116,11 +107,9 @@ const OFFICES = [
     {
         icon: OFFICE_ICON_1,
         title: "Office",
-        address: "Second Floor, A-61, B-4, Spring Meadows Business Park, SupremeWork Co-working Space, Sector 63,",
-        city: "Noida, Uttar Pradesh 201309 India",
-        email: "Contact@marketingmakhni.com",
-        emailHref: "mailto:Contact@marketingmakhni.com",
-    }
+        address: "SupremeWork Co-working Space, Spring Meadows Business Park, Sector 63,",
+        city: "Noida, Uttar Pradesh, India",
+    },
 ];
 
 export default function Section4({ classList = "" }: { classList?: string }) {
@@ -131,23 +120,23 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                     <div className="col-lg-6">
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
-                                <span className="text-1">cONTACT US</span>
-                                <span className="text-2">cONTACT US</span>
+                                <span className="text-1">Contact us</span>
+                                <span className="text-2">Contact us</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
                                 {ARROW_SVG}
                             </i>
                         </span>
-                        <h1 className="alt-section-title fz-ds-1 lh-1 fw-500 mb-30 reveal-text mb-0">
+                        <h2 className="alt-section-title fz-ds-1 lh-1 fw-500 reveal-text mb-0">
                             <RevealText>Get in touch</RevealText>
-                        </h1>
+                        </h2>
                     </div>
                     <div className="col-xxl-4 col-lg-6 col-md-8 ms-lg-auto text-lg-end">
                         <div className="scroll-rotate d-lg-inline-block d-none">{SCROLL_ROTATE_SVG}</div>
                         <p className="fz-font-lg pt-lg-4 mb-0">
-                            Start the conversation by sharing your vision. <br />
-                            Our team will respond within 1–2 business days.
+                            Tell us what you&apos;re cooking. <br />
+                            We&apos;ll listen first, then bring the tadka.
                         </p>
                     </div>
                 </div>
@@ -163,14 +152,16 @@ export default function Section4({ classList = "" }: { classList?: string }) {
                                             <h6 className="fw-600">{office.title}</h6>
                                             <div className="d-flex flex-wrap gap-md-5 gap-4">
                                                 <span className="fz-font-md neutral-500">
-                                                    {office.address}
-                                                    <br className="d-block" />
-                                                    {office.city}
+                                                    <a href={OFFICE_MAP_URL} {...EXTERNAL_LINK} className="neutral-500">
+                                                        {office.address}
+                                                        <br className="d-block" />
+                                                        {office.city}
+                                                    </a>
                                                     <br className="d-block" />
                                                     Email:{" "}
-                                                    <span className="neutral-900">
-                                                        <Link to={office.emailHref}>{office.email}</Link>
-                                                    </span>
+                                                    <a href={`mailto:${CONTACT_EMAIL}`} className="neutral-900">
+                                                        {CONTACT_EMAIL}
+                                                    </a>
                                                 </span>
                                             </div>
                                         </div>

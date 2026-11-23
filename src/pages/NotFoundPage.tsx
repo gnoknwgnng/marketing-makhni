@@ -11,18 +11,6 @@ const ARROW_SVG = (
     </svg>
 );
 
-const ARROW_RIGHT_SVG = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" viewBox="0 0 14 12" fill="none">
-        <path
-            d="M8.33333 1L13 5.66667M13 5.66667L8.33333 10.3333M13 5.66667H1"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-        />
-    </svg>
-);
-
 const ARROW_UP_LEFT_SVG = (
     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
         <path
@@ -32,10 +20,20 @@ const ARROW_UP_LEFT_SVG = (
     </svg>
 );
 
+const MENU_LINKS = [
+    { to: "/services", label: "Services" },
+    { to: "/portfolio", label: "Portfolio" },
+    { to: "/blogs", label: "Blogs" },
+    { to: "/contact", label: "Contact" },
+];
+
 export default function NotFoundPage() {
     return (
         <>
-            <PageMeta title="Page not found - Marketing Makhni" />
+            <PageMeta
+                title="Page not found - Marketing Makhni"
+                description="This dish isn't on the menu. Head back to the Marketing Makhni home page, services, portfolio or blogs."
+            />
             <section className="sec-1-404 overflow-hidden pt-150">
                 <div className="container">
                     <div className="row">
@@ -51,11 +49,25 @@ export default function NotFoundPage() {
                                 </i>
                             </span>
                             <h1 className="reveal-text mb-40 fz-ds-1 fw-500 lh-1">
-                                <RevealText>Oops! That page can&apos;t be found.</RevealText>
+                                <RevealText>This dish isn&apos;t on the menu.</RevealText>
                             </h1>
-                            <p className="fw-400 fz-font-3xl neutral-900 mb-40 w-75 lh-sm">
-                                It looks like nothing was found at this location. Head back home, or use the menu to find what you need.
+                            <p className="fw-400 fz-font-3xl neutral-900 mb-30 lh-sm">
+                                We looked everywhere in the kitchen. This page was never cooked, or it moved to another
+                                plate. Here&apos;s what&apos;s still fresh:
                             </p>
+                            <ul className="list-unstyled d-flex flex-wrap gap-3 mb-50 ps-0">
+                                {MENU_LINKS.map((item) => (
+                                    <li key={item.to}>
+                                        <Link
+                                            to={item.to}
+                                            className="d-inline-block px-3 py-2 rounded-pill fz-font-lg neutral-900"
+                                            style={{ border: "1px solid rgba(128,128,128,.35)" }}
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
                             <Link
                                 to="/"
                                 className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0 border-bottom-900 pb-2"
@@ -75,8 +87,8 @@ export default function NotFoundPage() {
                                 <img
                                     data-speed=".8"
                                     className="img-cover"
-                                    src="/assets/imgs/pages/img-168.webp"
-                                    alt=""
+                                    src="/assets/imgs/blog/makhni-sticker.webp"
+                                    alt="A Marketing Makhni sticker on a pole"
                                     width={480}
                                     height={600}
                                     loading="lazy"

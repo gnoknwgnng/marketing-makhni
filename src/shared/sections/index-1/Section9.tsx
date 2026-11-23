@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 import TeamCard1 from "@/shared/cards/TeamCard1";
 import { FOUNDERS } from "@/data/team";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/data/site";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -28,16 +29,16 @@ const REASONS = [
         text: "Content that brings DMs and leads, not just views. Viral is luck; relatable is strategy.",
     },
     {
-        title: "Everything in-house",
-        text: "Strategy, design, content, video, motion, 3D and web — one team, one flavour.",
+        title: "One kitchen, many flavours",
+        text: "Strategy, research, design and content from one team, with freelance editors for reels and films.",
     },
     {
-        title: "Trusted at scale",
-        text: "From D2C launches to the Government of Uttarakhand's youth campaign with 2,67,744+ entries.",
+        title: "From first-time founders to a state programme",
+        text: "We led the social media strategy and produced the campaign film for the Government of Uttarakhand's Mukhyamantri Yuva Vidyarthi Manthan.",
     },
     {
-        title: "Honest by default",
-        text: "We tell you when something isn't working, and we filter clients so we can build brands, not just posts.",
+        title: "Picky, on purpose",
+        text: "We filter clients so we can build brands, not just posts. We listen before we pitch.",
     },
 ];
 
@@ -109,15 +110,15 @@ export default function Section9() {
                                             <h6 className="fw-600">We are here</h6>
                                             <div className="d-flex flex-md-row flex-column gap-md-5 gap-4">
                                                 <span className="fz-font-md neutral-500">
-                                                    Second Floor, A-61, B-4, Spring Meadows Business Park,
+                                                    SupremeWork Co-working Space,
                                                     <br className="d-block" />
-                                                    SupremeWork Co-working Space, Sector 63, Noida,
+                                                    Spring Meadows Business Park, Sector 63,
                                                     <br className="d-block" />
-                                                    Uttar Pradesh 201309 India
+                                                    Noida, Uttar Pradesh, India
                                                     <br className="d-block" />
                                                     Email:{" "}
                                                     <span className="neutral-900">
-                                                        <a href="mailto:Contact@marketingmakhni.com">contact@marketingmakhni.com</a>
+                                                        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
                                                     </span>
                                                 </span>
                                             </div>

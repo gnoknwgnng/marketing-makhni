@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { CONTACT_EMAIL, MOTTO } from "@/data/site";
+
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -64,9 +66,12 @@ export default function Section12() {
     }, []);
 
     return (
+        // Shown on every screen size. The theme sets the height (800px desktop, 400px below 992px);
+        // minHeight gives the copy room on phones without changing the desktop look.
         <div
             ref={sectionRef}
-            className="at-banner-thumb fix w-100 scale-up-img p-relative changeless d-none d-lg-block"
+            className="at-banner-thumb fix w-100 scale-up-img p-relative changeless"
+            style={{ minHeight: 540 }}
         >
             <div ref={scaleUpRef} className="scale-up position-absolute top-0 bottom-0 start-0 end-0 overflow-hidden">
                 <img
@@ -76,10 +81,10 @@ export default function Section12() {
                     alt="" loading="lazy" />
             </div>
             <div className="position-absolute top-0 bottom-0 start-0 end-0">
-                <div className="container">
+                <div className="container h-100 d-flex flex-column justify-content-between py-5">
                     <div className="row">
                         <div className="col-12">
-                            <div className="d-flex justify-content-between pt-100">
+                            <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-lg-5">
                                 <div className="at-header-logo">
                                     <Link to="/" className="d-inline-flex align-items-center text-decoration-none">
                                         <img src="/assets/imgs/MM Full Logo.svg" alt="Marketing Makhni" style={{ height: "40px", width: "auto" }} loading="lazy" />
@@ -91,32 +96,34 @@ export default function Section12() {
                             </div>
                         </div>
                     </div>
-                    <div className="row pt-250 align-items-end">
+                    <div className="row align-items-end gy-4 pb-lg-5">
                         <div className="col-lg-5 col-md-6">
                             <h2 className="common-white">
-                                Let&apos;s Create <br /> Meaning Together
+                                Got a brand? <br /> Let&apos;s add the tadka.
                             </h2>
-                            <div className="d-flex gap-4 align-items-center pt-30">
+                            <div className="d-flex flex-wrap gap-4 align-items-center pt-30">
                                 <Link
                                     className="at-btn at-btn-border-white common-white rounded-0"
                                     to="/contact"
                                 >
                                     <span>
-                                        <span className="text-1">Book A Call Now</span>
-                                        <span className="text-2">Book A Call Now</span>
+                                        <span className="text-1">Book a free consultation</span>
+                                        <span className="text-2">Book a free consultation</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}
                                         {ARROW_SVG}
                                     </i>
                                 </Link>
-                                <span className="common-white fz-font-sm">[ From 8:00 To 16:30 ]</span>
                             </div>
                         </div>
-                        <div className="col-lg-4 col-md-6 ms-auto text-end">
+                        <div className="col-lg-4 col-md-6 ms-auto text-md-end">
                             <span className="common-white fz-font-lg">
-                                [ A creative studio crafting bold, user-focused digital experiences. At Marketing Makhni, we blend
-                                strategy, design, and innovation to help brands stand out and grow. ]
+                                [ {MOTTO} Marketing that is soft on the outside and sharp on the inside. Tell us what you&apos;re cooking at{" "}
+                                <a className="common-white text-decoration-underline" href={`mailto:${CONTACT_EMAIL}`}>
+                                    {CONTACT_EMAIL}
+                                </a>{" "}
+                                and we&apos;ll bring the tadka. ]
                             </span>
                         </div>
                     </div>

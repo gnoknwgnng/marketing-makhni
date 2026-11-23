@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { SERVICES as SERVICES_DATA } from "@/data/services";
-import OdometerCounter from "@/shared/elements/OdometerCounter";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -8,14 +7,11 @@ const ARROW_SVG = (
     </svg>
 );
 
-const SERVICE_IMAGES = [
-    "/assets/imgs/pages/img-5.webp",
-    "/assets/imgs/pages/img-6.webp",
-    "/assets/imgs/pages/img-7.webp",
-    "/assets/imgs/pages/img-8.webp",
-    "/assets/imgs/pages/img-9.webp",
-    "/assets/imgs/pages/img-10.webp",
-];
+/** Service page for a numbered service; falls back to the services overview. */
+const serviceHref = (num: string) => {
+    const service = SERVICES_DATA.find((item) => item.num === num);
+    return service ? `/services/${service.slug}` : "/services";
+};
 
 const SERVICES = [
     { num: "01", title: "Brand Identity & Communication", text: "A strong brand is more than a name, a logo or a visual identity. It's the way people recognise you, understand what you stand for and connect with what you offer. We help businesses build distinctive brand identities through thoughtful strategy, meaningful positioning and compelling communication. From discovering your brand's personality and defining its voice to developing visual systems, messaging, storytelling and go-to-market strategies, we bring every element together to create a consistent and recognisable brand experience. Our goal is to give your business a clear identity, a compelling story and a distinctive place in the minds of your audience." },
@@ -32,35 +28,32 @@ export default function Section4() {
             <div className="container">
                 <div className="row">
                     <div className="col-12">
-                        <div className="at-service-subtitle-wrap at-about-border d-flex justify-content-between gap-3 mb-50">
+                        <div className="at-service-subtitle-wrap at-about-border mb-50">
                             <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
-                                    <span className="text-1">OUR SOLUTIONS</span>
-                                    <span className="text-2">OUR SOLUTIONS</span>
+                                    <span className="text-1">What we cook</span>
+                                    <span className="text-2">What we cook</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}
                                     {ARROW_SVG}
                                 </i>
                             </span>
-                          
                         </div>
                     </div>
-                   
+
                     <div className="col-xxl-12 ms-auto col-lg-12 col-xl-12 mb-40">
                         <div className="at-service-list-wrap">
                             {SERVICES.map((s) => (
-                                <Link key={s.num} to={`/services/${SERVICES_DATA[Number(s.num) - 1].slug}`}>
+                                <Link key={s.num} to={serviceHref(s.num)}>
                                     <div className="at-service-item service-item">
                                         <div className="count">
                                             <span className="number">[{s.num}]</span>
                                         </div>
                                         <div className="content">
-                                            <h1 className="title">{s.title}</h1>
-                                            <p className="">
-                                              {s.text}   </p>
+                                            <h2 className="title h1">{s.title}</h2>
+                                            <p>{s.text}</p>
                                         </div>
-                                       
                                     </div>
                                 </Link>
                             ))}

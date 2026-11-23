@@ -18,7 +18,7 @@ export default function Home1Page() {
     <>
       <PageMeta
         title="Marketing Makhni - Creative Marketing Agency"
-        description="Marketing Makhni is a creative marketing agency in Noida. Brand identity, creative production, digital design and growth marketing for brands that want to be remembered."
+        description="Marketing Makhni is a full-service marketing and PR agency in Noida. Your Brand, Our Flavours: brand identity, content, campaigns, PR and growth for founders and brands."
       />
                 <Section1 />
                 <Section2 />

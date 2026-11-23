@@ -4,16 +4,33 @@ import NotFoundPage from "@/pages/NotFoundPage";
 import { findService, serviceLink, SERVICES } from "@/data/services";
 import { findProject, projectLink, type PortfolioItem } from "@/data/portfolio";
 import ServiceRow from "@/shared/services-bar/ServiceRow";
+import { MOTTO } from "@/data/site";
 
 // One page per service, at /services/:slug. Content lives in src/data/services.ts.
 
 const PROCESS = [
-    { step: "Plan", text: "We start by listening: your business, your audience and the one problem worth solving first." },
-    { step: "Create", text: "Strategy turns into work people want to watch, read, share and save — all made in-house." },
-    { step: "Analyse", text: "We read the numbers every week, not just at the end: what landed, what didn't and why." },
-    { step: "Improve", text: "We change what isn't working and double down on what is. No one-step Garba strategy." },
-    { step: "Repeat", text: "Brands are built one honest step at a time, so we keep the cycle running with you." },
+    { step: "Plan", text: "We start by listening, then research your market, competitors and audience. If we can't write the idea in one line, we don't design it." },
+    { step: "Create", text: "The idea turns into work people want to see, use and share. If we don't believe it will work, it doesn't ship." },
+    { step: "Analyse", text: "We look at what the work actually did, not just the likes: what landed, what didn't and why." },
+    { step: "Improve", text: "We fix what isn't landing and add more tadka to what is." },
+    { step: "Repeat", text: "Brands are built one honest step at a time, so the cycle keeps running with you." },
 ];
+
+/** Shown in place of a cover when a project has no images yet. */
+function ExampleTile({ project }: { project: PortfolioItem }) {
+    return (
+        <div
+            className="d-flex flex-column justify-content-between p-4 p-md-5"
+            style={{ aspectRatio: "16 / 9", background: "linear-gradient(135deg, #5a0805 0%, #a3130c 60%, #d4241a 100%)" }}
+        >
+            <img src="/assets/imgs/MM square.png" alt="" width={44} height={44} style={{ borderRadius: 8 }} />
+            <div>
+                <h3 className="common-white fw-500 mb-2">{project.client ?? project.title}</h3>
+                {project.client ? <p className="common-white opacity-75 fz-font-lg mb-0">{project.title}</p> : null}
+            </div>
+        </div>
+    );
+}
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -84,7 +101,7 @@ export default function ServiceDetailPage() {
                             <p className="fz-font-2xl neutral-900 mb-0">{service.short}</p>
                         </div>
                         <div className="col-lg-4 text-lg-end">
-                            <CtaButton to="/contact" label="Book Consultation" />
+                            <CtaButton to="/contact" label="Book a free consultation" />
                         </div>
                     </div>
                     <div className="rounded-5 overflow-hidden mt-60">
@@ -170,19 +187,14 @@ export default function ServiceDetailPage() {
                                                     style={{ aspectRatio: "16 / 9", objectFit: "cover" }}
                                                 />
                                             ) : (
-                                                <div
-                                                    className="d-flex align-items-center justify-content-center"
-                                                    style={{ aspectRatio: "16 / 9", background: "#1a0b0b" }}
-                                                >
-                                                    <img src="/assets/imgs/MM square.png" alt="" width={64} height={64} />
-                                                </div>
+                                                <ExampleTile project={project} />
                                             )}
                                         </div>
                                         <h5 className="fw-500 mt-3 mb-1 neutral-900">{project.client ?? project.title}</h5>
-                                        <p className="neutral-500 mb-0">
-                                            {project.client ? project.title : ""}
-                                            {project.description ? ` — ${project.description}` : ""}
-                                        </p>
+                                        {project.client ? <p className="neutral-900 mb-1">{project.title}</p> : null}
+                                        {project.description ? (
+                                            <p className="neutral-500 mb-0">{project.description}</p>
+                                        ) : null}
                                     </Link>
                                 </div>
                             ))}
@@ -218,15 +230,15 @@ export default function ServiceDetailPage() {
                         style={{ background: "linear-gradient(120deg, #5a0805, #a3130c)" }}
                     >
                         <div>
-                            <h3 className="common-white fw-500 mb-2">Your brand, our flavours.</h3>
+                            <h3 className="common-white fw-500 mb-2">{MOTTO}</h3>
                             <p className="common-white opacity-75 mb-0">
-                                Tell us what you are building. We&apos;ll tell you honestly whether we can help.
+                                Tell us what you are building and what is getting in the way.
                             </p>
                         </div>
                         <Link className="at-btn at-btn-border-white common-white rounded-0" to="/contact">
                             <span>
-                                <span className="text-1">Let&apos;s talk</span>
-                                <span className="text-2">Let&apos;s talk</span>
+                                <span className="text-1">Book a free consultation</span>
+                                <span className="text-2">Book a free consultation</span>
                             </span>
                             <i>
                                 {ARROW_SVG}

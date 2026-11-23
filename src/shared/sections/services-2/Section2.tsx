@@ -12,7 +12,17 @@ const DOT_SVG = (
     </svg>
 );
 
-const TICKER_ITEMS = SERVICES.flatMap((service) => service.offerings);
+// The six service areas, each followed by one line from the company's own menu.
+const CORE_LINES = [
+    "Brand Strategy & Positioning",
+    "Content & Reels that stop the scroll",
+    "Websites & landing pages",
+    "Ads that bring leads, not just likes",
+    "Campaigns, Content & PR that stay",
+    "Logo, identity & packaging",
+];
+
+const TICKER_ITEMS = SERVICES.flatMap((service, i) => [service.title, CORE_LINES[i]]);
 
 export default function Section2() {
     return (

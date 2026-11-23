@@ -9,18 +9,21 @@ const TICKER_SVG = (
     </svg>
 );
 
+// What's on the menu: the services the company offers (src/data/services.ts and docs/company-research.md)
 const TICKER_ITEMS = [
-    "web3",
-    "B2B & B2C",
-    "SaaS Platforms",
-    "Art Direction",
-    "Web & Mobile Apps",
-    "Motion Design",
-    "UX/UI",
-    "Branding",
-    "Concept Design",
-    "Presentations",
-    "Social Media & Ads",
+    "Social Media Marketing",
+    "Content & Reels",
+    "Brand Strategy & Positioning",
+    "Logo, Identity & Packaging",
+    "Ads That Bring Leads",
+    "Campaigns & PR",
+    "Collabs & Interviews",
+    "Events & On-ground",
+    "Founder Personal Branding",
+    "Research & Insights",
+    "Websites & Landing Pages",
+    "SEO",
+    "Makhni Bites",
 ];
 
 export default function Section10() {

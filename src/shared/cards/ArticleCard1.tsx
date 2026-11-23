@@ -44,10 +44,16 @@ export default function ArticleCard1({
         </h6>
         <p className="blog-card__meta">
           <span className="blog-card__meta-text">By </span>
-          <Link to={linkAuthor} className="blog-card__author">
-            {author}
-          </Link>
-          <span className="blog-card__meta-text"> – {date}</span>
+          {linkAuthor.startsWith("http") ? (
+            <a href={linkAuthor} target="_blank" rel="noopener noreferrer" className="blog-card__author">
+              {author}
+            </a>
+          ) : (
+            <Link to={linkAuthor} className="blog-card__author">
+              {author}
+            </Link>
+          )}
+          {date ? <span className="blog-card__meta-text"> – {date}</span> : null}
         </p>
       </div>
     </div>

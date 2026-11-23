@@ -1,8 +1,8 @@
 import RevealText from "@/shared/effects/RevealText";
-import { FAQ_ITEMS } from "@/data/faq";
+import { SERVICES_FAQ } from "@/data/faq";
+import { CONTACT_EMAIL } from "@/data/site";
 
 // Services 2 Section 3 - FAQ + contact
-
 
 export default function Section3() {
     return (
@@ -11,10 +11,10 @@ export default function Section3() {
                 <div className="row">
                     <div className="col-lg-7 mx-lg-auto">
                         <h3 className="reveal-text mb-0 text-center">
-                            <RevealText>Frequently Asked Questions</RevealText>
+                            <RevealText>Before you place your order</RevealText>
                         </h3>
-                        <div className="accordion pt-40 p-relative z-index-3" id="accordionExample">
-                            {FAQ_ITEMS.map((item) => (
+                        <div className="accordion pt-40 p-relative z-index-3" id="servicesFaqAccordion">
+                            {SERVICES_FAQ.map((item) => (
                                 <div
                                     key={item.id}
                                     className="at-faq-item bg-neutral-0 border-100 rounded-4"
@@ -37,7 +37,7 @@ export default function Section3() {
                                     <div
                                         id={item.id}
                                         className={`at-faq-collapse collapse${item.open ? " show" : ""}`}
-                                        data-bs-parent="#accordionExample"
+                                        data-bs-parent="#servicesFaqAccordion"
                                     >
                                         <div className="at-faq-body">
                                             <p>{item.answer}</p>
@@ -47,6 +47,7 @@ export default function Section3() {
                             ))}
                         </div>
                         <div className="pt-80">
+                            <p className="text-center neutral-500 mb-20">Question not on the menu? Write to the kitchen.</p>
                             <div className="d-flex justify-content-center align-items-center gap-4 flex-wrap">
                                 <div>
                                     <img
@@ -57,7 +58,7 @@ export default function Section3() {
                                 </div>
                                 <div>
                                     <h4 className="mb-0 fw-medium text-decoration-underline">
-                                        <a href="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</a>
+                                        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
                                     </h4>
                                 </div>
                             </div>

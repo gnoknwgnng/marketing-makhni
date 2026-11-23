@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 import { FAQ_ITEMS } from "@/data/faq";
+import { CONTACT_EMAIL } from "@/data/site";
 
-// About 3 Section 7 - FAQ
+// FAQ block, used on the Portfolio page
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -31,12 +33,21 @@ export default function Section7({ classList = "" }: { classList?: string }) {
                         </span>
                         <h3 className="section-title lh-1 reveal-text">
                             <RevealText>
-                                Frequently <br />Asked Questions
+                                Frequently <br />asked questions
                             </RevealText>
                         </h3>
                         <h6 className="fz-font-lg fw-500">
-                            Your questions about our process, services, <br className="d-none d-xxl-block" />and workflow—answered.
+                            Straight answers to what people ask us most: what we cook, who we cook for{" "}
+                            <br className="d-none d-xxl-block" />
+                            and how to get a seat at the table.
                         </h6>
+                        <p className="fz-font-md neutral-900 mt-3 mb-0">
+                            Question not on the menu? Write to{" "}
+                            <a href={`mailto:${CONTACT_EMAIL}`} className="text-decoration-underline">
+                                {CONTACT_EMAIL}
+                            </a>{" "}
+                            or <Link to="/contact" className="text-decoration-underline">book a free consultation</Link>.
+                        </p>
                     </div>
                     <div className="col-lg-7 ms-lg-auto">
                         <div className="accordion pt-80" id="accordionExample">

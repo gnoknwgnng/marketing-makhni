@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 
 export type PortfolioCard1Tag = {
   label: string;
-  href: string;
+  /** Internal route such as "/services/brand-identity-communication". Without one (or with "#") the tag is a plain label. */
+  href?: string;
 };
 
 export type PortfolioCard1Props = {
@@ -45,9 +46,12 @@ export default function PortfolioCard1({ link, img, title, description, tags, cl
             <ul className="d-flex justify-content-md-end flex-wrap text-nowrap">
               {tags.map((tag, i) => (
                 <li key={i}>
-                  <a href={tag.href} onClick={(e) => e.preventDefault()}>
-                    {tag.label}
-                  </a>
+                  {tag.href && tag.href.startsWith("/") ? (
+                    <Link to={tag.href}>{tag.label}</Link>
+                  ) : (
+                    // An <a> without href is a plain label that keeps the theme's tag pill style.
+                    <a>{tag.label}</a>
+                  )}
                 </li>
               ))}
             </ul>

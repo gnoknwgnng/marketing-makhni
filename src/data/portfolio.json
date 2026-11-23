@@ -42,7 +42,7 @@
         "brand",
         "outdoor"
       ],
-      "description": null,
+      "description": "“Dimaag Khol De”: the campaign line and creatives from our branding work for Headshot Energy Drink.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/p07.webp",
@@ -94,7 +94,7 @@
         "brand",
         "social"
       ],
-      "description": null,
+      "description": "We wrote Silk Tea’s brand story and built a visual identity to match.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/p13.webp"
@@ -107,7 +107,7 @@
       "categories": [
         "product"
       ],
-      "description": null,
+      "description": "Product design, 3D modelling and rendering.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/p10.webp"
@@ -136,7 +136,7 @@
         "social",
         "outdoor"
       ],
-      "description": null,
+      "description": "Travel creatives for Trip Trip, including cricket and WPL match-and-stay content, as part of our logo-to-leads work.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/p27.webp",
@@ -151,7 +151,7 @@
         "product",
         "outdoor"
       ],
-      "description": "A gender-neutral skincare and makeup campaign for Inclusif — challenging the idea that makeup is only for women, with product posters and a campaign shoot.",
+      "description": "Product posters and a campaign shoot for Inclusif, a gender-neutral skincare brand, as part of the brand system we built: identity, packaging, language and voice.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/inclusif-shoot.webp",
@@ -167,7 +167,7 @@
         "brand",
         "social"
       ],
-      "description": null,
+      "description": "A 360-degree partnership: brand identity and social media for the Online Indian Grocery Store.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/p19.webp",
@@ -247,7 +247,7 @@
         "outdoor",
         "brand"
       ],
-      "description": null,
+      "description": "Poster and event badges for the Rotalympics.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/p17.webp",
@@ -261,7 +261,7 @@
       "categories": [
         "social"
       ],
-      "description": null,
+      "description": "Social media creatives for Boxx Era.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/p35.webp"
@@ -274,7 +274,7 @@
       "categories": [
         "social"
       ],
-      "description": null,
+      "description": "Social media creatives for Genesis Midwest.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/p38.webp",
@@ -288,7 +288,7 @@
       "categories": [
         "social"
       ],
-      "description": null,
+      "description": "Posts, carousels and reels planned for the platform, not just the calendar, and built for clicks, saves, shares and conversations rather than likes.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/p23.webp",
@@ -307,7 +307,7 @@
       "categories": [
         "outdoor"
       ],
-      "description": null,
+      "description": "Outdoor, event and print creatives: posters, standees and event branding. If we can't write it in one line, we don't design it.",
       "links": [],
       "images": [
         "/assets/imgs/portfolio/p04.webp",
@@ -319,25 +319,25 @@
     },
     {
       "id": "uttarakhand",
-      "client": "Govt. of Uttarakhand",
+      "client": "Government of Uttarakhand",
       "title": "Mukhyamantri Yuva Vidyarthi Manthan",
       "categories": [
         "social",
         "video"
       ],
-      "description": "Full social media strategy plus campaign brand film; 2,67,744 student entries.",
+      "description": "We led the social media strategy and produced the campaign film for the Government of Uttarakhand’s Mukhyamantri Yuva Vidyarthi Manthan. The programme drew 2,67,744 student entries, and 140 students were selected.",
       "links": [],
       "images": []
     },
     {
       "id": "panthera",
       "client": "Panthera (Alcoverse)",
-      "title": "Title Sponsor, Great Indian Beer Fest Delhi",
+      "title": "Creatives & on-ground operations, Great Indian Beer Fest, Delhi",
       "categories": [
         "outdoor",
         "brand"
       ],
-      "description": "Creatives, operations, standees, bar counters and interviews.",
+      "description": "Creatives and on-ground operations (standees, bar counters, interviews) for Panthera (Alcoverse), title sponsor at the Great Indian Beer Fest, Delhi.",
       "links": [],
       "images": []
     }

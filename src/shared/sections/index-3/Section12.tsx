@@ -1,5 +1,6 @@
-import { Link } from "react-router-dom";
-// Home 3 Section 12 - Newsletter
+import { EXTERNAL_LINK, SOCIAL_URLS } from "@/data/site";
+// Blogs page - "Follow Makhni Bites" call to action. No newsletter: the series
+// is posted on the company's LinkedIn page, so we send people there.
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -10,19 +11,14 @@ const ARROW_SVG = (
     </svg>
 );
 
-const ARROW_SUBMIT_SVG = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path
-            d="M9.33333 3.33301L14 7.99967M14 7.99967L9.33333 12.6663M14 7.99967H2"
-            stroke="#FEFEFE"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-        />
-    </svg>
-);
+const FOLLOW_LINKS = [
+    { label: "Follow on LinkedIn", href: SOCIAL_URLS.linkedin },
+    { label: "Follow on Instagram", href: SOCIAL_URLS.instagram },
+].filter((link) => link.href);
 
 export default function Section12() {
+    if (FOLLOW_LINKS.length === 0) return null;
+
     return (
         <section className="home-3-section-12 pb-100">
             <div className="container">
@@ -31,47 +27,48 @@ export default function Section12() {
                         <div className="col-lg-2">
                             <div className="ripple-image ripples rounded-3 overflow-hidden d-inline-flex">
                                 <img
-                                    src="/assets/imgs/pages/img-74.webp"
-                                    alt=""
+                                    src="/assets/imgs/blog/makhni-sticker.webp"
+                                    alt="A Marketing Makhni sticker on a pole"
                                     width={120}
                                     height={120}
-                                    className="img-cover" loading="lazy" />
+                                    className="img-cover"
+                                    style={{ width: 120, height: 120, objectFit: "cover" }}
+                                    loading="lazy"
+                                />
                             </div>
                         </div>
                         <div className="col-lg-5">
                             <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
-                                    <span className="text-1">newsletter</span>
-                                    <span className="text-2">newsletter</span>
+                                    <span className="text-1">Makhni Bites</span>
+                                    <span className="text-2">Makhni Bites</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}
                                     {ARROW_SVG}
                                 </i>
                             </span>
-                            <h2>Stay ahead</h2>
+                            <h2>Follow Makhni Bites</h2>
                             <p className="fz-font-xl mb-0">
-                                Get practical insights, trends, and strategies we use <br />to help brands grow—delivered
-                                monthly, no spam.
+                                New bites land on our LinkedIn page: marketing lessons from the sabzi
+                                wala, brand breakdowns and notes from our kitchen. Pull up a chair.
                             </p>
                         </div>
                         <div className="col-lg-4 ms-auto align-self-end">
-                            <div className="input-subscribe p-relative changeless">
-                                <input placeholder="Enter you mail .." type="email" className="w-100 bg-neutral-0" />
-                                <button
-                                    type="button"
-                                    className="p-absolute end-0 top-50 bg-neutral-900 rounded-3 size-56 translate-middle-y me-3"
-                                    aria-label="Subscribe"
-                                >
-                                    {ARROW_SUBMIT_SVG}
-                                </button>
+                            <div className="d-flex flex-wrap gap-3">
+                                {FOLLOW_LINKS.map((link) => (
+                                    <a key={link.label} className="at-btn" href={link.href} {...EXTERNAL_LINK}>
+                                        <span>
+                                            <span className="text-1">{link.label}</span>
+                                            <span className="text-2">{link.label}</span>
+                                        </span>
+                                        <i>
+                                            {ARROW_SVG}
+                                            {ARROW_SVG}
+                                        </i>
+                                    </a>
+                                ))}
                             </div>
-                            <p className="mb-0 pt-20">
-                                By clicking the button, you are <br /> agreeing with our{" "}
-                                <Link to="#" className="neutral-900">
-                                    Term & Conditions
-                                </Link>
-                            </p>
                         </div>
                     </div>
                 </div>

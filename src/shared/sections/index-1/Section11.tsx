@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FAQ_ITEMS } from "@/data/faq";
+import { CONTACT_EMAIL } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
 const ARROW_SVG = (
@@ -28,10 +29,13 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                                     width={600}
                                     height={700}
                                     className="w-100"
-                                    alt="" loading="lazy" />
+                                    alt="A Marketing Makhni sticker reading &quot;Your Brand, Our Flavours&quot; on a street pole" loading="lazy" />
                             </div>
-                            <h6 className="mb-15 pt-50">Still no luck? We can help!</h6>
-                            <p className="at-faq-dec mb-35">Let us Know how we can assist</p>
+                            <h6 className="mb-15 pt-50">Still hungry for answers?</h6>
+                            <p className="at-faq-dec mb-35">
+                                Tell us what you&apos;re building and what&apos;s getting in the way. Ask away. We&apos;ll answer like humans, not brochures.
+                                Or write to us at <a className="text-decoration-underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                            </p>
                             <div
                                 className="at-btn-group at_fade_anim"
                                 data-delay=".4"
@@ -42,7 +46,7 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                                     {BTN_CIRCLE_ARROW_SVG}
                                 </Link>
                                 <Link className="at-btn z-index-1" to="/contact">
-                                    Support Center
+                                    Ask the chefs
                                 </Link>
                                 <Link className="at-btn-circle" to="/contact">
                                     {BTN_CIRCLE_ARROW_SVG}
@@ -64,7 +68,7 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                             </span>
                             <h3 className="at-section-title reveal-text">
                                 <RevealText>
-                                    Answered questions. Everything you might want to know—up front.
+                                    Before we start cooking: what brands usually ask us.
                                 </RevealText>
                             </h3>
                             <div className="accordion pt-80" id="accordionExample">

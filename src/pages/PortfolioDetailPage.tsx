@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import PageMeta from "@/seo/PageMeta";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { PORTFOLIO_ITEMS, categoryLabel, findProject, projectLink, projectName } from "@/data/portfolio";
+import { BrandTile } from "@/shared/cards/PortfolioCard3";
 
 // One page for every project in src/data/portfolio.json, at /portfolio/:id
 
@@ -14,7 +15,8 @@ const ARROW_SVG = (
     </svg>
 );
 
-function InfoRow({ label, value }: { label: string; value: string }) {
+function InfoRow({ label, value }: { label: string; value: string | null | undefined }) {
+    if (!value) return null;
     return (
         <div className="d-flex justify-content-between gap-4 border-bottom-100 py-4">
             <p className="fz-font-md neutral-900 mb-0">{label}</p>
@@ -46,10 +48,14 @@ export default function PortfolioDetailPage() {
     const index = PORTFOLIO_ITEMS.indexOf(project);
     const next = PORTFOLIO_ITEMS[(index + 1) % PORTFOLIO_ITEMS.length];
     const name = projectName(project);
+    const services = project.categories.map(categoryLabel).join(", ");
+    const hasAbout = Boolean(project.client || services || project.description || project.links.length);
+    const metaDescription =
+        project.description ?? `${name}: ${services || "selected work"} by Marketing Makhni.`;
 
     return (
         <>
-            <PageMeta title={`${name} - Marketing Makhni`} description={project.description ?? undefined} />
+            <PageMeta title={`${name} - Marketing Makhni`} description={metaDescription} />
             <section className="sec-1-portfolio-details-1 overflow-hidden pt-150 pb-100">
                 <div className="container">
                     <div className="row g-3 align-items-end">
@@ -66,39 +72,41 @@ export default function PortfolioDetailPage() {
                             <div className="border-bottom-100 pb-30" />
                         </div>
                     </div>
-                    <div className="row mt-50">
-                        <div className="col-lg-5">
-                            <div className="sec-2-home-5__card sec-2-home-5__card--list d-flex align-items-center">
-                                <ul className="sec-2-home-5__list list-unstyled mb-0">
-                                    <li className="sec-2-home-5__list-item">
-                                        <h6 className="mb-0 fw-600">About the project</h6>
-                                    </li>
-                                </ul>
+                    {hasAbout ? (
+                        <div className="row mt-50">
+                            <div className="col-lg-5">
+                                <div className="sec-2-home-5__card sec-2-home-5__card--list d-flex align-items-center">
+                                    <ul className="sec-2-home-5__list list-unstyled mb-0">
+                                        <li className="sec-2-home-5__list-item">
+                                            <h6 className="mb-0 fw-600">About the project</h6>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className="col-lg-7">
+                                <InfoRow label="Client" value={project.client} />
+                                <InfoRow label="Services" value={services} />
+                                {project.description ? (
+                                    <p className="fz-font-2xl fw-400 neutral-900 mt-40">{project.description}</p>
+                                ) : null}
+                                {project.links.length ? (
+                                    <div className="d-flex flex-wrap gap-4 mt-40">
+                                        {project.links.map((link) => (
+                                            <a
+                                                key={link.url}
+                                                href={link.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="border-bottom-900 d-inline-block"
+                                            >
+                                                <ArrowLabel>{link.label}</ArrowLabel>
+                                            </a>
+                                        ))}
+                                    </div>
+                                ) : null}
                             </div>
                         </div>
-                        <div className="col-lg-7">
-                            {project.client ? <InfoRow label="Client" value={project.client} /> : null}
-                            <InfoRow label="Services" value={project.categories.map(categoryLabel).join(", ")} />
-                            {project.description ? (
-                                <p className="fz-font-2xl fw-400 neutral-900 mt-40">{project.description}</p>
-                            ) : null}
-                            {project.links.length ? (
-                                <div className="d-flex flex-wrap gap-4 mt-40">
-                                    {project.links.map((link) => (
-                                        <a
-                                            key={link.url}
-                                            href={link.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="border-bottom-900 d-inline-block"
-                                        >
-                                            <ArrowLabel>{link.label}</ArrowLabel>
-                                        </a>
-                                    ))}
-                                </div>
-                            ) : null}
-                        </div>
-                    </div>
+                    ) : null}
                 </div>
                 <div className="container pt-60">
                     <div className="row g-4">
@@ -117,18 +125,13 @@ export default function PortfolioDetailPage() {
                             ))
                         ) : (
                             <div className="col-12">
-                                <div
-                                    className="d-flex flex-column align-items-center justify-content-center gap-3 rounded-4"
-                                    style={{ aspectRatio: "16/9", background: "#141414" }}
-                                >
-                                    <img
-                                        src="/assets/imgs/MM square.png"
-                                        alt=""
-                                        width={80}
-                                        height={80}
-                                        style={{ objectFit: "contain" }}
+                                <div className="rounded-4 overflow-hidden">
+                                    <BrandTile
+                                        size="page"
+                                        client={project.client}
+                                        title={project.title}
+                                        projectId={project.id}
                                     />
-                                    <em className="text-white opacity-50">Creative to follow</em>
                                 </div>
                             </div>
                         )}

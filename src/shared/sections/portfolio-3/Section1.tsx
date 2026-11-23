@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import PortfolioCard3 from "@/shared/cards/PortfolioCard3";
+import PortfolioCard3, { BrandTile } from "@/shared/cards/PortfolioCard3";
+import { CONTACT_EMAIL } from "@/data/site";
 import {
     PORTFOLIO_CATEGORIES,
     PORTFOLIO_ITEMS,
@@ -11,7 +12,7 @@ import {
 
 // Portfolio page - real projects from src/data/portfolio.json
 
-const FEATURED_ID = "headshot-website";
+const FEATURED_ID = "trip-trip-landing";
 const PAGE_SIZE = 6;
 
 const ARROW_SVG = (
@@ -53,13 +54,21 @@ export default function Section1() {
             <div className="container pb-60">
                 <div className="row g-4 align-items-end">
                     <div className="col-xxl-8 col-lg-7">
-                        <h1 className="fz-ds-1 fw-500">What We&apos;ve Built</h1>
+                        <h1 className="fz-ds-1 fw-500">What we&apos;ve built</h1>
                         <p className="fz-font-lg neutral-900 mb-0">
-                            A thoughtful selection of work shaped by simplicity and meaningful outcomes.
+                            Fresh out of our kitchen: identities, packaging, a landing page, reels, posters and on-ground
+                            work for a tea brand, an energy drink, a travel company, a beauty label, a beer-fest title
+                            sponsor and a state government programme.
                         </p>
                     </div>
-                    <div className="col-xxl-3 col-lg-5 ms-lg-auto">
-                        <h6 className="fw-500 fz-font-lg text-lg-end mt-3 mb-0">Contact@marketingmakhni.com</h6>
+                    <div className="col-xxl-3 col-lg-5 ms-lg-auto text-lg-end">
+                        <p className="fz-font-md neutral-900 mt-3 mb-1">Hungry for something like this?</p>
+                        <h6 className="fw-500 fz-font-lg mb-2">
+                            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                        </h6>
+                        <Link to="/contact" className="fz-font-md fw-600 text-decoration-underline">
+                            Book a free consultation
+                        </Link>
                     </div>
                     <div className="col-12">
                         <div className="border-bottom-100 pb-30" />
@@ -125,14 +134,22 @@ export default function Section1() {
                                     <div className="card_case__studies-right">
                                         <div className="card_case__studies-thumb anim-zoomin">
                                             <Link to={projectLink(featured)}>
-                                                <img
-                                                    src={featured.images[0]}
-                                                    alt={projectName(featured)}
-                                                    width={1600}
-                                                    height={900}
-                                                    className="img-cover"
-                                                    loading="lazy"
-                                                />
+                                                {featured.images[0] ? (
+                                                    <img
+                                                        src={featured.images[0]}
+                                                        alt={projectName(featured)}
+                                                        width={1600}
+                                                        height={900}
+                                                        className="img-cover"
+                                                        loading="lazy"
+                                                    />
+                                                ) : (
+                                                    <BrandTile
+                                                        client={featured.client}
+                                                        title={featured.title}
+                                                        projectId={featured.id}
+                                                    />
+                                                )}
                                             </Link>
                                         </div>
                                     </div>
@@ -148,6 +165,7 @@ export default function Section1() {
                             link={projectLink(item)}
                             img={item.images[0]}
                             title={projectName(item)}
+                            tile={{ client: item.client, title: item.title, projectId: item.id }}
                             tags={item.categories.map(categoryLabel)}
                         />
                     ))}

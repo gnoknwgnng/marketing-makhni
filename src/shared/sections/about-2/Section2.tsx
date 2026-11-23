@@ -1,9 +1,27 @@
 import RevealText from "@/shared/effects/RevealText";
-import OdometerCounter from "@/shared/elements/OdometerCounter";
 import TeamCard2 from "@/shared/cards/TeamCard2";
 import { TEAM } from "@/data/team";
 
-// About 2 Section 2 - Our Team
+// About 2 Section 2 - The Chefs (our team)
+
+const CULTURE_ITEMS = [
+    {
+        title: "Open kitchen",
+        text: "Anyone can speak up, juniors included.",
+    },
+    {
+        title: "Mindset over CV",
+        text: "Hiring starts with a conversation, not a CV.",
+    },
+    {
+        title: "Star performers",
+        text: "Regular spotlights for the people who went the extra mile.",
+    },
+    {
+        title: "Juniors take the mic",
+        text: "Junior chefs lead client meetings, with leadership right behind them.",
+    },
+];
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -22,8 +40,8 @@ export default function Section2() {
                     <div className="col-xxl-1 col-lg-2">
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0 mt-10">
                             <span className="text-uppercase">
-                                <span className="text-1">Our Team</span>
-                                <span className="text-2">Our Team</span>
+                                <span className="text-1">The Chefs</span>
+                                <span className="text-2">The Chefs</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -34,16 +52,16 @@ export default function Section2() {
                     <div className="col-lg-7 col-md-7">
                         <h3 className="reveal-text">
                             <RevealText>
-                                Meet our dedicated <br /> and skilled team
+                                Meet the chefs <br /> behind the makhni
                             </RevealText>
                         </h3>
                     </div>
                     <div className="col-lg-3 col-md-5 ms-auto text-center">
-                        <h1 className="fz-ds-1 fw-500 mb-0 lh-1">
-                            <OdometerCounter count={100} suffix="+" />
-                        </h1>
+                        <p className="fz-ds-1 fw-500 mb-0 lh-1 neutral-900">
+                            2024
+                        </p>
                         <h6 className="fw-500 mb-0">
-                            Projects and <br /> collaborations.
+                            The year our <br /> kitchen opened
                         </h6>
                     </div>
                 </div>
@@ -51,7 +69,7 @@ export default function Section2() {
                     <div className="rounded-5 overflow-hidden">
                         <img
                             src="/assets/imgs/team/team-together.webp"
-                            alt="The Marketing Makhni team at their monthly meet-up at Hard Rock Cafe, Delhi"
+                            alt="The Marketing Makhni team"
                             width={1280}
                             height={960}
                             loading="lazy"
@@ -60,19 +78,33 @@ export default function Section2() {
                         />
                     </div>
                     <figcaption className="neutral-500 fz-font-md mt-3">
-                        Our monthly meet-up at Hard Rock Cafe, Delhi. The one rule: talk about work and you pay everyone&apos;s bill.
+                        The Marketing Makhni team. A bunch of foodies, as you can probably tell.
                     </figcaption>
                 </figure>
+                <ul className="row g-4 list-unstyled mb-60">
+                    {CULTURE_ITEMS.map((item) => (
+                        <li key={item.title} className="col-lg-3 col-sm-6">
+                            <div className="h-100 p-4 rounded-4" style={{ border: "1px solid rgba(128,128,128,.25)" }}>
+                                <h6 className="fw-600 mb-2">{item.title}</h6>
+                                <p className="neutral-500 fz-font-md mb-0">{item.text}</p>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
                 <div className="row g-4">
                     {TEAM.map((member) => (
                         <TeamCard2
                             key={member.slug}
                             classList="col-xl-3 col-lg-4 col-sm-6 col-12"
-                            link={member.linkedin}
+                            link={member.linkedin || "/about"}
                             img={member.photo}
                             name={member.name}
                             position={member.role}
-                            socialLinks={[{ key: "linkedin", label: "LinkedIn", href: member.linkedin }]}
+                            socialLinks={
+                                member.linkedin
+                                    ? [{ key: "linkedin", label: "LinkedIn", href: member.linkedin }]
+                                    : []
+                            }
                         />
                     ))}
                 </div>

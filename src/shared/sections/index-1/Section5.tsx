@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 import PortfolioCard1 from "@/shared/cards/PortfolioCard1";
 import { PORTFOLIO_ITEMS, categoryLabel, projectLink, type PortfolioItem } from "@/data/portfolio";
+import { findService, serviceLink } from "@/data/services";
 
 const CUBE_SVG = (
     <img
@@ -21,7 +22,24 @@ const ARROW_CIRCLE_SVG = (
 );
 
 // Projects shown on the home page, in this order (ids from src/data/portfolio.json)
-const FEATURED_IDS = ["headshot-campaign", "silk-tea-store", "trip-trip-landing", "oigs"];
+const FEATURED_IDS = ["headshot-campaign", "silk-tea-brand", "trip-trip-landing", "oigs"];
+
+// Portfolio category -> the service page that covers it
+const CATEGORY_SERVICE: Record<string, string> = {
+    brand: "brand-identity-communication",
+    outdoor: "creative-direction-production",
+    video: "creative-direction-production",
+    motion: "creative-direction-production",
+    product: "creative-direction-production",
+    web: "digital-design-experiences",
+    social: "demand-generation-growth",
+    influencer: "culture-influence-pr",
+};
+
+const categoryTag = (category: string) => {
+    const service = findService(CATEGORY_SERVICE[category]);
+    return { label: categoryLabel(category), href: service ? serviceLink(service) : undefined };
+};
 
 const FEATURED_PROJECTS = FEATURED_IDS.map((id) => PORTFOLIO_ITEMS.find((item) => item.id === id)).filter(
     (item): item is PortfolioItem => Boolean(item && item.images.length),
@@ -37,20 +55,20 @@ export default function Section5({ classList = "" }: { classList?: string }) {
                             {CUBE_SVG}
                             <h2 className="alt-section-title lh-1 mb-30 reveal-text">
                                 <RevealText>
-                                   Selected work  
-built to make brands grow.
+                                    Selected work built to make brands grow.
                                 </RevealText>
                             </h2>
                             <div className="at_fade_anim" data-delay=".3">
                                 <p className="mg-portfolio-dec mb-50">
-                                  A curated collection of brands we've partnered with, challenges we've solved, and ideas we've brought to life. From brand strategy and digital experiences to marketing and growth, every project is driven by purpose and measurable impact.    </p>
+                                    A curated collection of brands we've partnered with, challenges we've solved, and ideas we've brought to life. From brand strategy and digital experiences to marketing and growth, every project is driven by purpose and measurable impact.
+                                </p>
                             </div>
                             <div className="at-btn-group at_fade_anim" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
                                 <Link className="at-btn-circle" to="/portfolio">
                                     {ARROW_CIRCLE_SVG}
                                 </Link>
                                 <Link className="at-btn z-index-1" to="/portfolio">
-                                    View latest projects
+                                    View all projects
                                 </Link>
                                 <Link className="at-btn-circle" to="/portfolio">
                                     {ARROW_CIRCLE_SVG}
@@ -67,7 +85,7 @@ built to make brands grow.
                                     img={item.images[0]}
                                     title={item.client ?? item.title}
                                     description={item.client ? item.title : ""}
-                                    tags={item.categories.map((cat) => ({ label: categoryLabel(cat), href: "#" }))}
+                                    tags={item.categories.map(categoryTag)}
                                     classList="mb-55"
                                 />
                             ))}

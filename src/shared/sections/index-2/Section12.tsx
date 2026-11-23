@@ -110,7 +110,7 @@ export default function Section12({ className = "", showNoise = true }: Section1
 
                         <div className="col-xxl-2 text-end d-flex flex-column gap-2">
                             <Link to="/contact-1" className="text-decoration-underline">
-                                Contact Us
+                                Contact us
                             </Link>
                             <h6 className="fw-600">
                                 <a href="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</a>

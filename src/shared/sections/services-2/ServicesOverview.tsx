@@ -29,7 +29,11 @@ export default function ServicesOverview() {
                                 {ARROW_SVG}
                             </i>
                         </span>
-                        <h2 className="fw-500 mb-0">Six ways we make brands flavourful</h2>
+                        <h2 className="fw-500 mb-3">Six dishes, one kitchen</h2>
+                        <p className="fz-font-lg neutral-500 mb-0">
+                            Order one dish or the full thali. Either way, we don&apos;t do half plates. Only full
+                            brand vibes.
+                        </p>
                     </div>
                 </div>
                 {SERVICES.map((service, i) => (
@@ -68,8 +72,8 @@ export default function ServicesOverview() {
                             </ul>
                             <Link className="at-btn" to={serviceLink(service)}>
                                 <span>
-                                    <span className="text-1">Explore {service.title}</span>
-                                    <span className="text-2">Explore {service.title}</span>
+                                    <span className="text-1">Explore this dish</span>
+                                    <span className="text-2">Explore this dish</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}

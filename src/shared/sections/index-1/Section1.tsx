@@ -1,4 +1,9 @@
 import { Link } from "react-router-dom";
+import { SERVICES, serviceLink } from "@/data/services";
+
+// The owner's hero bar names these four services only (in this order).
+const heroServices = SERVICES.slice(0, 4);
+
 function ArrowIcon() {
     return (
         <>
@@ -11,13 +16,6 @@ function ArrowIcon() {
         </>
     );
 }
-
-const heroServices = [
-    "Brand Identity & Communication",
-    "Creative Direction & Production",
-    "Digital Design & Experiences",
-    "Demand Generation & Growth",
-];
 
 export default function Section1() {
     return (
@@ -37,21 +35,18 @@ export default function Section1() {
                         <div className="col-xxl-6 col-xl-7 col-lg-8 col-12">
                             <div className="at-hero-content mb-30">
                                 <span className="at-hero-subtitle text-white mb-10 d-inline-block at_fade_anim">
-                                  
-
-Your Brand, Our Flavours.
+                                    Your Brand, Our Flavours.
                                 </span>
-                                <h2 className="at-hero-title text-white">
+                                {/* h1 for the page; the h2 class keeps the original hero size */}
+                                <h1 className="at-hero-title text-white h2">
                                     <span
                                         className="at_fade_anim"
                                         data-delay="0.5"
                                         data-fade-from="top"
                                     >
-                                        DECODE. <br /> DISTURB. <br /> 
-
-DOMINATE.
+                                        DECODE. <br /> DISTURB. <br /> DOMINATE.
                                     </span>
-                                </h2>
+                                </h1>
                                 <div
                                     className="at-hero-btn d-flex flex-wrap gap-2 pt-20 at_fade_anim"
                                     data-delay="0.5"
@@ -72,7 +67,7 @@ DOMINATE.
                                     </Link>
                                     <Link
                                         className="at-btn at-btn-border-white text-white rounded-0"
-                                        to="/contact-1"
+                                        to="/contact"
                                     >
                                         <span>
                                             <span className="text-1">Book Consultation</span>
@@ -91,17 +86,20 @@ DOMINATE.
                             <div className="border-bottom border-white opacity-25 mb-20"></div>
                             <div className="at-hero-service-2">
                                 <ul className="d-flex flex-wrap justify-content-lg-between justify-content-around gap-lg-4 gap-2 ps-3">
-                                    {heroServices.map((label) => (
-                                        <li key={label}>
-                                            <div className="at-btn border-0 ps-2 py-0 pe-2 text-white bg-transparent rounded-0">
+                                    {heroServices.map((service) => (
+                                        <li key={service.slug}>
+                                            <Link
+                                                className="at-btn border-0 ps-2 py-0 pe-2 text-white bg-transparent rounded-0"
+                                                to={serviceLink(service)}
+                                            >
                                                 <span>
-                                                    <span className="text-1">{label}</span>
-                                                    <span className="text-2">{label}</span>
+                                                    <span className="text-1">{service.title}</span>
+                                                    <span className="text-2">{service.title}</span>
                                                 </span>
                                                 <i>
                                                     <ArrowIcon />
                                                 </i>
-                                            </div>
+                                            </Link>
                                         </li>
                                     ))}
                                 </ul>

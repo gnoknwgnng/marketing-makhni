@@ -1,7 +1,7 @@
 import RevealText from "@/shared/effects/RevealText";
 import OdometerCounter from "@/shared/elements/OdometerCounter";
 
-// About 2 Section 5 - Interesting Stats (Figures That Tell a Story)
+// About 2 Section 5 - stats (only figures backed by docs/company-research.md)
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -12,30 +12,38 @@ const ARROW_SVG = (
     </svg>
 );
 
-const STATS_ITEMS = [
+type StatItem = {
+    delay: string;
+    count: number;
+    suffix?: string;
+    /** Formats the counter, e.g. Indian digit grouping (2,67,744). */
+    format?: (value: number) => string;
+    label: string;
+    desc: string;
+};
+
+const indianDigits = (value: number) => value.toLocaleString("en-IN");
+
+const STATS_ITEMS: StatItem[] = [
     {
         delay: ".1",
-        count: 267,
-        prefix: undefined as string | undefined,
-        suffix: "K+",
-        label: "Student entries",
-        desc: "For the Government of Uttarakhand's Mukhyamantri Yuva Vidyarthi Manthan — 2,67,744 entries from our social strategy and campaign film.",
+        count: 60,
+        suffix: "+",
+        label: "Brands served since 2024",
+        desc: "From first logos and packaging to content, campaigns, PR and on-ground events.",
     },
     {
         delay: ".2",
-        count: 100,
-        prefix: undefined as string | undefined,
-        suffix: "+",
-        label: "Projects and collaborations",
-        desc: "Websites, brands, content, films, creator campaigns and on-ground events since 2024.",
+        count: 267744,
+        format: indianDigits,
+        label: "Student entries",
+        desc: "The programme we worked on, the Government of Uttarakhand's Mukhyamantri Yuva Vidyarthi Manthan, drew this many student entries. Our part: we led the social media strategy and produced the campaign film.",
     },
     {
         delay: ".3",
-        count: 10,
-        prefix: undefined as string | undefined,
-        suffix: "K+",
-        label: "LinkedIn community",
-        desc: "Founders, marketers and brand builders who follow our Makhni Bites and marketing gyaan.",
+        count: 140,
+        label: "Students selected",
+        desc: "From all those entries, the programme selected 140 students for a face-to-face dialogue in Dehradun.",
     },
 ];
 
@@ -47,8 +55,8 @@ export default function Section5() {
                     <div className="col-lg-4">
                         <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
-                                <span className="text-1">Interesting Stats</span>
-                                <span className="text-2">Interesting Stats</span>
+                                <span className="text-1">Makhni Maths</span>
+                                <span className="text-2">Makhni Maths</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -56,14 +64,14 @@ export default function Section5() {
                             </i>
                         </span>
                         <h2 className="reveal-text mb-0">
-                            <RevealText>Figures That <br />Tell a Story</RevealText>
+                            <RevealText>A few numbers, <br />served plain</RevealText>
                         </h2>
                     </div>
                     <div className="col-lg-7 ms-lg-auto pt-160">
                         <div className="cart-stats">
-                            {STATS_ITEMS.map((item, i) => (
+                            {STATS_ITEMS.map((item) => (
                                 <div
-                                    key={i}
+                                    key={item.label}
                                     className="cart-stats__item scroll-move-up at_fade_anim"
                                     data-fade-from="bottom"
                                     data-duration="2"
@@ -73,8 +81,8 @@ export default function Section5() {
                                         <h3 className="fz-ds-1 fw-500 cart-stats__item-number text-nowrap mb-0">
                                             <OdometerCounter
                                                 count={item.count}
-                                                prefix={item.prefix}
                                                 suffix={item.suffix}
+                                                renderValue={item.format}
                                             />
                                         </h3>
                                         <h6 className="fw-500 mb-0">{item.label}</h6>

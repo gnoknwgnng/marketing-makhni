@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { CONTACT_EMAIL, CONTACT_MAILTO, EXTERNAL_LINK, OFFICE_MAP_URL } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
 // About 3 Section 2 - My Process (step by step) + contact
@@ -163,14 +163,14 @@ export default function Section2() {
                         <div className="d-flex flex-md-row flex-column gap-md-5 gap-3 align-items-md-end justify-content-md-between">
                             <div>
                                 <h4 className="mb-0 fw-medium text-decoration-underline">
-                                    <Link to="mailto:Contact@marketingmakhni.com">Contact@marketingmakhni.com</Link>
+                                    <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
                                 </h4>
                             </div>
                             <h6 className="fw-600">
-                                <Link to="#" className="text-decoration-none fz-font-lg fw-500">
-                                    Second Floor, A-61, B-4, Spring Meadows Business Park, <br />
-                                    SupremeWork Co-working Space, Sector 63, Noida, Uttar Pradesh 201309 India
-                                </Link>
+                                <a href={OFFICE_MAP_URL} {...EXTERNAL_LINK} className="text-decoration-none fz-font-lg fw-500">
+                                    SupremeWork Co-working Space, Spring Meadows Business Park, <br />
+                                    Sector 63, Noida, Uttar Pradesh, India
+                                </a>
                             </h6>
                         </div>
                     </div>

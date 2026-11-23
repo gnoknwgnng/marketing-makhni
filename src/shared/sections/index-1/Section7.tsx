@@ -37,8 +37,8 @@ export default function Section7() {
                             <div className="at-about-title-wrap mb-30">
                                 <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                     <span className="text-uppercase">
-                                        <span className="text-1">Why choose us</span>
-                                        <span className="text-2">Why choose us</span>
+                                        <span className="text-1">Our approach</span>
+                                        <span className="text-2">Our approach</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}
@@ -47,7 +47,8 @@ export default function Section7() {
                                 </span>
                                 <h3 className="at-section-title reveal-text mb-80">
                                     <RevealText>
-                                   We bring strategy, creativity and performance together to build brands that grow. </RevealText>
+                                        We bring strategy, creativity and performance together to build brands that grow.
+                                    </RevealText>
                                 </h3>
                             </div>
                         </div>
@@ -84,21 +85,28 @@ export default function Section7() {
                                         </span>
                                     </div>
                                 </div>
-                                <div className="at-image-hover p-relative rounded-4 overflow-hidden">
+                                <Link
+                                    to="/contact"
+                                    className="at-image-hover p-relative rounded-4 overflow-hidden d-block"
+                                >
                                     <div className="anim-zoomin">
                                         <img
                                             className="zoom-blur-image img-cover"
-                                            src="/assets/imgs/pages/img-16.webp"
-                                            alt=""
+                                            src="/assets/imgs/team/marketing-chefs.webp"
+                                            alt="The Marketing Makhni team"
                                             width={600}
                                             height={450} loading="lazy" />
                                     </div>
-                                    <div className="content">
-                                        <h6 className="common-white position-absolute bottom-0 start-0 m-4">
-                                            Great digital experiences begin with a conversation. Let&apos;s talk.
+                                    {/* Always visible (no "content" class, which only shows on hover) so touch screens see the invite too */}
+                                    <div
+                                        className="position-absolute bottom-0 start-0 end-0"
+                                        style={{ background: "linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0))" }}
+                                    >
+                                        <h6 className="common-white m-4 pt-40">
+                                            Every good dish starts with a conversation. Pull up a chair.
                                         </h6>
                                     </div>
-                                </div>
+                                </Link>
                             </div>
                         </div>
                         <div className="col-xxl-6 col-lg-8 ms-auto">
@@ -106,7 +114,7 @@ export default function Section7() {
                                 <div className="col-lg-7 col-md-8 col-12">
                                     <h6 className="reveal-text neutral-800 mb-60">
                                         <RevealText>
-                                          We go beyond marketing campaigns. From building your brand foundation to scaling across digital platforms, we bring the right strategy, creative thinking and execution together to turn business ambitions into measurable progress.
+                                            We go beyond marketing campaigns. From building your brand foundation to scaling across digital platforms, we bring the right strategy, creative thinking and execution together to turn business ambitions into measurable progress.
                                         </RevealText>
                                     </h6>
                                 </div>
@@ -115,7 +123,6 @@ export default function Section7() {
                                         <div className="bg-neutral-0 rounded-4 px-5 py-3">
                                             <h4 className="d-flex justify-content-between align-items-center mb-0">
                                                 <span>360°</span>
-                                               
                                             </h4>
                                         </div>
                                         <div className="bg-neutral-0 rounded-4 p-5 mt-2">
@@ -124,8 +131,8 @@ export default function Section7() {
                                             </h6>
                                             <div className="pt-150">
                                                 <p className="fz-font-lg mt-3 mb-0">
-                                                  From brand positioning and digital presence to performance marketing and marketplace growth.
-                                               </p>
+                                                    From brand positioning and digital presence to performance marketing and marketplace growth.
+                                                </p>
                                             </div>
                                         </div>
                                     </div>
@@ -134,17 +141,17 @@ export default function Section7() {
                                     <div className="hover-unborder">
                                         <div className="bg-neutral-0 rounded-4 p-5 mb-2">
                                             <h6 className="text-end mb-0">
-                                              End-to-End Execution
+                                                End-to-End Execution
                                             </h6>
                                             <div className="pt-150">
                                                 <p className="fz-font-lg mt-3 mb-0">
-                                                 Strategy, creativity and execution working together to move your business forward.    </p>
+                                                    Strategy, creativity and execution working together to move your business forward.
+                                                </p>
                                             </div>
                                         </div>
                                         <div className="bg-neutral-0 rounded-4 px-5 py-3">
                                             <h4 className="d-flex justify-content-between align-items-center mb-0">
                                                 <span>Your Growth Partner</span>
-                                               
                                             </h4>
                                         </div>
                                     </div>

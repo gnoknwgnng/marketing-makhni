@@ -6,7 +6,7 @@ type Props = {
 };
 
 const DEFAULT_DESCRIPTION =
-  "Marketing Makhni is a creative marketing agency for brand identity, creative production, digital design and growth.";
+  "Marketing Makhni is a full-service marketing and PR agency in Noida, founded in 2024. Your Brand, Our Flavours. Campaigns, content and PR that don't just trend, they stay.";
 
 /**
  * Sets the page title and keeps the description tags in index.html in sync,

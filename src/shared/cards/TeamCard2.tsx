@@ -10,10 +10,6 @@ const SOCIAL_ICONS = {
     ),
 } as const;
 
-const DEFAULT_SOCIAL_LINKS: { key: keyof typeof SOCIAL_ICONS; label: string }[] = [
-    { key: "linkedin", label: "LinkedIn" },
-];
-
 export type TeamCard2Props = {
     /** Photo URL. When missing, the card shows the initials instead. */
     img?: string | null;
@@ -34,7 +30,7 @@ export default function TeamCard2({
     classList = "",
     socialLinks,
 }: TeamCard2Props) {
-    const links = socialLinks ?? DEFAULT_SOCIAL_LINKS.map(({ key, label }) => ({ href: "#", label, key }));
+    const links = (socialLinks ?? []).filter((l) => l.href && l.href !== "#");
 
     const nameHeading = (
         <h5

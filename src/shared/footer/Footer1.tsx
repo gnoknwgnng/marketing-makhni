@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { SERVICES, serviceLink } from "@/data/services";
-import { EXTERNAL_LINK, socialUrl } from "@/data/site";
+import { CONTACT_EMAIL, CONTACT_MAILTO, EXTERNAL_LINK, FOUNDED_YEAR, MOTTO, socialUrl } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
 const ARROW_SVG = (
@@ -62,8 +62,8 @@ const SOCIAL_LINKS = [
     ),
   },
   {
-    label: "Linkedin",
-    href: socialUrl("Linkedin"),
+    label: "LinkedIn",
+    href: socialUrl("LinkedIn"),
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 18 18" fill="none" aria-hidden="true">
         <path
@@ -103,6 +103,8 @@ function FooterServiceTag({ label, to }: { label: string; to: string }) {
 }
 
 export default function Footer1() {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="container-2200">
       <div className="at-footer-area mp-footer-style pt-60 bg-neutral-950 rounded-5 mx-lg-3 mx-2 changeless">
@@ -119,14 +121,15 @@ export default function Footer1() {
                 <div>
                   <h4 className="text-white reveal-text">
                     <RevealText>
-                      Let&apos;s Shape <br />
-                      Your Next Idea
+                      Don&apos;t be Soan Papdi. <br />
+                      Be Makhni.
                     </RevealText>
                   </h4>
+                  <p className="mb-3">{MOTTO} Campaigns, content &amp; PR that don&apos;t just trend, they stay.</p>
                   <p className="mb-0">
-                    Second Floor, A-61, B-4, Spring Meadows Business Park, <br />
-                    SupremeWork Co-working Space, Sector 63, Noida, <br />
-                    Uttar Pradesh 201309 India
+                    SupremeWork Co-working Space, <br />
+                    Spring Meadows Business Park, Sector 63, <br />
+                    Noida, Uttar Pradesh, India
                   </p>
               </div>
             </div>
@@ -134,8 +137,8 @@ export default function Footer1() {
           <div className="col-xxl-4 col-lg-6 col-md-8 ms-lg-auto text-lg-end">
             <div className="at-footer-title-wrap">
               <h4 className="text-white text-decoration-underline text-nowrap" style={{ fontSize: 'clamp(14px, 2vw, 24px)' }}>
-                <a href="mailto:Contact@marketingmakhni.com" className="text-white text-decoration-underline">
-                  Contact@marketingmakhni.com
+                <a href={CONTACT_MAILTO} className="text-white text-decoration-underline">
+                  {CONTACT_EMAIL}
                 </a>
               </h4>
               <div className="at-footer-widget at-footer-link pt-50">
@@ -179,9 +182,9 @@ export default function Footer1() {
               </div>
             </div>
             <div className="col-xxl-9 col-lg-8 col-12 text-lg-end">
-              <h1 className="fz-160 common-white mb-0 text-scale-anim">
-                Marketing Makhni<sup className="fz-80 fw-400">®</sup>
-              </h1>
+              <h2 className="fz-160 common-white mb-0 text-scale-anim h1">
+                Marketing Makhni
+              </h2>
             </div>
           </div>
         </div>
@@ -190,7 +193,7 @@ export default function Footer1() {
           <div className="row align-items-center g-3">
             <div className="col-lg-2">
               <div className="at-footer-copyright-wrap text">
-                <span className="at-footer-copyright">Marketing Makhni © 2026 </span>
+                <span className="at-footer-copyright">Marketing Makhni © {year}</span>
               </div>
             </div>
             <div className="col-lg-8">
@@ -204,7 +207,7 @@ export default function Footer1() {
             </div>
             <div className="col-lg-2">
               <div className="at-footer-copyright-wrap text-lg-end">
-                <span className="at-footer-copyright">[ Since 2024 ]</span>
+                <span className="at-footer-copyright">[ Since {FOUNDED_YEAR} ]</span>
               </div>
             </div>
           </div>
