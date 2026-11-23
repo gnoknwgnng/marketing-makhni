@@ -10,6 +10,7 @@ import ThemeRouteSync from "@/shared/effects/ThemeRouteSync";
 import BackToTop from "@/shared/elements/BackToTop";
 import SmoothScrollEffect from "@/shared/effects/SmoothScrollEffect";
 import ScrollToTop from "@/shared/effects/ScrollToTop";
+import ServicesBar from "@/shared/services-bar/ServicesBar";
 
 type HeaderHandlers = {
   onOpenSearch?: () => void;
@@ -134,6 +135,7 @@ export default function MainLayout({
       </div>
 
       <BackToTop />
+      <ServicesBar />
     </MobileMenuCloneProvider>
   );
 }

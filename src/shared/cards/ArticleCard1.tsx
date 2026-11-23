@@ -25,7 +25,15 @@ export default function ArticleCard1({
     <div className={`blog-card ${classList} mb-30`} data-category={category}>
       <div className="blog-card__thumb hover-effect-1">
         <Link to={linkPost} className="blog-card__img-link">
-          <img src={img} className="blog-card__img22" alt="" width={450} height={350} />
+          <img
+            src={img}
+            className="blog-card__img22"
+            alt=""
+            width={450}
+            height={350}
+            loading="lazy"
+            style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover" }}
+          />
         </Link>
       </div>
       <div className="blog-card__content">

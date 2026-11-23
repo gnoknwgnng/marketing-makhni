@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from "react";
+import { BLOG_CATEGORIES, BLOG_POSTS, authorProfile, blogLink, formatDate, type BlogCategory } from "@/data/blog";
 import ArticleCard1 from "@/shared/cards/ArticleCard1";
 import Sidebar from "@/shared/elements/Sidebar";
 
@@ -17,139 +18,18 @@ const ARROW_SVG = (
 const INITIAL_VISIBLE = 6;
 const LOAD_MORE_STEP = 6;
 
-type CategoryFilter = "" | "design" | "photography" | "marketing";
+type CategoryFilter = "" | BlogCategory;
 
-const BLOG_POSTS: Array<{
-    category: CategoryFilter;
-    classList: string;
-    linkPost: string;
-    linkAuthor: string;
-    img: string;
-    title: string;
-    author: string;
-    date: string;
-}> = [
-        {
-            category: "photography",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-23.webp",
-            title: "Designing Digital Experiences That Connect Brands and People",
-            author: "Olivia",
-            date: "July 3, 2026",
-        },
-        {
-            category: "design",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-24.webp",
-            title: "From Concept to Launch: Building Products That Truly Matter",
-            author: "Daniel",
-            date: "July 8, 2026",
-        },
-        {
-            category: "marketing",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-25.webp",
-            title: "Creating impactful interfaces through thoughtful design systems",
-            author: "Emma",
-            date: "July 12, 2026",
-        },
-        {
-            category: "design",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-192.webp",
-            title: "Why strong visual identity is the foundation of modern brands",
-            author: "Lucas",
-            date: "July 17, 2026",
-        },
-        {
-            category: "photography",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-193.webp",
-            title: "Designing with purpose: turning strategy into meaningful experiences",
-            author: "Olivia",
-            date: "July 3, 2026",
-        },
-        {
-            category: "design",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-194.webp",
-            title: "The role of design in building trust in digital products",
-            author: "Daniel",
-            date: "July 8, 2026",
-        },
-        {
-            category: "marketing",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-195.webp",
-            title: "How thoughtful UX shapes long-term brand loyalty",
-            author: "Emma",
-            date: "July 12, 2026",
-        },
-        {
-            category: "marketing",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-196.webp",
-            title: "Beyond aesthetics: designing interfaces that drive real value",
-            author: "Lucas",
-            date: "July 17, 2026",
-        },
-        {
-            category: "photography",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-197.webp",
-            title: "Building scalable design systems for growing brands",
-            author: "Olivia",
-            date: "July 3, 2026",
-        },
-        {
-            category: "design",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-198.webp",
-            title: "The intersection of design, technology, and business strategy",
-            author: "Daniel",
-            date: "July 8, 2026",
-        },
-        {
-            category: "marketing",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-199.webp",
-            title: "Crafting user journeys that feel effortless and human",
-            author: "Emma",
-            date: "July 12, 2026",
-        },
-        {
-            category: "photography",
-            classList: "col-lg-6 col-md-6 col-12",
-            linkPost: "/blog-details",
-            linkAuthor: "/team-details",
-            img: "/assets/imgs/pages/img-200.webp",
-            title: "From idea to experience: translating vision into digital products",
-            author: "Lucas",
-            date: "July 17, 2026",
-        },
-    ];
+const BLOG_LIST = BLOG_POSTS.map((post) => ({
+    category: post.category as CategoryFilter,
+    classList: "col-md-6",
+    linkPost: blogLink(post),
+    linkAuthor: authorProfile(post.author),
+    img: post.image,
+    title: post.title,
+    author: post.author,
+    date: formatDate(post.date),
+}));
 
 type MatchMediaContext = { revert: () => void };
 
@@ -216,8 +96,8 @@ export default function Section1() {
     }, [visibleCount, activeFilter]);
 
     const filteredPosts = useMemo(() => {
-        if (!activeFilter) return BLOG_POSTS;
-        return BLOG_POSTS.filter((post) => post.category === activeFilter);
+        if (!activeFilter) return BLOG_LIST;
+        return BLOG_LIST.filter((post) => post.category === activeFilter);
     }, [activeFilter]);
 
     const displayedPosts = useMemo(
@@ -251,39 +131,22 @@ export default function Section1() {
                             </i>
                         </span>
                     </div>
-                    <div className="col-xxl-8 col-xl-7 col-12">
-                        <h1 className="fz-ds-1 lh-1 fw-500 mb-lg-0 mb-4">Blog & Resources</h1>
+                    <div className="col-xxl-6 col-xl-5 col-12">
+                        <h1 className="fz-ds-1 lh-1 fw-500 mb-lg-0 mb-4">Makhni Bites</h1>
                     </div>
-                    <div className="col-xxl-4 col-xl-5 col-12 ms-auto text-lg-end">
+                    <div className="col-xxl-6 col-xl-7 col-12 ms-auto text-lg-end">
                         <div className="filter-portfolio d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
-                            <button
-                                type="button"
-                                className={`at-btn filter-btn btn-sm${activeFilter === "design" ? " active" : ""}`}
-                                data-filter="design"
-                                onClick={() => handleFilter(activeFilter === "design" ? "" : "design")}
-                            >
-                                UI / UX Design
-                            </button>
-                            <button
-                                type="button"
-                                className={`at-btn filter-btn btn-sm${activeFilter === "photography" ? " active" : ""}`}
-                                data-filter="photography"
-                                onClick={() =>
-                                    handleFilter(activeFilter === "photography" ? "" : "photography")
-                                }
-                            >
-                                Photography
-                            </button>
-                            <button
-                                type="button"
-                                className={`at-btn filter-btn btn-sm${activeFilter === "marketing" ? " active" : ""}`}
-                                data-filter="marketing"
-                                onClick={() =>
-                                    handleFilter(activeFilter === "marketing" ? "" : "marketing")
-                                }
-                            >
-                                Digital Marketing
-                            </button>
+                            {BLOG_CATEGORIES.map((category) => (
+                                <button
+                                    key={category.id}
+                                    type="button"
+                                    className={`at-btn filter-btn btn-sm${activeFilter === category.id ? " active" : ""}`}
+                                    aria-pressed={activeFilter === category.id}
+                                    onClick={() => handleFilter(activeFilter === category.id ? "" : category.id)}
+                                >
+                                    {category.label}
+                                </button>
+                            ))}
                         </div>
                     </div>
                 </div>

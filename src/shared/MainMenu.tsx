@@ -1,15 +1,16 @@
 import { NavLink } from "react-router-dom";
 import { MainMenuRootList } from "@/shared/mobile-menu/MobileMenuCloneContext";
+import { servicesBar } from "@/shared/services-bar/ServicesBar";
 
 type Item = { to: string; label: string };
 
 const NAV_ITEMS: Item[] = [
   { to: "/", label: "Home" },
-  { to: "/about-2", label: "About Us" },
-  { to: "/services-2", label: "Services" },
-  { to: "/portfolio-3", label: "Portfolio" },
-  { to: "/archive-2", label: "Blogs" },
-  { to: "/contact-1", label: "Contact Us" },
+  { to: "/about", label: "About Us" },
+  { to: "/services", label: "Services" },
+  { to: "/portfolio", label: "Portfolio" },
+  { to: "/blogs", label: "Blogs" },
+  { to: "/contact", label: "Contact Us" },
 ];
 
 function LinkSwap({ label }: { label: string }) {
@@ -25,7 +26,12 @@ export default function MainMenu() {
   return (
     <MainMenuRootList>
       {NAV_ITEMS.map((item) => (
-        <li key={item.to}>
+        <li
+          key={item.to}
+          {...(item.to === "/services"
+            ? { onMouseEnter: servicesBar.open, onMouseLeave: servicesBar.leave, onFocus: servicesBar.open }
+            : {})}
+        >
           <NavLink to={item.to} className={({ isActive }) => (isActive ? "active" : undefined)}>
             <LinkSwap label={item.label} />
           </NavLink>

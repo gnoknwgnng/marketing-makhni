@@ -22,10 +22,39 @@ const LOCATION_SVG = (
     </svg>
 );
 
+const REASONS = [
+    {
+        title: "Relatable over viral",
+        text: "Content that brings DMs and leads, not just views. Viral is luck; relatable is strategy.",
+    },
+    {
+        title: "Everything in-house",
+        text: "Strategy, design, content, video, motion, 3D and web — one team, one flavour.",
+    },
+    {
+        title: "Trusted at scale",
+        text: "From D2C launches to the Government of Uttarakhand's youth campaign with 2,67,744+ entries.",
+    },
+    {
+        title: "Honest by default",
+        text: "We tell you when something isn't working, and we filter clients so we can build brands, not just posts.",
+    },
+];
+
 export default function Section9() {
     return (
         <div className="container-2200">
-            <section className="at-sec9-area pt-130 pb-130 rounded-5 mx-lg-3 mx-2 border-100 mt-10">
+            <section
+                className="at-sec9-area pt-130 pb-130 rounded-5 mx-lg-3 mx-2 border-100 mt-10 overflow-hidden"
+                data-bs-theme="dark"
+                style={{
+                    backgroundImage:
+                        "linear-gradient(90deg, rgba(12,4,4,.94) 0%, rgba(12,4,4,.82) 45%, rgba(12,4,4,.55) 100%), url(/assets/imgs/team/team-together.webp)",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    color: "#fff",
+                }}
+            >
                 <div className="container">
                     <div className="row g-5">
                         <div className="col-xxl-7 col-lg-8">
@@ -42,8 +71,8 @@ export default function Section9() {
                                 </span>
                                 <h3 className="at-section-title reveal-text mb-lg-0 mb-4">
                                     <RevealText>
-                                        Meet the minds behind Marketing Makhni. Rely on our experienced professionals to find
-                                        solutions tailored just for you.
+                                        A young, hungry team in Noida that treats your brand like our own dish — cooked with
+                                        patience, served with flavour.
                                     </RevealText>
                                 </h3>
                                 <div
@@ -52,17 +81,28 @@ export default function Section9() {
                                     data-fade-from="bottom"
                                     data-ease="bounce"
                                 >
-                                    <Link className="at-btn-circle" to="/team">
+                                    <Link className="at-btn-circle" to="/about">
                                         {BTN_CIRCLE_ARROW_SVG}
                                     </Link>
-                                    <Link className="at-btn z-index-1" to="/team">
-                                        Join our Team
+                                    <Link className="at-btn z-index-1" to="/about">
+                                        Meet the team
                                     </Link>
-                                    <Link className="at-btn-circle" to="/team">
+                                    <Link className="at-btn-circle" to="/about">
                                         {BTN_CIRCLE_ARROW_SVG}
                                     </Link>
                                 </div>
-                                <div className="at-about-content pt-120">
+                                <ul className="list-unstyled pt-40 mb-0 d-grid gap-3" style={{ maxWidth: 560 }}>
+                                    {REASONS.map((reason) => (
+                                        <li key={reason.title} className="d-flex gap-3">
+                                            <span style={{ color: "#ff5a4f", fontWeight: 700 }}>✓</span>
+                                            <span>
+                                                <strong className="d-block" style={{ color: "#fff" }}>{reason.title}</strong>
+                                                <span style={{ color: "rgba(255,255,255,.72)" }}>{reason.text}</span>
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <div className="at-about-content pt-60">
                                     <div className="d-flex gap-4 justify-content-center">
                                         {LOCATION_SVG}
                                         <div>

@@ -1,4 +1,5 @@
 import Marquee from "react-fast-marquee";
+import { SERVICES } from "@/data/services";
 
 // Services 2 Section 2 - Ticker (service labels scroll)
 
@@ -11,19 +12,7 @@ const DOT_SVG = (
     </svg>
 );
 
-const TICKER_ITEMS = [
-    "Research & Insights",
-    "Purpose, Mission & Vision",
-    "Value Proposition",
-    "Brand Positioning",
-    "Brand Architecture",
-    "Brand Personality Trait",
-    "UX Research & User Journeys",
-    "Information Architecture",
-    "Wireframing & Prototyping",
-    "Design Systems",
-    "Digital Strategy",
-];
+const TICKER_ITEMS = SERVICES.flatMap((service) => service.offerings);
 
 export default function Section2() {
     return (

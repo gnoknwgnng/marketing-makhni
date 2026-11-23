@@ -1,11 +1,11 @@
 import OdometerCounter from "@/shared/elements/OdometerCounter";
 
 const STATS = [
-    { count: 10, suffix: "K+", label: "Years of Creative Practice" },
-    { count: 50, suffix: "K+", label: "Projects Carefully Crafted" },
-    { count: 16, suffix: "K+", label: "Brands Collaborated With" },
-    { count: 20, suffix: "M+", label: "Total Funding Supported" },
-    { count: 98, suffix: "%", label: "Client satisfaction rate" },
+    { count: 100, suffix: "+", label: "Projects and collaborations" },
+    { count: 267, suffix: "K+", label: "Entries for the Uttarakhand Yuva Manthan" },
+    { count: 13, suffix: "+", label: "Brands on our client wall" },
+    { count: 10, suffix: "K+", label: "Followers on LinkedIn" },
+    { count: 6, suffix: "", label: "Service areas, one team" },
 ];
 
 export default function Section8() {

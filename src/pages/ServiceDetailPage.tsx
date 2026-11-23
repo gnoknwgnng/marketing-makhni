@@ -1,0 +1,251 @@
+import { Link, useParams } from "react-router-dom";
+import PageMeta from "@/seo/PageMeta";
+import NotFoundPage from "@/pages/NotFoundPage";
+import { findService, serviceLink, SERVICES } from "@/data/services";
+import { findProject, projectLink, type PortfolioItem } from "@/data/portfolio";
+import ServiceRow from "@/shared/services-bar/ServiceRow";
+
+// One page per service, at /services/:slug. Content lives in src/data/services.ts.
+
+const PROCESS = [
+    { step: "Plan", text: "We start by listening: your business, your audience and the one problem worth solving first." },
+    { step: "Create", text: "Strategy turns into work people want to watch, read, share and save — all made in-house." },
+    { step: "Analyse", text: "We read the numbers every week, not just at the end: what landed, what didn't and why." },
+    { step: "Improve", text: "We change what isn't working and double down on what is. No one-step Garba strategy." },
+    { step: "Repeat", text: "Brands are built one honest step at a time, so we keep the cycle running with you." },
+];
+
+const ARROW_SVG = (
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+            d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z"
+            fill="currentColor"
+        />
+    </svg>
+);
+
+function Eyebrow({ children }: { children: string }) {
+    return (
+        <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
+            <span className="text-uppercase">
+                <span className="text-1">{children}</span>
+                <span className="text-2">{children}</span>
+            </span>
+            <i>
+                {ARROW_SVG}
+                {ARROW_SVG}
+            </i>
+        </span>
+    );
+}
+
+function CtaButton({ to, label }: { to: string; label: string }) {
+    return (
+        <Link className="at-btn" to={to}>
+            <span>
+                <span className="text-1">{label}</span>
+                <span className="text-2">{label}</span>
+            </span>
+            <i>
+                {ARROW_SVG}
+                {ARROW_SVG}
+            </i>
+        </Link>
+    );
+}
+
+export default function ServiceDetailPage() {
+    const { slug } = useParams();
+    const service = findService(slug);
+    if (!service) return <NotFoundPage />;
+
+    const examples = service.examples
+        .map((id) => findProject(id))
+        .filter((item): item is PortfolioItem => Boolean(item));
+    const index = SERVICES.indexOf(service);
+    const next = SERVICES[(index + 1) % SERVICES.length];
+
+    return (
+        <>
+            <PageMeta title={`${service.title} - Marketing Makhni`} description={service.short} />
+
+            {/* Hero */}
+            <section className="pt-150 pb-60">
+                <div className="container">
+                    <div className="row g-4 align-items-end">
+                        <div className="col-lg-8">
+                            <p className="fz-font-md neutral-500 mb-3">
+                                <Link to="/services" className="neutral-500">
+                                    Services
+                                </Link>{" "}
+                                / [{service.num}]
+                            </p>
+                            <h1 className="fz-ds-2 lh-1 fw-500 mb-4">{service.title}</h1>
+                            <p className="fz-font-2xl neutral-900 mb-0">{service.short}</p>
+                        </div>
+                        <div className="col-lg-4 text-lg-end">
+                            <CtaButton to="/contact" label="Book Consultation" />
+                        </div>
+                    </div>
+                    <div className="rounded-5 overflow-hidden mt-60">
+                        <img
+                            src={service.image}
+                            alt=""
+                            width={1600}
+                            height={900}
+                            className="w-100 h-auto d-block"
+                            style={{ aspectRatio: "16 / 7", objectFit: "cover" }}
+                        />
+                    </div>
+                </div>
+            </section>
+
+            {/* What it is + what we offer */}
+            <section className="pb-100">
+                <div className="container">
+                    <div className="row g-5">
+                        <div className="col-lg-6">
+                            <Eyebrow>Overview</Eyebrow>
+                            <p className="fz-font-xl neutral-900 mt-3 mb-0">{service.intro}</p>
+                        </div>
+                        <div className="col-lg-5 ms-auto">
+                            <Eyebrow>What we offer</Eyebrow>
+                            <ul className="list-unstyled mt-3 mb-0">
+                                {service.offerings.map((offering) => (
+                                    <li key={offering} className="border-bottom-100 py-3 fz-font-lg neutral-900">
+                                        {offering}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Use cases */}
+            <section className="pb-100">
+                <div className="container">
+                    <Eyebrow>Use cases</Eyebrow>
+                    <h2 className="fw-500 mt-2 mb-50">Where this helps</h2>
+                    <div className="row g-4">
+                        {service.useCases.map((useCase, i) => (
+                            <div key={useCase.title} className="col-lg-4 col-md-6">
+                                <div className="h-100 p-4 rounded-4 border-100" style={{ border: "1px solid rgba(128,128,128,.25)" }}>
+                                    <span className="neutral-500 fz-font-md">[0{i + 1}]</span>
+                                    <h4 className="fw-500 mt-3 mb-3">{useCase.title}</h4>
+                                    <p className="neutral-500 mb-0">{useCase.text}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Example work */}
+            {examples.length ? (
+                <section className="pb-100">
+                    <div className="container">
+                        <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-50">
+                            <div>
+                                <Eyebrow>Examples</Eyebrow>
+                                <h2 className="fw-500 mt-2 mb-0">Work we&apos;ve done</h2>
+                            </div>
+                            <Link to="/portfolio" className="border-bottom-900 neutral-900 fz-font-lg">
+                                See all work
+                            </Link>
+                        </div>
+                        <div className="row g-4">
+                            {examples.map((project) => (
+                                <div key={project.id} className="col-lg-6">
+                                    <Link to={projectLink(project)} className="d-block text-decoration-none">
+                                        <div className="rounded-4 overflow-hidden anim-zoomin">
+                                            {project.images[0] ? (
+                                                <img
+                                                    src={project.images[0]}
+                                                    alt={project.client ? `${project.client} — ${project.title}` : project.title}
+                                                    width={1600}
+                                                    height={900}
+                                                    loading="lazy"
+                                                    className="w-100 h-auto d-block"
+                                                    style={{ aspectRatio: "16 / 9", objectFit: "cover" }}
+                                                />
+                                            ) : (
+                                                <div
+                                                    className="d-flex align-items-center justify-content-center"
+                                                    style={{ aspectRatio: "16 / 9", background: "#1a0b0b" }}
+                                                >
+                                                    <img src="/assets/imgs/MM square.png" alt="" width={64} height={64} />
+                                                </div>
+                                            )}
+                                        </div>
+                                        <h5 className="fw-500 mt-3 mb-1 neutral-900">{project.client ?? project.title}</h5>
+                                        <p className="neutral-500 mb-0">
+                                            {project.client ? project.title : ""}
+                                            {project.description ? ` — ${project.description}` : ""}
+                                        </p>
+                                    </Link>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            ) : null}
+
+            {/* How we work */}
+            <section className="pb-100">
+                <div className="container">
+                    <Eyebrow>How we work</Eyebrow>
+                    <h2 className="fw-500 mt-2 mb-50">Plan. Create. Analyse. Improve. Repeat.</h2>
+                    <div className="row g-4">
+                        {PROCESS.map((item, i) => (
+                            <div key={item.step} className="col">
+                                <div className="border-top pt-3" style={{ minWidth: 180 }}>
+                                    <span className="neutral-500 fz-font-md">0{i + 1}</span>
+                                    <h5 className="fw-600 mt-2">{item.step}</h5>
+                                    <p className="neutral-500 mb-0">{item.text}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* Call to action + all services */}
+            <section className="pb-120">
+                <div className="container">
+                    <div
+                        className="rounded-5 p-5 mb-80 d-flex flex-wrap justify-content-between align-items-center gap-4"
+                        style={{ background: "linear-gradient(120deg, #5a0805, #a3130c)" }}
+                    >
+                        <div>
+                            <h3 className="common-white fw-500 mb-2">Your brand, our flavours.</h3>
+                            <p className="common-white opacity-75 mb-0">
+                                Tell us what you are building. We&apos;ll tell you honestly whether we can help.
+                            </p>
+                        </div>
+                        <Link className="at-btn at-btn-border-white common-white rounded-0" to="/contact">
+                            <span>
+                                <span className="text-1">Let&apos;s talk</span>
+                                <span className="text-2">Let&apos;s talk</span>
+                            </span>
+                            <i>
+                                {ARROW_SVG}
+                                {ARROW_SVG}
+                            </i>
+                        </Link>
+                    </div>
+                    <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-30">
+                        <div>
+                            <Eyebrow>All services</Eyebrow>
+                            <h3 className="fw-500 mt-2 mb-0">Explore what else we cook</h3>
+                        </div>
+                        <Link to={serviceLink(next)} className="border-bottom-900 neutral-900 fz-font-lg">
+                            Next: {next.title}
+                        </Link>
+                    </div>
+                    <ServiceRow activeSlug={service.slug} />
+                </div>
+            </section>
+        </>
+    );
+}

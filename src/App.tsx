@@ -4,10 +4,11 @@ import MainLayout from "@/layouts/MainLayout";
 import Home1Page from "@/pages/Home1Page";
 import About2Page from "@/pages/About2Page";
 import Services2Page from "@/pages/Services2Page";
+import ServiceDetailPage from "@/pages/ServiceDetailPage";
 import Portfolio3Page from "@/pages/Portfolio3Page";
 import PortfolioDetailPage from "@/pages/PortfolioDetailPage";
 import Archive2Page from "@/pages/Archive2Page";
-import BlogDetailsPage from "@/pages/BlogDetailsPage";
+import BlogPostPage from "@/pages/BlogPostPage";
 import Contact1Page from "@/pages/Contact1Page";
 import NotFoundPage from "@/pages/NotFoundPage";
 
@@ -27,6 +28,7 @@ export default function App() {
         {/* Marketing Makhni Our Services */}
         <Route path="/services-2" element={<Services2Page />} />
         <Route path="/services" element={<Services2Page />} />
+        <Route path="/services/:slug" element={<ServiceDetailPage />} />
 
         {/* Marketing Makhni Portfolio Page */}
         <Route path="/portfolio-3" element={<Portfolio3Page />} />
@@ -48,8 +50,9 @@ export default function App() {
         <Route path="/archive" element={<Archive2Page />} />
 
         {/* Marketing Makhni Blog Details */}
-        <Route path="/blog-details" element={<BlogDetailsPage />} />
-        <Route path="/blog-details-1" element={<BlogDetailsPage />} />
+        <Route path="/blogs/:slug" element={<BlogPostPage />} />
+        <Route path="/blog-details" element={<Navigate to="/blogs" replace />} />
+        <Route path="/blog-details-1" element={<Navigate to="/blogs" replace />} />
 
         {/* Marketing Makhni Contact Us Page */}
         <Route path="/contact-1" element={<Contact1Page />} />

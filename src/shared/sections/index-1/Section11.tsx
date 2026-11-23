@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { FAQ_ITEMS } from "@/data/faq";
 import RevealText from "@/shared/effects/RevealText";
 
 const ARROW_SVG = (
@@ -13,36 +14,6 @@ const BTN_CIRCLE_ARROW_SVG = (
     </svg>
 );
 
-const FAQ_ITEMS = [
-    {
-        id: "collapseOne",
-        num: "1",
-        question: "How does your design process work?",
-        answer: "Our process includes discovery, strategy, design, feedback, and delivery — ensuring clarity, collaboration, and results at every stage.",
-        open: true,
-    },
-    {
-        id: "collapseTwo",
-        num: "2",
-        question: "How long does a typical project take?",
-        answer: "Timelines vary by scope, but most projects take between 2–6 weeks — with clear milestones to keep everything on track.",
-        open: false,
-    },
-    {
-        id: "collapseThree",
-        num: "3",
-        question: "Do you work with startups or only established brands?",
-        answer: "We work with both startups and established brands — tailoring our approach to fit each stage of growth.",
-        open: false,
-    },
-    {
-        id: "collapseFour",
-        num: "4",
-        question: "Can you handle custom or complex requests?",
-        answer: "Yes — we specialize in custom and complex projects, creating flexible solutions to meet unique needs.",
-        open: false,
-    },
-];
 
 export default function Section11({ classList = "" }: { classList?: string }) {
     return (
@@ -53,7 +24,7 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                         <div className="alt-faq-title-wrap mb-40">
                             <div className="rounded-4 overflow-hidden anim-zoomin">
                                 <img
-                                    src="/assets/imgs/pages/img-21.webp"
+                                    src="/assets/imgs/blog/makhni-sticker.webp"
                                     width={600}
                                     height={700}
                                     className="w-100"
@@ -67,13 +38,13 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                                 data-fade-from="bottom"
                                 data-ease="bounce"
                             >
-                                <Link className="at-btn-circle" to="/faqs">
+                                <Link className="at-btn-circle" to="/contact">
                                     {BTN_CIRCLE_ARROW_SVG}
                                 </Link>
-                                <Link className="at-btn z-index-1" to="/faqs">
+                                <Link className="at-btn z-index-1" to="/contact">
                                     Support Center
                                 </Link>
-                                <Link className="at-btn-circle" to="/faqs">
+                                <Link className="at-btn-circle" to="/contact">
                                     {BTN_CIRCLE_ARROW_SVG}
                                 </Link>
                             </div>

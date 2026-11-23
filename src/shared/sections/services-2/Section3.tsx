@@ -1,37 +1,8 @@
 import RevealText from "@/shared/effects/RevealText";
+import { FAQ_ITEMS } from "@/data/faq";
 
 // Services 2 Section 3 - FAQ + contact
 
-const FAQ_ITEMS = [
-    {
-        id: "collapseOne",
-        num: "1",
-        question: "How does your design process work?",
-        answer: "Our process includes discovery, strategy, design, feedback, and delivery — ensuring clarity, collaboration, and results at every stage.",
-        open: true,
-    },
-    {
-        id: "collapseTwo",
-        num: "2",
-        question: "How long does a typical project take?",
-        answer: "Timelines vary by scope, but most projects take between 2–6 weeks — with clear milestones to keep everything on track.",
-        open: false,
-    },
-    {
-        id: "collapseThree",
-        num: "3",
-        question: "Do you work with startups or only established brands?",
-        answer: "We work with both startups and established brands — tailoring our approach to fit each stage of growth.",
-        open: false,
-    },
-    {
-        id: "collapseFour",
-        num: "4",
-        question: "Can you handle custom or complex requests?",
-        answer: "Yes — we specialize in custom and complex projects, creating flexible solutions to meet unique needs.",
-        open: false,
-    },
-];
 
 export default function Section3() {
     return (

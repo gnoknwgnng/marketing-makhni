@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { SERVICES, serviceLink } from "@/data/services";
 import { EXTERNAL_LINK, socialUrl } from "@/data/site";
 import RevealText from "@/shared/effects/RevealText";
 
@@ -20,7 +21,6 @@ const SOCIAL_ARROW = (
   </svg>
 );
 
-const FOOTER_SERVICES = ["Web Development", "Motion Graphics", "Brand Strategy", "Product Design"];
 
 const SOCIAL_LINKS = [
   {
@@ -77,19 +77,19 @@ const SOCIAL_LINKS = [
 
 const COLUMN_1_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about-2" },
-  { label: "Services", href: "/services-2" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
 ] as const;
 
 const COLUMN_2_LINKS = [
-  { label: "Portfolio", href: "/portfolio-3" },
-  { label: "Blogs", href: "/archive-2" },
-  { label: "Contact Us", href: "/contact-1" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "Contact Us", href: "/contact" },
 ] as const;
 
-function FooterServiceTag({ label }: { label: string }) {
+function FooterServiceTag({ label, to }: { label: string; to: string }) {
   return (
-    <div className="at-btn border-0 ps-2 pe-2 py-0 common-white opacity-50 bg-transparent rounded-0">
+    <Link to={to} className="at-btn border-0 ps-2 pe-2 py-0 common-white opacity-50 bg-transparent rounded-0">
       <span>
         <span className="text-1">{label}</span>
         <span className="text-2">{label}</span>
@@ -98,7 +98,7 @@ function FooterServiceTag({ label }: { label: string }) {
         {ARROW_SVG}
         {ARROW_SVG}
       </i>
-    </div>
+    </Link>
   );
 }
 
@@ -195,16 +195,16 @@ export default function Footer1() {
             </div>
             <div className="col-lg-8">
               <ul className="d-flex flex-wrap gap-lg-4 gap-3 ps-3">
-                {FOOTER_SERVICES.map((label) => (
-                  <li key={label}>
-                    <FooterServiceTag label={label} />
+                {SERVICES.map((service) => (
+                  <li key={service.slug}>
+                    <FooterServiceTag label={service.title} to={serviceLink(service)} />
                   </li>
                 ))}
               </ul>
             </div>
             <div className="col-lg-2">
               <div className="at-footer-copyright-wrap text-lg-end">
-                <span className="at-footer-copyright">[ Since 2023 ]</span>
+                <span className="at-footer-copyright">[ Since 2024 ]</span>
               </div>
             </div>
           </div>

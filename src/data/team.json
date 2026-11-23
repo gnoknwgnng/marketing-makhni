@@ -10,16 +10,6 @@
     "photo": "/assets/imgs/team/samir-passi.jpg"
   },
   {
-    "slug": "amit-raj",
-    "name": "Amit Raj",
-    "role": "Founder",
-    "department": "Founders",
-    "linkedin": "https://www.linkedin.com/in/7amitraj7/",
-    "isFounder": true,
-    "approved": true,
-    "photo": "/assets/imgs/team/amit-raj.jpg"
-  },
-  {
     "slug": "kanan-gangwar",
     "name": "Kanan Gangwar",
     "role": "Co-Founder",
@@ -168,15 +158,5 @@
     "isFounder": false,
     "approved": true,
     "photo": "/assets/imgs/team/shreya-saraswat.jpg"
-  },
-  {
-    "slug": "suhani-verma",
-    "name": "Suhani Verma",
-    "role": "Co-Founder",
-    "department": "Founders",
-    "linkedin": "https://www.linkedin.com/in/suhani-verma-4984a9239/",
-    "isFounder": true,
-    "approved": true,
-    "photo": "/assets/imgs/team/suhani-verma.jpg"
   }
 ]

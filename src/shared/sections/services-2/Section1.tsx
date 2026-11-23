@@ -17,8 +17,8 @@ export default function Section1() {
                     <div className="col-12">
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
-                                <span className="text-1">Creative - Innovative - Agile</span>
-                                <span className="text-2">Creative - Innovative - Agile</span>
+                                <span className="text-1">Marketing + PR, full plate</span>
+                                <span className="text-2">Marketing + PR, full plate</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -33,7 +33,7 @@ export default function Section1() {
                     </div>
                     <div className="col-lg-4 ms-auto">
                         <h6 className="fw-500 fz-font-lg reveal-text mb-0 ps-xxl-5">
-                            We turn ideas into high-impact digital solutions that attract customers, boost conversions, and accelerate sustainable growth.
+                            We help brands figure out their flavour, make it sharper, then serve it to the people who will actually care — from identity and content to websites, ads, creators and PR.
                         </h6>
                     </div>
                 </div>

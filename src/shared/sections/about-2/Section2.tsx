@@ -40,13 +40,29 @@ export default function Section2() {
                     </div>
                     <div className="col-lg-3 col-md-5 ms-auto text-center">
                         <h1 className="fz-ds-1 fw-500 mb-0 lh-1">
-                            <OdometerCounter count={190} suffix="+" />
+                            <OdometerCounter count={100} suffix="+" />
                         </h1>
                         <h6 className="fw-500 mb-0">
-                            Projects have been <br /> completed.
+                            Projects and <br /> collaborations.
                         </h6>
                     </div>
                 </div>
+                <figure className="mb-60">
+                    <div className="rounded-5 overflow-hidden">
+                        <img
+                            src="/assets/imgs/team/team-together.webp"
+                            alt="The Marketing Makhni team at their monthly meet-up at Hard Rock Cafe, Delhi"
+                            width={1280}
+                            height={960}
+                            loading="lazy"
+                            className="w-100 h-auto d-block"
+                            style={{ aspectRatio: "16 / 8", objectFit: "cover", objectPosition: "center 40%" }}
+                        />
+                    </div>
+                    <figcaption className="neutral-500 fz-font-md mt-3">
+                        Our monthly meet-up at Hard Rock Cafe, Delhi. The one rule: talk about work and you pay everyone&apos;s bill.
+                    </figcaption>
+                </figure>
                 <div className="row g-4">
                     {TEAM.map((member) => (
                         <TeamCard2

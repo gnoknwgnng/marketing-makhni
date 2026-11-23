@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { BLOG_POSTS, authorProfile, blogLink, formatDate } from "@/data/blog";
 import RevealText from "@/shared/effects/RevealText";
 import ArticleCard1 from "@/shared/cards/ArticleCard1";
 
@@ -11,44 +12,15 @@ const ARROW_SVG = (
     </svg>
 );
 
-const BLOG_ITEMS = [
-    {
-        classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog-details",
-        linkAuthor: "/team-details",
-        img: "/assets/imgs/pages/img-23.webp",
-        title: "Designing Digital Experiences That Connect Brands and People",
-        author: "Olivia",
-        date: "July 3, 2026",
-    },
-    {
-        classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog-details",
-        linkAuthor: "/team-details",
-        img: "/assets/imgs/pages/img-24.webp",
-        title: "From Concept to Launch: Building Products That Truly Matter",
-        author: "Daniel",
-        date: "July 8, 2026",
-    },
-    {
-        classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog-details",
-        linkAuthor: "/team-details",
-        img: "/assets/imgs/pages/img-25.webp",
-        title: "Why Strong Visual Identity Is the Foundation of Modern Brands",
-        author: "Emma",
-        date: "July 12, 2026",
-    },
-    {
-        classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog-details",
-        linkAuthor: "/team-details",
-        img: "/assets/imgs/pages/img-26.webp",
-        title: "Creating Impactful Interfaces Through Thoughtful Design Systems",
-        author: "Lucas",
-        date: "July 17, 2026",
-    },
-];
+const BLOG_ITEMS = BLOG_POSTS.slice(0, 4).map((post) => ({
+    classList: "col-lg-3 col-md-6 col-12",
+    linkPost: blogLink(post),
+    linkAuthor: authorProfile(post.author),
+    img: post.image,
+    title: post.title,
+    author: post.author,
+    date: formatDate(post.date),
+}));
 
 export default function Section13() {
     return (
@@ -58,8 +30,8 @@ export default function Section13() {
                     <div className="col-lg-8 col-xxl-6">
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
-                                <span className="text-1">INSIDE COMPANY</span>
-                                <span className="text-2">INSIDE COMPANY</span>
+                                <span className="text-1">FROM THE KITCHEN</span>
+                                <span className="text-2">FROM THE KITCHEN</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -68,13 +40,13 @@ export default function Section13() {
                         </span>
                         <h3 className="alt-section-title lh-1 neutral-900 fw-700 mb-30 reveal-text mb-0">
                             <RevealText>
-                                Latest Posts From Our <br />blog and Event Fan page
+                                Notes from the <br />Makhni kitchen
                             </RevealText>
                         </h3>
                     </div>
                     <div className="col-xxl-2 col-lg-3 ms-auto text-xxl-end text-lg-end">
                         <div className="at-service-btn pt-30">
-                            <Link className="at-btn" to="/archive">
+                            <Link className="at-btn" to="/blogs">
                                 <span>
                                     <span className="text-1">ALL ARTICLES</span>
                                     <span className="text-2">ALL ARTICLES</span>

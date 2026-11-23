@@ -5,7 +5,6 @@ import Section1 from "@/shared/sections/index-1/Section1";
 import Section2 from "@/shared/sections/index-1/Section2";
 import Section4 from "@/shared/sections/index-1/Section4";
 import Section5 from "@/shared/sections/index-1/Section5";
-import Section6 from "@/shared/sections/index-1/Section6";
 import Section7 from "@/shared/sections/index-1/Section7";
 import Section8 from "@/shared/sections/index-1/Section8";
 import Section9 from "@/shared/sections/index-1/Section9";
@@ -28,7 +27,6 @@ export default function Home1Page() {
                 </ServiceImageHoverEffect>
                 <Section5 />
                 <ClientLogos />
-                <Section6 />
                 <Section7 />
                 <Section8 />
                 <Section9 />

@@ -1,0 +1,169 @@
+/* Services bar (slides up from the bottom when "Services" is hovered) and the
+   shared row of service cards used at the bottom of the service pages. */
+
+.mm-services-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  padding: 18px 0 22px;
+  background: rgba(14, 6, 6, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.45);
+  transform: translateY(105%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #fff;
+}
+.mm-services-bar.is-open {
+  transform: translateY(0);
+}
+.mm-services-bar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.mm-services-bar__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+.mm-services-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.mm-services-bar__all {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mm-services-bar__close {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+.mm-services-bar__close:hover {
+  background: #fff;
+  color: #111;
+}
+/* Countdown line: runs for the 10 seconds before the bar closes on its own. */
+.mm-services-bar__timer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: #e2231a;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.mm-services-bar__timer.is-running {
+  animation: mm-services-countdown var(--mm-linger, 10s) linear forwards;
+}
+@keyframes mm-services-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Row of service cards */
+.mm-service-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(200px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+}
+.mm-service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.mm-service-card:hover,
+.mm-service-card:focus-visible,
+.mm-service-card.is-active {
+  background: rgba(226, 35, 26, 0.18);
+  border-color: rgba(226, 35, 26, 0.7);
+  color: #fff;
+  transform: translateY(-3px);
+}
+.mm-service-card__img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 9px;
+  display: block;
+}
+.mm-service-card__num {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.mm-service-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+}
+.mm-service-card__short {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.65);
+}
+.mm-services-bar .mm-service-card__short {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .mm-services-bar .mm-service-card__short {
+    display: block;
+  }
+}
+/* On the light theme the inline row sits on a light page */
+[data-bs-theme="light"] .mm-service-row--inline .mm-service-card {
+  color: #111;
+  border-color: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.03);
+}
+[data-bs-theme="light"] .mm-service-row--inline .mm-service-card__title {
+  color: #111;
+}
+[data-bs-theme="light"] .mm-service-row--inline .mm-service-card__num,
+[data-bs-theme="light"] .mm-service-row--inline .mm-service-card__short {
+  color: rgba(0, 0, 0, 0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-services-bar,
+  .mm-service-card {
+    transition: none;
+  }
+}

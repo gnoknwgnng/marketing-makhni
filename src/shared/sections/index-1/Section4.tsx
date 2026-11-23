@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { SERVICES as SERVICES_DATA } from "@/data/services";
 import OdometerCounter from "@/shared/elements/OdometerCounter";
 
 const ARROW_SVG = (
@@ -49,7 +50,7 @@ export default function Section4() {
                     <div className="col-xxl-12 ms-auto col-lg-12 col-xl-12 mb-40">
                         <div className="at-service-list-wrap">
                             {SERVICES.map((s) => (
-                                <Link key={s.num} to="/services-details">
+                                <Link key={s.num} to={`/services/${SERVICES_DATA[Number(s.num) - 1].slug}`}>
                                     <div className="at-service-item service-item">
                                         <div className="count">
                                             <span className="number">[{s.num}]</span>
@@ -64,10 +65,10 @@ export default function Section4() {
                                 </Link>
                             ))}
                             <div className="at-service-btn pt-30">
-                                <Link className="at-btn" to="/contact-1">
+                                <Link className="at-btn" to="/services">
                                     <span>
-                                        <span className="text-1">Contact Us</span>
-                                        <span className="text-2">Contact Us</span>
+                                        <span className="text-1">All Services</span>
+                                        <span className="text-2">All Services</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}

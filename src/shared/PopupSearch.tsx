@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { PORTFOLIO_CATEGORIES, PORTFOLIO_ITEMS, categoryLabel, projectLink, projectName } from "@/data/portfolio";
 import { TEAM } from "@/data/team";
+import { SERVICES, serviceLink } from "@/data/services";
+import { BLOG_POSTS, blogLink } from "@/data/blog";
 
 // Site search: looks through the main pages, the portfolio projects and the team.
 
@@ -23,6 +25,18 @@ const ENTRIES: SearchEntry[] = [
     hint: item.categories.map(categoryLabel).join(", "),
     to: projectLink(item),
     text: [item.client, item.title, item.description, ...item.categories.map(categoryLabel)].join(" ").toLowerCase(),
+  })),
+  ...SERVICES.map((service) => ({
+    label: service.title,
+    hint: "Service",
+    to: serviceLink(service),
+    text: [service.short, service.intro, ...service.offerings].join(" ").toLowerCase(),
+  })),
+  ...BLOG_POSTS.map((post) => ({
+    label: post.title,
+    hint: `Blog · ${post.author}`,
+    to: blogLink(post),
+    text: [post.excerpt, post.author].join(" ").toLowerCase(),
   })),
   ...TEAM.map((member) => ({
     label: member.name,
