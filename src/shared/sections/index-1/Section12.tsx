@@ -72,7 +72,7 @@ export default function Section12() {
                 <img
                     data-speed=".4"
                     className="img-cover"
-                    src="/assets/imgs/brand/red-backdrop.webp"
+                    src="/assets/imgs/brand/footer-puzzle.webp"
                     alt="" loading="lazy" />
             </div>
             <div className="position-absolute top-0 bottom-0 start-0 end-0">

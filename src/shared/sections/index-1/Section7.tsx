@@ -66,7 +66,7 @@ export default function Section7() {
                                     <div className="anim-zoomin">
                                         <img
                                             className="zoom-blur-image img-cover"
-                                            src="/assets/imgs/pages/img-15.webp"
+                                            src="/assets/imgs/brand/red-backdrop.webp"
                                             alt=""
                                             width={600}
                                             height={400} loading="lazy" />
