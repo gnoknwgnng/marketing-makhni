@@ -79,6 +79,7 @@ const COLUMN_1_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Careers", href: "/careers" },
 ] as const;
 
 const COLUMN_2_LINKS = [
@@ -92,9 +93,9 @@ function FooterServiceTag({ label, to }: { label: string; to: string }) {
     <Link to={to} className="at-btn border-0 ps-2 pe-2 py-0 common-white opacity-50 bg-transparent rounded-0">
       <span>
         <span className="text-1">{label}</span>
-        <span className="text-2">{label}</span>
+        <span aria-hidden="true" className="text-2">{label}</span>
       </span>
-      <i>
+      <i aria-hidden="true">
         {ARROW_SVG}
         {ARROW_SVG}
       </i>
@@ -109,7 +110,7 @@ export default function Footer1() {
     <footer className="container-2200">
       <div className="at-footer-area mp-footer-style pt-60 bg-neutral-950 rounded-5 mx-lg-3 mx-2 changeless">
         <div className="container">
-          <div className="row g-5">
+          <div className="row g-4 g-lg-5">
             <div className="col-xxl-4 col-lg-6">
               <div className="d-flex flex-wrap align-items-start gap-4">
                 <img
@@ -119,12 +120,12 @@ export default function Footer1() {
                   style={{ height: "45px", width: "auto" }}
                 />
                 <div>
-                  <h4 className="text-white reveal-text">
+                  <p className="h4 fw-bold text-white reveal-text">
                     <RevealText>
                       Don&apos;t be Soan Papdi. <br />
                       Be Makhni.
                     </RevealText>
-                  </h4>
+                  </p>
                   <p className="mb-3">{MOTTO} Campaigns, content &amp; PR that don&apos;t just trend, they stay.</p>
                   <p className="mb-0">
                     SupremeWork Co-working Space, <br />
@@ -141,6 +142,18 @@ export default function Footer1() {
                   {CONTACT_EMAIL}
                 </a>
               </h4>
+              <Link className="at-btn at-btn-border-white text-white rounded-0 mt-20" to="/contact">
+                <span>
+                  <span className="text-1">Book a free consultation</span>
+                  <span aria-hidden="true" className="text-2">
+                    Book a free consultation
+                  </span>
+                </span>
+                <i aria-hidden="true">
+                  {ARROW_SVG}
+                  {ARROW_SVG}
+                </i>
+              </Link>
               <div className="at-footer-widget at-footer-link pt-50">
                 <div className="at-hero-social d-inline-flex flex-wrap align-items-center gap-2 justify-content-start">
                   {SOCIAL_LINKS.filter(({ href }) => href).map(({ label, href, icon }) => (
@@ -157,7 +170,7 @@ export default function Footer1() {
         </div>
 
         <div className="at-about pt-100 pb-60 p-relative">
-          <div className="row align-items-end g-5">
+          <div className="row align-items-end g-4 g-lg-5">
             <div className="col-xxl-3 col-lg-4 col-md-6">
               <div className="at-footer-widget alt-footer-link-item-wrap row">
                 <span className="d-block fz-font-label neutral-0 opacity-50 text-uppercase mb-3">Navigation</span>

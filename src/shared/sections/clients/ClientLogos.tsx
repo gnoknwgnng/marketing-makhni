@@ -22,7 +22,7 @@ export default function ClientLogos({ classList = "pt-120 pb-120" }: { classList
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
                                 <span className="text-1">Our clients</span>
-                                <span className="text-2">Our clients</span>
+                                <span aria-hidden="true" className="text-2">Our clients</span>
                             </span>
                             <i>
                                 {ARROW_SVG}

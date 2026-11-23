@@ -4,7 +4,27 @@ import { Children, isValidElement, ReactNode } from "react";
  * Renders text by word and by character: each word is wrapped in a span so
  * the line never breaks in the middle of a word; inside each word, characters
  * are wrapped as split-char for CSS/JS reveal animations.
+ *
+ * The split letters are aria-hidden; screen readers read the plain text from a
+ * visually-hidden copy instead, so the heading is announced as one phrase.
  */
+function plainText(node: ReactNode): string {
+  let out = "";
+  Children.forEach(node, (child) => {
+    if (typeof child === "string" || typeof child === "number") {
+      out += String(child);
+    } else if (isValidElement(child)) {
+      if (child.type === "br") {
+        out += " ";
+        return;
+      }
+      const nested = (child.props as { children?: ReactNode }).children;
+      if (nested != null) out += plainText(nested);
+    }
+  });
+  return out;
+}
+
 export default function RevealText({ children }: { children: ReactNode }) {
   function renderStringAsWordsAndChars(text: string, keyPrefix: string, keyStart: { current: number }) {
     const out: ReactNode[] = [];
@@ -70,6 +90,13 @@ export default function RevealText({ children }: { children: ReactNode }) {
     return out;
   }
 
-  return <>{renderContent(children, "r")}</>;
+  const label = plainText(children).replace(/\s+/g, " ").trim();
+
+  return (
+    <>
+      <span className="visually-hidden">{label}</span>
+      <span aria-hidden="true">{renderContent(children, "r")}</span>
+    </>
+  );
 }
 

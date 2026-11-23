@@ -22,7 +22,7 @@ export default function ServicesOverview() {
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
                                 <span className="text-1">What we do</span>
-                                <span className="text-2">What we do</span>
+                                <span aria-hidden="true" className="text-2">What we do</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -73,7 +73,7 @@ export default function ServicesOverview() {
                             <Link className="at-btn" to={serviceLink(service)}>
                                 <span>
                                     <span className="text-1">Explore this dish</span>
-                                    <span className="text-2">Explore this dish</span>
+                                    <span aria-hidden="true" className="text-2">Explore this dish</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}

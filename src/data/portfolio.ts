@@ -11,6 +11,20 @@ export type PortfolioItem = {
     links: { label: string; url: string }[];
     /** Project images, first one is the cover. Empty when creatives are still to come. */
     images: string[];
+    /**
+     * Case-study fields. All optional; the project page hides any block without data.
+     * Only facts from docs/company-research.md or the company's portfolio PDF: no invented results.
+     */
+    /** One or two sentences: who the client is and what they needed. */
+    brief?: string;
+    /** Short bullets of what we delivered, shown as "What we cooked". */
+    whatWeDid?: string[];
+    /** Service slugs from src/data/services.ts that this project shows. */
+    services?: string[];
+    /** Optional service slug (src/data/services.ts) linked as "Related service". */
+    relatedService?: string;
+    /** Optional blog post slug (src/data/blog.ts) linked as "Read the full story". */
+    relatedPost?: string;
 };
 
 export const PORTFOLIO_CATEGORIES = portfolioData.categories as PortfolioCategory[];

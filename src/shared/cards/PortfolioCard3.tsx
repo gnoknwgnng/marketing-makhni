@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import OdometerCounter from "@/shared/elements/OdometerCounter";
 
 const PLUS_ICON = (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
 );
@@ -148,9 +148,9 @@ export default function PortfolioCard3({
                     </div>
                 </div>
                 <div className="card_case__studies-footer mt-10">
-                    <h5 className="card_case__studies-footer-title">
+                    <h3 className="h5 card_case__studies-footer-title">
                         <Link to={link}>{title}</Link>
-                    </h5>
+                    </h3>
                     <Link to={link} className="card_case__studies-link text-white">
                         <span className="text-white text-nowrap">View case</span>
                         {PLUS_ICON}

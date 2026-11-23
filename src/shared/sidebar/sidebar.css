@@ -1,0 +1,87 @@
+/* Offcanvas sidebar and hamburger menu additions (consultation button, icon toggles). */
+
+/* Submenu +/- toggles are inline SVGs now (no icon font): let the existing
+   rotate-on-open transform apply and size the icon like the old glyph. */
+.at-offcanvas-menu .at-menu-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+}
+.at-offcanvas-menu .at-menu-close i {
+  display: inline-flex;
+}
+.at-offcanvas-2-wrapper .at-offcanvas-menu .at-menu-close svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Put the toggle in the same row as its parent link so it is centred on the
+   link text (the <li> also holds the submenu, so absolute top values drift). */
+.at-offcanvas-menu ul li.has-dropdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.at-offcanvas-menu ul li.has-dropdown > a {
+  grid-column: 1;
+  grid-row: 1;
+}
+.at-offcanvas-menu ul li.has-dropdown > .at-menu-close {
+  position: static;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+.at-offcanvas-menu ul li.has-dropdown > .at-submenu {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+/* Open state: no rotation (a rotated plus is still a plus); the vertical bar
+   collapses so the icon reads as a minus. */
+.at-offcanvas-menu ul li.has-dropdown.active > .at-menu-close i {
+  transform: none;
+}
+.at-offcanvas-menu .at-menu-close .mm-toggle-v {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s;
+}
+.at-offcanvas-menu ul li.has-dropdown.active > .at-menu-close .mm-toggle-v {
+  transform: scaleY(0);
+}
+
+/* "Book a free consultation" button inside both panels */
+.at-offcanvas-contact .mm-offcanvas-cta {
+  margin: 4px 0 20px;
+}
+.mm-offcanvas-cta-wrap {
+  margin-top: 30px;
+}
+.mm-offcanvas-cta {
+  text-transform: none;
+  max-width: 100%;
+  white-space: nowrap;
+}
+/* Follow the theme: dark button on the light panel, light button on the dark one. */
+.at-offcanvas-contact .mm-offcanvas-cta,
+.at-offcanvas-contact .mm-offcanvas-cta:hover,
+.mm-offcanvas-cta-wrap .mm-offcanvas-cta,
+.mm-offcanvas-cta-wrap .mm-offcanvas-cta:hover {
+  background-color: var(--at-neutral-900);
+  color: var(--at-neutral-0);
+}
+
+/* The hamburger close controls are real buttons now: keep their old look. */
+button.hamburger-close-btn {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  line-height: 1;
+}

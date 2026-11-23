@@ -13,7 +13,6 @@
 /*----------------------------------------*/
 /*  1.1 Default
 /*----------------------------------------*/
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&display=swap"');
 /* beautify ignore:start */
 .back-to-top-wrapper, a,
 button,
@@ -845,7 +844,9 @@ li,
   letter-spacing: -1.2px;
 }
 .cart-stats__item-content {
-  flex: 0 0 500px;
+  flex: 1 1 100%;
+  max-width: 500px;
+  min-width: 0;
   margin-top: 16px;
 }
 
@@ -1093,7 +1094,6 @@ li,
   */
   --at-ff-body: 'DM Sans', sans-serif;
   --at-ff-heading: 'DM Sans', sans-serif;
-  --at-ff-fontawesome: "Font Awesome 6 Pro";
   /**
   @font size declaration
   */
@@ -1157,6 +1157,23 @@ li,
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+/* Never let a stray wide element scroll the page sideways. `clip` (not
+   `hidden`) keeps position: sticky and the GSAP pins working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Contain the about-section arrow that animates sideways. */
+.at-about-area {
+  overflow-x: clip;
+}
+
+/* Stop the contact-form fields triggering iOS zoom-on-focus (needs >= 16px). */
+.sec-4-about-form .sec-4-about-form__input {
+  font-size: 16px;
 }
 
 /*---------------------------------
@@ -1665,9 +1682,6 @@ input[type=color] {
   font-family: var(--at-ff-heading);
 }
 
-.at-ff-fontawesome {
-  font-family: var(--at-ff-fontawesome);
-}
 
 /* Font weight */
 .fw-100 {
@@ -6621,7 +6635,6 @@ input.footer-12__cta-input::placeholder {
   flex-direction: column;
   gap: 96px;
   padding: 80px 96px 0;
-  background-image: url("../imgs/pages/home-13/footer13-bg.webp");
   background-repeat: no-repeat;
   background-position: right bottom;
 }
@@ -10273,9 +10286,32 @@ input.footer-15__form-input:focus {
     letter-spacing: -2.4px;
   }
 }
-@media screen and (max-width: 1725px) {
+@media screen and (min-width: 1400px) and (max-width: 1725px) {
   .at-service-item .content .title {
     font-size: 50px;
+  }
+}
+@media screen and (max-width: 1399.98px) {
+  .at-service-item .content .title {
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 1199px) {
+  .at-service-list-wrap .at-service-item {
+    grid-template-columns: 70px 1fr;
+  }
+}
+@media (max-width: 574.98px) {
+  .at-service-list-wrap .at-service-item {
+    grid-template-columns: 1fr;
+  }
+}
+@media (hover: none) {
+  .at-service-item .number,
+  .at-service-item .content .title {
+    opacity: 1;
   }
 }
 .at-service-item .content .text {
@@ -11268,24 +11304,21 @@ input.footer-15__form-input:focus {
     margin-right: 30px;
   }
 }
+/* +/- icon drawn with two CSS bars: the ::after bar turns vertical (plus) when collapsed. */
 .at-faq-button::before, .at-faq-button:after {
-  content: "\f068";
-  font-family: "Font Awesome 6 Pro";
+  content: "";
   position: absolute;
-  right: 0;
-  top: -3px;
-  width: 36px;
-  height: 36px;
-  text-align: center;
-  border-radius: 30px;
-  line-height: 35px;
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--at-common-black);
+  right: 12px;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: var(--at-common-black);
   transition: all 0.5s ease;
 }
 .at-faq-button.collapsed:after {
-  content: "\f067";
+  transform: rotate(90deg);
 }
 
 /*----------------------------------------*/
@@ -36853,35 +36886,25 @@ body.at-magic-cursor #magic-cursor {
 
 #ball .ball-drag::before,
 #ball .ball-drag::after {
+  content: "";
   position: absolute;
   top: 50%;
-  margin-top: -5px;
-  font-size: 19px;
-  height: 10px;
-  line-height: 10px;
-  font-weight: 900;
-  display: inline-block;
-  font-style: normal;
-  font-variant: normal;
-  text-rendering: auto;
-  color: var(--at-common-white);
-  font-family: "Font Awesome 6 Pro";
-  -webkit-font-smoothing: antialiased;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-left: 2px solid var(--at-common-white);
+  border-bottom: 2px solid var(--at-common-white);
 }
 
 #ball .ball-drag::before {
-  content: "\f104";
-  /* Font Awesome */
   left: 0;
-  transform: translate3d(-30px, 0, 0);
+  transform: translate3d(-30px, 0, 0) rotate(45deg);
   transition: all 0.25s;
 }
 
 #ball .ball-drag::after {
-  content: "\f105";
-  /* Font Awesome */
   right: 0;
-  transform: translate3d(30px, 0, 0);
+  transform: translate3d(30px, 0, 0) rotate(-135deg);
   transition: all 0.25s;
 }
 
@@ -36958,14 +36981,14 @@ body.at-magic-cursor #magic-cursor {
 }
 .nice-select::after {
   position: absolute;
-  content: "\f107";
+  content: "";
   top: 50%;
-  right: 0;
-  font-family: var(--at-ff-fontawesome);
-  color: var(--at-neutral-900);
-  font-weight: 600;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--at-neutral-900);
+  border-bottom: 2px solid var(--at-neutral-900);
   pointer-events: none;
-  font-size: 18px;
   transition: all 0.15s ease-in-out;
   margin-top: 0;
   transform-origin: center;
@@ -37166,5 +37189,24 @@ body.at-magic-cursor #magic-cursor {
 .card-award {
   padding: 15px 20px;
   border-radius: 16px;
+}
+
+/* Bigger tap targets on touch screens. */
+@media (pointer: coarse) {
+  #header-sticky.hamburger-open-btn {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+  .alt-footer-link-item ul li a,
+  .sec-1-portfolio-details-4__crumbs a,
+  .alt-portfolio-plus,
+  .card_case__studies-link {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 8px;
+  }
+  .sec-1-portfolio-details-4__crumbs a {
+    padding-block: 10px;
+  }
 }
 /*# sourceMappingURL=main.css.map */

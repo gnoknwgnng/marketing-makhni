@@ -12,6 +12,8 @@ import Section10 from "@/shared/sections/index-1/Section10";
 import Section11 from "@/shared/sections/index-1/Section11";
 import Section12 from "@/shared/sections/index-1/Section12";
 import Section13 from "@/shared/sections/index-1/Section13";
+import WhoWeCookFor from "@/shared/sections/content/WhoWeCookFor";
+import ProcessStrip from "@/shared/sections/content/ProcessStrip";
 
 export default function Home1Page() {
   return (
@@ -27,10 +29,12 @@ export default function Home1Page() {
                 </ServiceImageHoverEffect>
                 <Section5 />
                 <ClientLogos />
+                <WhoWeCookFor />
                 <Section7 />
                 <Section8 />
                 <Section9 />
                 <Section10 />
+                <ProcessStrip />
                 <Section11 />
                 <Section12 />
                 <Section13 />

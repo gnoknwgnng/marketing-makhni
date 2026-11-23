@@ -6,6 +6,8 @@
 
 export type ServiceUseCase = { title: string; text: string };
 
+export type ServiceFaq = { q: string; a: string };
+
 export type Service = {
     slug: string;
     num: string;
@@ -22,6 +24,14 @@ export type Service = {
      * Projects with images come first; ones without images show a text tile.
      */
     examples: string[];
+    /** Who the service is for: 2-4 short bullets. */
+    forWho: string[];
+    /** Concrete things the client gets, matching the offerings and the portfolio. */
+    deliverables: string[];
+    /** Two or three service-specific questions. No pricing or timelines. */
+    faq: ServiceFaq[];
+    /** Optional blog post slugs (src/data/blog.ts) shown as "From Makhni Bites". */
+    relatedPosts?: string[];
 };
 
 export const SERVICES: Service[] = [
@@ -56,6 +66,35 @@ export const SERVICES: Service[] = [
             },
         ],
         examples: ["inclusif-posters", "silk-tea-brand", "headshot-campaign", "trip-trip-landing", "oigs"],
+        relatedPosts: ["brands-that-sell-identity"],
+        forWho: [
+            "Early-stage founders who need to find their flavour before they spend on ads",
+            "Product brands that need a logo, identity and packaging that belong together",
+            "Brands with a good product but no story or voice yet",
+            "Founders building a personal brand next to the company one",
+        ],
+        deliverables: [
+            "Positioning you can say in one line",
+            "Logo and visual identity",
+            "Packaging design",
+            "Brand story, language and voice",
+            "Research on your market, competitors and audience",
+            "A campaign line and launch creatives, like “Dimaag Khol De” for Headshot",
+        ],
+        faq: [
+            {
+                q: "We're just starting out. Isn't branding a later problem?",
+                a: "Not really. Helping founders who are just starting out is where we began. Most brands don't have a marketing problem, they have a clarity problem, and day one is the easiest time to sort it.",
+            },
+            {
+                q: "Can we get only a logo, or is it the full thali?",
+                a: "Either works. Pressely came to us only for its logo, identity and packaging. Inclusif got the whole system: identity, packaging, language and voice.",
+            },
+            {
+                q: "Where do you start?",
+                a: "By listening. Then we research your market, competitors and audience. Then we write your positioning in one line before anything is designed.",
+            },
+        ],
     },
     {
         slug: "creative-direction-production",
@@ -93,6 +132,35 @@ export const SERVICES: Service[] = [
             },
         ],
         examples: ["motion-design", "video-production", "product-3d", "outdoor-print", "uttarakhand", "panthera"],
+        relatedPosts: ["viral-is-luck-relatable-is-strategy", "good-design-is-understood-fast"],
+        forWho: [
+            "Brands launching a campaign that needs one clear idea behind every asset",
+            "Brands that need a steady supply of posts and reels people actually save",
+            "Event sponsors who need creatives that work on the ground",
+            "Public programmes that need a campaign film",
+        ],
+        deliverables: [
+            "A campaign idea and art direction",
+            "Social media posts, carousels and reels",
+            "Brand and campaign films",
+            "Posters, standees and event branding",
+            "Scene creation, motion design and parallax animation",
+            "3D product models and renders",
+        ],
+        faq: [
+            {
+                q: "Do you make everything in-house?",
+                a: "The idea, the hook, the script, the design and the motion come from our team. For video edits, we bring in trusted freelance editors when the job needs them.",
+            },
+            {
+                q: "Will you just chase the latest trend?",
+                a: "Only if it's worth joining. We plan around how people use each platform: the hook, the behaviour and what keeps them watching. Viral is luck. Relatable is strategy.",
+            },
+            {
+                q: "Do you use AI?",
+                a: "Yes, for speed, not shortcuts. It helps us deliver on time.",
+            },
+        ],
     },
     {
         slug: "digital-design-experiences",
@@ -128,6 +196,32 @@ export const SERVICES: Service[] = [
             },
         ],
         examples: ["headshot-website", "silk-tea-store", "trip-trip-landing"],
+        forWho: [
+            "D2C brands that want to sell from their own store",
+            "Product brands whose website should make discovery easy",
+            "Startups that need a landing page before the launch",
+        ],
+        deliverables: [
+            "Website design, from layout to interactions",
+            "A Shopify store with storytelling visuals",
+            "Pre-launch and lead-capture landing pages",
+            "UI/UX design",
+            "Search engine optimisation",
+        ],
+        faq: [
+            {
+                q: "Do you only design, or build as well?",
+                a: "Both. For Silk Tea we designed and developed the whole Shopify store. For Headshot Energy Drink we designed the website, from layout to interactions.",
+            },
+            {
+                q: "We haven't launched yet. Is a page worth it?",
+                a: "That's exactly what we made for Trip Trip: a pre-launch landing page, so the brand looked finished before the product was live.",
+            },
+            {
+                q: "What makes a website good?",
+                a: "Being understood fast. Good design is not what looks good; it's what makes the next step obvious for the right person.",
+            },
+        ],
     },
     {
         slug: "demand-generation-growth",
@@ -152,10 +246,39 @@ export const SERVICES: Service[] = [
             },
             {
                 title: "Ads that bring leads, not just likes",
-                text: "Ads that bring leads, not just likes: plan, create, analyse, improve and repeat until the numbers move.",
+                text: "We plan, create, analyse, improve and repeat until the numbers that matter move.",
             },
         ],
         examples: ["social-content", "trip-trip-creatives", "uttarakhand"],
+        relatedPosts: ["uttarakhand-yuva-vidyarthi-manthan"],
+        forWho: [
+            "Brands whose posts get likes but not leads",
+            "Founders who want LinkedIn content that starts real conversations",
+            "Brands that want content tied to the moments their audience cares about",
+            "Public programmes that need to reach people across a state and beyond",
+        ],
+        deliverables: [
+            "A social media strategy built around how people use each platform",
+            "Posts, carousels and reels planned for the platform, not just the calendar",
+            "Ad campaigns aimed at leads, not likes",
+            "Landing pages that turn interest into leads",
+            "LinkedIn content for founders",
+            "A regular look at what's landing and what isn't, with fixes",
+        ],
+        faq: [
+            {
+                q: "Can you make us go viral?",
+                a: "We'd rather make you trusted. For one founder client, we skipped the viral trends: three posts from his real founder journey and one honest meme. That brought inbound leads from people who actually got him.",
+            },
+            {
+                q: "What do you measure?",
+                a: "The things that lead somewhere: people saving, sharing and talking to you, not just likes. Then we fix what isn't landing and go again.",
+            },
+            {
+                q: "Storytelling or performance marketing?",
+                a: "Both, for different jobs. Storytelling builds recall. Performance marketing gets today's sale.",
+            },
+        ],
     },
     {
         slug: "culture-influence-pr",
@@ -188,6 +311,33 @@ export const SERVICES: Service[] = [
             },
         ],
         examples: ["resellpur-creators", "panthera"],
+        forWho: [
+            "Event sponsors who want to be seen and talked about on the ground",
+            "Brands ready to work with creators",
+            "Founders building a personal brand on LinkedIn",
+            "Startups with a story worth telling",
+        ],
+        deliverables: [
+            "Event creatives: standees, bar counters and branding",
+            "On-ground operations and interviews on the day",
+            "Creator collaborations, from sourcing to content strategy and execution",
+            "Founder LinkedIn ghostwriting and profile management",
+            "Campaign and PR content that doesn't just trend, it stays",
+        ],
+        faq: [
+            {
+                q: "Will you write as me on LinkedIn?",
+                a: "Yes, that's ghostwriting. We write your founder stories in your voice and manage your profile. If we don't believe a post will work, we don't post it.",
+            },
+            {
+                q: "What do you handle at an event?",
+                a: "For Panthera (Alcoverse) at the Great Indian Beer Fest, Delhi, we did the creatives and the on-ground operations: standees, bar counters and interviews.",
+            },
+            {
+                q: "How do creator collabs work with you?",
+                a: "We run the whole thing: sourcing the creators, the content strategy and the execution, as we did for Resellpur.",
+            },
+        ],
     },
     {
         slug: "commerce-expansion",
@@ -220,6 +370,28 @@ export const SERVICES: Service[] = [
             },
         ],
         examples: ["silk-tea-store", "inclusif-posters", "silk-tea-brand"],
+        forWho: [
+            "D2C and product brands selling online",
+            "Brands planning to sell on marketplaces as well as their own store",
+            "Founders launching a physical product that needs a pack worth picking up",
+        ],
+        deliverables: [
+            "A Shopify or D2C storefront",
+            "Packaging design",
+            "Product pages that tell the brand's story",
+            "Logo and identity for the product",
+            "Marketplace readiness: product pages and listings that carry the brand story",
+        ],
+        faq: [
+            {
+                q: "Who looks after the e-commerce side?",
+                a: "Our partner Mayank Dhulia brings years of e-commerce and key account management experience, including Amazon Ads, to the commerce side of our work.",
+            },
+            {
+                q: "Can you do the brand and the store together?",
+                a: "Yes. For Silk Tea we wrote the brand story, built the visual identity and then designed and developed the Shopify store, so the story and the buying journey live in one place.",
+            },
+        ],
     },
 ];
 

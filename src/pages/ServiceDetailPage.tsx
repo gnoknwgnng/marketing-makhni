@@ -4,7 +4,10 @@ import NotFoundPage from "@/pages/NotFoundPage";
 import { findService, serviceLink, SERVICES } from "@/data/services";
 import { findProject, projectLink, type PortfolioItem } from "@/data/portfolio";
 import ServiceRow from "@/shared/services-bar/ServiceRow";
-import { MOTTO } from "@/data/site";
+import ConsultationCta from "@/shared/components/ConsultationCta";
+import ArticleCard1 from "@/shared/cards/ArticleCard1";
+import { authorProfile, blogLink, findPost, formatDate, type BlogPost } from "@/data/blog";
+import "./service-faq.css";
 
 // One page per service, at /services/:slug. Content lives in src/data/services.ts.
 
@@ -25,8 +28,8 @@ function ExampleTile({ project }: { project: PortfolioItem }) {
         >
             <img src="/assets/imgs/MM square.png" alt="" width={44} height={44} style={{ borderRadius: 8 }} />
             <div>
-                <h3 className="common-white fw-500 mb-2">{project.client ?? project.title}</h3>
-                {project.client ? <p className="common-white opacity-75 fz-font-lg mb-0">{project.title}</p> : null}
+                <h3 className="text-white fw-500 mb-2">{project.client ?? project.title}</h3>
+                {project.client ? <p className="text-white opacity-75 fz-font-lg mb-0">{project.title}</p> : null}
             </div>
         </div>
     );
@@ -46,7 +49,7 @@ function Eyebrow({ children }: { children: string }) {
         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
             <span className="text-uppercase">
                 <span className="text-1">{children}</span>
-                <span className="text-2">{children}</span>
+                <span aria-hidden="true" className="text-2">{children}</span>
             </span>
             <i>
                 {ARROW_SVG}
@@ -61,7 +64,7 @@ function CtaButton({ to, label }: { to: string; label: string }) {
         <Link className="at-btn" to={to}>
             <span>
                 <span className="text-1">{label}</span>
-                <span className="text-2">{label}</span>
+                <span aria-hidden="true" className="text-2">{label}</span>
             </span>
             <i>
                 {ARROW_SVG}
@@ -79,6 +82,10 @@ export default function ServiceDetailPage() {
     const examples = service.examples
         .map((id) => findProject(id))
         .filter((item): item is PortfolioItem => Boolean(item));
+    const relatedPosts = (service.relatedPosts ?? [])
+        .map((postSlug) => findPost(postSlug))
+        .filter((post): post is BlogPost => Boolean(post))
+        .slice(0, 2);
     const index = SERVICES.indexOf(service);
     const next = SERVICES[(index + 1) % SERVICES.length];
 
@@ -124,6 +131,19 @@ export default function ServiceDetailPage() {
                         <div className="col-lg-6">
                             <Eyebrow>Overview</Eyebrow>
                             <p className="fz-font-xl neutral-900 mt-3 mb-0">{service.intro}</p>
+                            <div className="mt-50">
+                                <Eyebrow>Who it&apos;s for</Eyebrow>
+                                <ul className="list-unstyled mt-3 mb-0">
+                                    {service.forWho.map((who) => (
+                                        <li key={who} className="d-flex gap-3 py-2 fz-font-lg neutral-900">
+                                            <span aria-hidden="true" style={{ color: "#a3130c" }}>
+                                                &#9679;
+                                            </span>
+                                            <span>{who}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         </div>
                         <div className="col-lg-5 ms-auto">
                             <Eyebrow>What we offer</Eyebrow>
@@ -139,6 +159,24 @@ export default function ServiceDetailPage() {
                 </div>
             </section>
 
+            {/* What you get */}
+            <section className="pb-100">
+                <div className="container">
+                    <Eyebrow>What you get</Eyebrow>
+                    <h2 className="fw-500 mt-2 mb-50">On your plate</h2>
+                    <div className="row g-4">
+                        {service.deliverables.map((item, i) => (
+                            <div key={item} className="col-lg-4 col-md-6">
+                                <div className="h-100 border-top pt-3">
+                                    <span className="neutral-500 fz-font-md">0{i + 1}</span>
+                                    <p className="fz-font-lg neutral-900 mt-2 mb-0">{item}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             {/* Use cases */}
             <section className="pb-100">
                 <div className="container">
@@ -149,7 +187,7 @@ export default function ServiceDetailPage() {
                             <div key={useCase.title} className="col-lg-4 col-md-6">
                                 <div className="h-100 p-4 rounded-4 border-100" style={{ border: "1px solid rgba(128,128,128,.25)" }}>
                                     <span className="neutral-500 fz-font-md">[0{i + 1}]</span>
-                                    <h4 className="fw-500 mt-3 mb-3">{useCase.title}</h4>
+                                    <h3 className="h4 fw-500 mt-3 mb-3">{useCase.title}</h3>
                                     <p className="neutral-500 mb-0">{useCase.text}</p>
                                 </div>
                             </div>
@@ -190,13 +228,38 @@ export default function ServiceDetailPage() {
                                                 <ExampleTile project={project} />
                                             )}
                                         </div>
-                                        <h5 className="fw-500 mt-3 mb-1 neutral-900">{project.client ?? project.title}</h5>
+                                        <h3 className="h5 fw-500 mt-3 mb-1 neutral-900">{project.client ?? project.title}</h3>
                                         {project.client ? <p className="neutral-900 mb-1">{project.title}</p> : null}
                                         {project.description ? (
                                             <p className="neutral-500 mb-0">{project.description}</p>
                                         ) : null}
                                     </Link>
                                 </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            ) : null}
+
+            {/* Related blog posts */}
+            {relatedPosts.length ? (
+                <section className="pb-70">
+                    <div className="container">
+                        <Eyebrow>Blog</Eyebrow>
+                        <h2 className="fw-500 mt-2 mb-50">From Makhni Bites</h2>
+                        <div className="row">
+                            {relatedPosts.map((post) => (
+                                <ArticleCard1
+                                    key={post.slug}
+                                    classList="col-md-6"
+                                    category={post.category}
+                                    linkPost={blogLink(post)}
+                                    linkAuthor={authorProfile(post.author)}
+                                    img={post.image}
+                                    title={post.title}
+                                    author={post.author}
+                                    date={formatDate(post.date)}
+                                />
                             ))}
                         </div>
                     </div>
@@ -213,7 +276,7 @@ export default function ServiceDetailPage() {
                             <div key={item.step} className="col">
                                 <div className="border-top pt-3" style={{ minWidth: 180 }}>
                                     <span className="neutral-500 fz-font-md">0{i + 1}</span>
-                                    <h5 className="fw-600 mt-2">{item.step}</h5>
+                                    <h3 className="h5 fw-600 mt-2">{item.step}</h3>
                                     <p className="neutral-500 mb-0">{item.text}</p>
                                 </div>
                             </div>
@@ -222,34 +285,42 @@ export default function ServiceDetailPage() {
                 </div>
             </section>
 
+            {/* FAQ */}
+            {service.faq.length ? (
+                <section className="pb-100">
+                    <div className="container">
+                        <div className="row g-5">
+                            <div className="col-lg-4">
+                                <Eyebrow>FAQ</Eyebrow>
+                                <h2 className="fw-500 mt-2 mb-0">Questions we get asked</h2>
+                            </div>
+                            <div className="col-lg-8">
+                                {service.faq.map((item, i) => (
+                                    <details key={item.q} className="service-faq border-bottom-100 py-4" open={i === 0}>
+                                        <summary
+                                            className="fz-font-xl fw-500 neutral-900 d-flex justify-content-between align-items-center gap-3"
+                                            style={{ cursor: "pointer" }}
+                                        >
+                                            <span>{item.q}</span>
+                                            <span aria-hidden="true" className="service-faq-icon neutral-500" />
+                                        </summary>
+                                        <p className="neutral-500 fz-font-lg mt-3 mb-0">{item.a}</p>
+                                    </details>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            ) : null}
+
             {/* Call to action + all services */}
             <section className="pb-120">
                 <div className="container">
-                    <div
-                        className="rounded-5 p-5 mb-80 d-flex flex-wrap justify-content-between align-items-center gap-4"
-                        style={{ background: "linear-gradient(120deg, #5a0805, #a3130c)" }}
-                    >
-                        <div>
-                            <h3 className="common-white fw-500 mb-2">{MOTTO}</h3>
-                            <p className="common-white opacity-75 mb-0">
-                                Tell us what you are building and what is getting in the way.
-                            </p>
-                        </div>
-                        <Link className="at-btn at-btn-border-white common-white rounded-0" to="/contact">
-                            <span>
-                                <span className="text-1">Book a free consultation</span>
-                                <span className="text-2">Book a free consultation</span>
-                            </span>
-                            <i>
-                                {ARROW_SVG}
-                                {ARROW_SVG}
-                            </i>
-                        </Link>
-                    </div>
+                    <ConsultationCta />
                     <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-30">
                         <div>
                             <Eyebrow>All services</Eyebrow>
-                            <h3 className="fw-500 mt-2 mb-0">Explore what else we cook</h3>
+                            <h2 className="h3 fw-500 mt-2 mb-0">Explore what else we cook</h2>
                         </div>
                         <Link to={serviceLink(next)} className="border-bottom-900 neutral-900 fz-font-lg">
                             Next: {next.title}

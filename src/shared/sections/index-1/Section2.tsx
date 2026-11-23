@@ -16,7 +16,7 @@ export default function Section2() {
                             <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
                                     <span className="text-1">About Us</span>
-                                    <span className="text-2">About Us</span>
+                                    <span aria-hidden="true" className="text-2">About Us</span>
                                 </span>
                                 <i>{ARROW_SVG}{ARROW_SVG}</i>
                             </span>
@@ -27,7 +27,7 @@ export default function Section2() {
                                     <Link className="at-btn" to="/contact">
                                         <span>
                                             <span className="text-1">GET IN TOUCH</span>
-                                            <span className="text-2">GET IN TOUCH</span>
+                                            <span aria-hidden="true" className="text-2">GET IN TOUCH</span>
                                         </span>
                                         <i>{ARROW_SVG}{ARROW_SVG}</i>
                                     </Link>

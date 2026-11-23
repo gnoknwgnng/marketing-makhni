@@ -59,7 +59,7 @@ export default function Section1() {
                                     >
                                         <span style={{ color: "#111111" }}>
                                             <span className="text-1" style={{ color: "#111111" }}>Explore All Work</span>
-                                            <span className="text-2" style={{ color: "#111111" }}>Explore All Work</span>
+                                            <span aria-hidden="true" className="text-2" style={{ color: "#111111" }}>Explore All Work</span>
                                         </span>
                                         <i style={{ color: "#111111" }}>
                                             <ArrowIcon />
@@ -71,7 +71,7 @@ export default function Section1() {
                                     >
                                         <span>
                                             <span className="text-1">Book Consultation</span>
-                                            <span className="text-2">Book Consultation</span>
+                                            <span aria-hidden="true" className="text-2">Book Consultation</span>
                                         </span>
                                         <i>
                                             <ArrowIcon />
@@ -94,7 +94,7 @@ export default function Section1() {
                                             >
                                                 <span>
                                                     <span className="text-1">{service.title}</span>
-                                                    <span className="text-2">{service.title}</span>
+                                                    <span aria-hidden="true" className="text-2">{service.title}</span>
                                                 </span>
                                                 <i>
                                                     <ArrowIcon />

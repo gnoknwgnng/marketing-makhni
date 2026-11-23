@@ -1,5 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import PageMeta from "@/seo/PageMeta";
+import JsonLd from "@/seo/JsonLd";
+import { blogPostingJsonLd } from "@/seo/structuredData";
 import NotFoundPage from "@/pages/NotFoundPage";
 import Sidebar from "@/shared/elements/Sidebar";
 import { AUTHORS, BLOG_POSTS, blogLink, categoryName, findPost, formatDate, type BlogBlock } from "@/data/blog";
@@ -62,7 +64,8 @@ export default function BlogPostPage() {
 
     return (
         <>
-            <PageMeta title={`${post.title} - Marketing Makhni`} description={post.excerpt} />
+            <PageMeta title={`${post.title} - Marketing Makhni`} description={post.excerpt} image={post.image} />
+            <JsonLd data={blogPostingJsonLd(post)} />
             <section className="pt-150 pb-100">
                 <div className="container">
                     <div className="row">
@@ -155,9 +158,9 @@ export default function BlogPostPage() {
                                     <Link to="/contact" className="at-btn">
                                         <span>
                                             <span className="text-1">BOOK A FREE CONSULTATION</span>
-                                            <span className="text-2">BOOK A FREE CONSULTATION</span>
+                                            <span className="text-2" aria-hidden="true">BOOK A FREE CONSULTATION</span>
                                         </span>
-                                        <i>
+                                        <i aria-hidden="true">
                                             {ARROW_SVG}
                                             {ARROW_SVG}
                                         </i>
@@ -166,9 +169,9 @@ export default function BlogPostPage() {
                                         <a href={SOCIAL_URLS.linkedin} {...EXTERNAL_LINK} className="at-btn">
                                             <span>
                                                 <span className="text-1">FOLLOW ON LINKEDIN</span>
-                                                <span className="text-2">FOLLOW ON LINKEDIN</span>
+                                                <span className="text-2" aria-hidden="true">FOLLOW ON LINKEDIN</span>
                                             </span>
-                                            <i>
+                                            <i aria-hidden="true">
                                                 {ARROW_SVG}
                                                 {ARROW_SVG}
                                             </i>

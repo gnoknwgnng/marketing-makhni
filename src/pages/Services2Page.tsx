@@ -3,7 +3,7 @@ import Section1 from "@/shared/sections/services-2/Section1";
 import Section2 from "@/shared/sections/services-2/Section2";
 import ServicesOverview from "@/shared/sections/services-2/ServicesOverview";
 import Section3 from "@/shared/sections/services-2/Section3";
-import ServiceRow from "@/shared/services-bar/ServiceRow";
+import ConsultationCta from "@/shared/components/ConsultationCta";
 
 export default function Services2Page() {
   return (
@@ -18,8 +18,7 @@ export default function Services2Page() {
       <Section3 />
       <section className="pb-120">
         <div className="container">
-          <h3 className="fw-500 mb-30">Pick a dish to dig in</h3>
-          <ServiceRow />
+          <ConsultationCta className="p-4 p-md-5" />
         </div>
       </section>
     </>

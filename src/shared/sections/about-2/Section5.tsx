@@ -56,7 +56,7 @@ export default function Section5() {
                         <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
                                 <span className="text-1">Makhni Maths</span>
-                                <span className="text-2">Makhni Maths</span>
+                                <span aria-hidden="true" className="text-2">Makhni Maths</span>
                             </span>
                             <i>
                                 {ARROW_SVG}

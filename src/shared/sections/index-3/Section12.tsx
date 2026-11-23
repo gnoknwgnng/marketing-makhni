@@ -41,7 +41,7 @@ export default function Section12() {
                             <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
                                     <span className="text-1">Makhni Bites</span>
-                                    <span className="text-2">Makhni Bites</span>
+                                    <span aria-hidden="true" className="text-2">Makhni Bites</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}
@@ -60,7 +60,7 @@ export default function Section12() {
                                     <a key={link.label} className="at-btn" href={link.href} {...EXTERNAL_LINK}>
                                         <span>
                                             <span className="text-1">{link.label}</span>
-                                            <span className="text-2">{link.label}</span>
+                                            <span aria-hidden="true" className="text-2">{link.label}</span>
                                         </span>
                                         <i>
                                             {ARROW_SVG}

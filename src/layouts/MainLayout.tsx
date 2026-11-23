@@ -1,5 +1,5 @@
-import { Outlet } from "react-router-dom";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
 import PopupSearch from "@/shared/PopupSearch";
 import Header1 from "@/shared/header/Header1";
 import Footer1 from "@/shared/footer/Footer1";
@@ -11,13 +11,6 @@ import BackToTop from "@/shared/elements/BackToTop";
 import SmoothScrollEffect from "@/shared/effects/SmoothScrollEffect";
 import ScrollToTop from "@/shared/effects/ScrollToTop";
 import ServicesBar from "@/shared/services-bar/ServicesBar";
-
-type HeaderHandlers = {
-  onOpenSearch?: () => void;
-  onToggleSidebar?: () => void;
-  onOpenHamburgerMenu?: () => void;
-  style?: string;
-};
 
 export type MainLayoutProps = {
   headerStyle?: number;
@@ -35,7 +28,7 @@ export default function MainLayout({
   const [searchOpen, setSearchOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hamburgerMenuOpen, setHamburgerMenuOpen] = useState(false);
-  const footerRef = useRef<HTMLElement | null>(null);
+  const { pathname } = useLocation();
 
   const handlers = useMemo(
     () => ({
@@ -65,6 +58,13 @@ export default function MainLayout({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  // Navigating (a link inside a panel, the logo, back/forward) closes every panel.
+  useEffect(() => {
+    setSearchOpen(false);
+    setSidebarOpen(false);
+    setHamburgerMenuOpen(false);
+  }, [pathname]);
 
   // Bridge DOM class triggers
   useEffect(() => {
@@ -121,6 +121,9 @@ export default function MainLayout({
         onOpenSearch={handlers.openSearch}
         onToggleSidebar={handlers.toggleSidebar}
         onOpenHamburgerMenu={handlers.openHamburgerMenu}
+        searchOpen={searchOpen}
+        sidebarOpen={sidebarOpen}
+        hamburgerOpen={hamburgerMenuOpen}
       />
       <SideBar open={sidebarOpen} hamburgerOpen={hamburgerMenuOpen} onClose={handlers.closeAllMenus} />
       <PopupSearch open={searchOpen} onClose={handlers.closeSearch} />

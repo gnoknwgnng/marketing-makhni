@@ -57,7 +57,10 @@ export default function Section3() {
                                     />
                                 </div>
                                 <div>
-                                    <h4 className="mb-0 fw-medium text-decoration-underline">
+                                    <h4
+                                        className="mb-0 fw-medium text-decoration-underline text-break"
+                                        style={{ fontSize: "clamp(18px, 5vw, 30px)" }}
+                                    >
                                         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
                                     </h4>
                                 </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { reducedMotion } from "@/shared/utils/motion";
 
 const REVEAL_SELECTOR = ".reveal-text";
 const CHAR_SELECTOR = ".split-char";
@@ -17,6 +18,9 @@ type TextScaleParams = {
 };
 
 function wrapHeadingInWordLetterSpans(heading: HTMLElement): void {
+  // Keep one accessible name for the heading; the letter spans below are aria-hidden.
+  const label = (heading.textContent ?? "").replace(/\s+/g, " ").trim();
+  if (label && !heading.hasAttribute("aria-label")) heading.setAttribute("aria-label", label);
   const textNodes: Node[] = [];
   heading.childNodes.forEach((node) => {
     if (node.nodeType === Node.TEXT_NODE) {
@@ -24,6 +28,7 @@ function wrapHeadingInWordLetterSpans(heading: HTMLElement): void {
       words.forEach((word, index, array) => {
         const wordSpan = document.createElement("span");
         wordSpan.classList.add("at-word-span");
+        wordSpan.setAttribute("aria-hidden", "true");
         word.split("").forEach((letter) => {
           const letterSpan = document.createElement("span");
           letterSpan.classList.add("at-letter-span");
@@ -34,7 +39,9 @@ function wrapHeadingInWordLetterSpans(heading: HTMLElement): void {
         if (index < array.length - 1) textNodes.push(document.createTextNode(" "));
       });
     } else if (node.nodeType === Node.ELEMENT_NODE) {
-      textNodes.push(node.cloneNode(true));
+      const clone = node.cloneNode(true) as Element;
+      clone.setAttribute("aria-hidden", "true");
+      textNodes.push(clone);
     }
   });
   heading.innerHTML = "";
@@ -106,6 +113,8 @@ export default function RevealTextEffect() {
   const textScaleCleanupsRef = useRef<Array<() => void>>([]);
 
   useEffect(() => {
+    // Reduced motion: leave every heading as plain, unsplit text.
+    if (reducedMotion()) return;
     let mounted = true;
 
     const init = async () => {

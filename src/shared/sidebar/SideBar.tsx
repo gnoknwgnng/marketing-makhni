@@ -1,8 +1,11 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { CONTACT_EMAIL, CONTACT_MAILTO, EXTERNAL_LINK, OFFICE_MAP_URL, socialUrl } from "@/data/site";
 import { TEAM } from "@/data/team";
 import { OffcanvasMenuMount } from "@/shared/mobile-menu/MobileMenuCloneContext";
 import MenuClone from "@/shared/mobile-menu/MenuClone";
+import useDialogFocus from "@/shared/hooks/useDialogFocus";
+import "./sidebar.css";
 
 interface SideBarProps {
   open: boolean;
@@ -78,6 +81,30 @@ const socialLinks: SocialLink[] = [
   },
 ];
 
+const ARROW_SVG = (
+  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true" focusable="false">
+    <path d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z" fill="currentColor" />
+  </svg>
+);
+
+/** "Book a free consultation" button, in the site's at-btn style. */
+function ConsultationButton({ onClick }: { onClick: () => void }) {
+  return (
+    <Link to="/contact" className="at-btn mm-offcanvas-cta" onClick={onClick}>
+      <span>
+        <span className="text-1">Book a free consultation</span>
+        <span className="text-2" aria-hidden="true">
+          Book a free consultation
+        </span>
+      </span>
+      <i aria-hidden="true">
+        {ARROW_SVG}
+        {ARROW_SVG}
+      </i>
+    </Link>
+  );
+}
+
 function SocialGrid() {
   return (
     <ul className="at-offcanvas-social__grid">
@@ -109,32 +136,38 @@ function SocialGrid() {
 
 export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) {
   const isAnyOpen = open || hamburgerOpen;
+  const sidebarRef = useRef<HTMLDivElement | null>(null);
+  const sidebarCloseRef = useRef<HTMLButtonElement | null>(null);
+  const hamburgerRef = useRef<HTMLDivElement | null>(null);
+  const hamburgerCloseRef = useRef<HTMLButtonElement | null>(null);
+
+  useDialogFocus(open, sidebarRef, sidebarCloseRef);
+  useDialogFocus(hamburgerOpen, hamburgerRef, hamburgerCloseRef);
 
   return (
     <OffcanvasMenuMount>
       <MenuClone />
       {/* Overlay */}
-      <div
-        className={`body-overlay sidebar-overlay ${isAnyOpen ? "apply" : ""}`}
-        aria-hidden={!isAnyOpen}
-        onClick={onClose}
-        onKeyDown={(e) => e.key === "Escape" && onClose()}
-        role="button"
-        tabIndex={0}
-        aria-label="Close sidebar"
-      />
+      <div className={`body-overlay sidebar-overlay ${isAnyOpen ? "apply" : ""}`} aria-hidden="true" onClick={onClose} />
 
       {/* at-offcanvas-area */}
-      <div className="at-offcanvas-area" aria-hidden={!open}>
-        <div className={`at-offcanvas ${open ? "opened" : ""}`}>
+      <div className="at-offcanvas-area" aria-hidden={!open} inert={!open}>
+        <div
+          ref={sidebarRef}
+          id="mm-sidebar"
+          className={`at-offcanvas ${open ? "opened" : ""}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
           <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
             <div className="at-offcanvas-logo">
-              <Link to="/" className="d-inline-flex align-items-center text-decoration-none">
+              <Link to="/" className="d-inline-flex align-items-center text-decoration-none" onClick={onClose}>
                 <img src="/assets/imgs/MM circle Full Logo.svg" alt="Marketing Makhni" style={{ height: "35px", width: "auto" }} />
               </Link>
             </div>
             <div className="at-offcanvas-close-btn">
-              <button type="button" className="close-btn close-sidebar" aria-label="Close" onClick={onClose}>
+              <button ref={sidebarCloseRef} type="button" className="close-btn close-sidebar" aria-label="Close menu" onClick={onClose}>
                 <CloseIconSvg />
               </button>
             </div>
@@ -172,6 +205,7 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
 
           <div className="at-offcanvas-contact">
             <h5 className="at-offcanvas-title sm">Get in touch</h5>
+            <ConsultationButton onClick={onClose} />
             <ul>
               <li>
                 <a className="fz-font-lg" href={CONTACT_MAILTO}>
@@ -185,6 +219,11 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
                   Noida, Uttar Pradesh, India
                 </a>
               </li>
+              <li>
+                <Link className="fz-font-lg" to="/careers" onClick={onClose}>
+                  Join the kitchen
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -196,36 +235,56 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
       </div>
 
       {/* at-offcanvas-2-area */}
-      <div className={`at-offcanvas-2-area ${hamburgerOpen ? "menu-open" : ""}`} aria-hidden={!hamburgerOpen}>
+      <div
+        className={`at-offcanvas-2-area ${hamburgerOpen ? "menu-open" : ""}`}
+        aria-hidden={!hamburgerOpen}
+        inert={!hamburgerOpen}
+      >
         <div className="offcanvas-bg" />
-        <div className="at-offcanvas-2-wrapper offcanvas-menu sidebar-left">
+        <div
+          ref={hamburgerRef}
+          id="mm-hamburger"
+          className="at-offcanvas-2-wrapper offcanvas-menu sidebar-left"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
           <div className="at-offcanvas-2-left">
             <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
-              <Link to="/" className="d-inline-flex align-items-center text-decoration-none">
+              <Link to="/" className="d-inline-flex align-items-center text-decoration-none" onClick={onClose}>
                 <img src="/assets/imgs/MM circle Full Logo.svg" alt="Marketing Makhni" style={{ height: "35px", width: "auto" }} />
               </Link>
-              <span className="hamburger-close-btn close-sidebar" role="button" tabIndex={0} aria-label="Close" onClick={onClose}>
+              <button
+                ref={hamburgerCloseRef}
+                type="button"
+                className="hamburger-close-btn close-sidebar"
+                aria-label="Close menu"
+                onClick={onClose}
+              >
                 <CloseIconSvg />
-              </span>
+              </button>
             </div>
 
             <div className="at-offcanvas-menu counter-row">
               <nav />
             </div>
 
+            <div className="mm-offcanvas-cta-wrap">
+              <ConsultationButton onClick={onClose} />
+            </div>
+
             <div className="at-offcanvas-social">
               <SocialGrid />
             </div>
 
-            <span
+            <button
+              type="button"
               className="hamburger-close-btn hamburger-mobile-close-btn close-sidebar d-md-none"
-              role="button"
-              tabIndex={0}
-              aria-label="Close"
+              aria-label="Close menu"
               onClick={onClose}
             >
               CLOSE
-            </span>
+            </button>
           </div>
         </div>
       </div>

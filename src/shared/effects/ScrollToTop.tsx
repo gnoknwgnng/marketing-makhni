@@ -11,7 +11,6 @@ export default function ScrollToTop() {
 
     const resetScroll = async () => {
       try {
-        const gsap = (await import("gsap")).default;
         const ScrollTrigger = (await import("gsap/ScrollTrigger")).default;
         const ScrollSmootherMod = await import("gsap/ScrollSmoother");
         const ScrollSmoother = ScrollSmootherMod.default as unknown as {

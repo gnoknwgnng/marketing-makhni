@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
-import { PORTFOLIO_CATEGORIES, PORTFOLIO_ITEMS, categoryLabel, projectLink, projectName } from "@/data/portfolio";
+import { PORTFOLIO_ITEMS, categoryLabel, projectLink, projectName } from "@/data/portfolio";
 import { TEAM } from "@/data/team";
 import { SERVICES, serviceLink } from "@/data/services";
 import { BLOG_POSTS, blogLink } from "@/data/blog";
+import XmarkIcon from "@/shared/icons/XmarkIcon";
+import useDialogFocus from "@/shared/hooks/useDialogFocus";
 
 // Site search: looks through the main pages, the portfolio projects and the team.
 
@@ -16,6 +18,7 @@ const PAGES: SearchEntry[] = [
   { label: "Portfolio", hint: "Page", to: "/portfolio", text: "portfolio work projects case studies clients" },
   { label: "Blogs", hint: "Page", to: "/blogs", text: "blogs articles news insights" },
   { label: "Contact Us", hint: "Page", to: "/contact", text: "contact us email address enquiry consultation" },
+  { label: "Careers", hint: "Page", to: "/careers", text: "careers jobs join the kitchen internships hiring work with us openings" },
 ];
 
 const ENTRIES: SearchEntry[] = [
@@ -46,7 +49,7 @@ const ENTRIES: SearchEntry[] = [
   })),
 ];
 
-const POPULAR_SEARCHES = PORTFOLIO_CATEGORIES.map((category) => category.label);
+const POPULAR_SEARCHES = [...SERVICES.map((service) => service.title), "Makhni Bites"];
 
 const MAX_RESULTS = 8;
 
@@ -55,15 +58,24 @@ interface PopupSearchProps {
   onClose: () => void;
 }
 
+/** The full placeholder does not fit a phone-width input; use a shorter one there. */
+const NARROW_QUERY = "(max-width: 575.98px)";
+function subscribeNarrow(onChange: () => void) {
+  const mq = window.matchMedia(NARROW_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+const getNarrow = () => window.matchMedia(NARROW_QUERY).matches;
+const getNarrowServer = () => false;
+
 export default function PopupSearch({ open, onClose }: PopupSearchProps) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const narrow = useSyncExternalStore(subscribeNarrow, getNarrow, getNarrowServer);
 
-  useEffect(() => {
-    if (!open) return;
-    const timer = window.setTimeout(() => inputRef.current?.focus(), 150);
-    return () => window.clearTimeout(timer);
-  }, [open]);
+  // Focus the input on open, keep Tab inside the popup, restore focus on close.
+  useDialogFocus(open, panelRef, inputRef);
 
   const results = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -81,15 +93,16 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
 
   return (
     <>
+      <div className={`at-search-body-overlay ${open ? "active" : ""}`} aria-hidden="true" onClick={close} />
       <div
-        className={`at-search-body-overlay ${open ? "active" : ""}`}
-        onClick={close}
-        onKeyDown={(e) => e.key === "Escape" && close()}
-        role="button"
-        tabIndex={0}
-        aria-label="Close search"
-      />
-      <div className={`at-search-form-toggle ${open ? "active" : ""}`}>
+        ref={panelRef}
+        id="mm-search"
+        className={`at-search-form-toggle ${open ? "active" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search"
+        inert={!open}
+      >
         <div className="container">
           <div className="row mb-60">
             <div className="col-lg-12">
@@ -100,7 +113,7 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
                   </Link>
                 </div>
                 <button type="button" className="at-search-close" onClick={close} aria-label="Close search">
-                  <i className="fa-light fa-xmark" />
+                  <XmarkIcon size={32} />
                 </button>
               </div>
             </div>
@@ -113,7 +126,7 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
                     <input
                       ref={inputRef}
                       type="search"
-                      placeholder="Search projects, pages and people…"
+                      placeholder={narrow ? "Search the site…" : "Search projects, pages and people…"}
                       aria-label="Search the site"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
@@ -144,6 +157,13 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
                         </li>
                       ))}
                     </ul>
+                    {results.length ? null : (
+                      <p className="fz-font-lg mt-3 mb-0">
+                        <Link to="/contact" onClick={close}>
+                          Ask us instead
+                        </Link>
+                      </p>
+                    )}
                   </>
                 ) : (
                   <>

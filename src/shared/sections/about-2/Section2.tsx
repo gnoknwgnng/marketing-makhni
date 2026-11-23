@@ -41,7 +41,7 @@ export default function Section2() {
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0 mt-10">
                             <span className="text-uppercase">
                                 <span className="text-1">The Chefs</span>
-                                <span className="text-2">The Chefs</span>
+                                <span aria-hidden="true" className="text-2">The Chefs</span>
                             </span>
                             <i>
                                 {ARROW_SVG}

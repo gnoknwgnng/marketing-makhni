@@ -63,7 +63,7 @@ export default function Section9() {
                                 <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                     <span className="text-uppercase">
                                         <span className="text-1">Why choose us</span>
-                                        <span className="text-2">Why choose us</span>
+                                        <span aria-hidden="true" className="text-2">Why choose us</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}

@@ -2,6 +2,17 @@ import { useEffect, useRef } from "react";
 
 type GsapContext = { revert: () => void };
 
+/** Sets overflow:hidden on `el` and returns a function that restores the original value. */
+function clipOverflow(el: HTMLElement): () => void {
+    const original = el.style.overflow;
+    el.dataset.zoominOverflow = original;
+    el.style.overflow = "hidden";
+    return () => {
+        el.style.overflow = original;
+        delete el.dataset.zoominOverflow;
+    };
+}
+
 /**
  * Vanilla port of `main.js` #19 anim-zoomin. Each `.anim-zoomin` element fades
  * + scales in (autoAlpha 0 → 1, scale 1.2 → 1) when its `.anim-zoomin-wrap`
@@ -11,6 +22,7 @@ type GsapContext = { revert: () => void };
  */
 export default function AnimZoominEffect() {
     const ctxRef = useRef<GsapContext | null>(null);
+    const restoresRef = useRef<Array<() => void>>([]);
 
     useEffect(() => {
         if (!document.querySelector(".anim-zoomin")) return;
@@ -32,6 +44,13 @@ export default function AnimZoominEffect() {
                     if (wrap !== el) {
                         wrap.style.overflow = "hidden";
                     }
+                    // No wrap: clip the scale(1.2) start state in the parent so the card
+                    // can't widen the page (horizontal scroll) while it zooms in; the
+                    // parent's own overflow is restored once the tween finishes.
+                    const clipParent = wrap === el ? el.parentElement : null;
+                    if (clipParent && clipParent.dataset.zoominOverflow === undefined) {
+                        restoresRef.current.push(clipOverflow(clipParent));
+                    }
                     gsap.timeline({
                         scrollTrigger: {
                             trigger: wrap,
@@ -43,6 +62,9 @@ export default function AnimZoominEffect() {
                         scale: 1.2,
                         ease: "power2.out",
                         clearProps: "all",
+                        onComplete: () => {
+                            if (clipParent) clipParent.style.overflow = clipParent.dataset.zoominOverflow ?? "";
+                        },
                     });
                 });
             });
@@ -60,6 +82,8 @@ export default function AnimZoominEffect() {
             cancelled = true;
             ctxRef.current?.revert();
             ctxRef.current = null;
+            restoresRef.current.forEach((restore) => restore());
+            restoresRef.current = [];
         };
     }, []);
 

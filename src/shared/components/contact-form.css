@@ -1,0 +1,38 @@
+/* Extras for ContactForm: the service picker and the secondary buttons. */
+
+select.sec-4-about-form__input {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    padding-right: 28px;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 13px) 55%, calc(100% - 8px) 55%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+select.sec-4-about-form__input option {
+    color: var(--at-neutral-900);
+    background-color: var(--at-neutral-0);
+}
+
+.contact-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.contact-form__secondary.at-btn,
+.contact-form__secondary.at-btn:hover {
+    color: var(--at-neutral-900);
+    background-color: transparent;
+    border: 1px solid var(--at-neutral-900);
+}
+
+.contact-form__copied {
+    font-size: 14px;
+    color: var(--at-neutral-500);
+}

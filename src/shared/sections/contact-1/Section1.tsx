@@ -6,7 +6,7 @@ import RevealText from "@/shared/effects/RevealText";
 // Contact 1 Section 1 - Reach out / Contact form
 
 const ARROW_SVG = (
-    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path
             d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z"
             fill="currentColor"
@@ -110,7 +110,7 @@ export default function Section1() {
                             <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
                                     <span className="text-1">Contact us</span>
-                                    <span className="text-2">Contact us</span>
+                                    <span aria-hidden="true" className="text-2">Contact us</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}
@@ -128,7 +128,7 @@ export default function Section1() {
                                         {OFFICE_ICON_1}
                                     </div>
                                     <div>
-                                        <h6 className="fw-600">Office</h6>
+                                        <h2 className="h6 fw-600">Office</h2>
                                         <span className="fz-font-md neutral-500">
                                             SupremeWork Co-working Space,
                                             <br className="d-block" />
@@ -152,8 +152,8 @@ export default function Section1() {
                                 {SCROLL_ROTATE_SVG}
                             </div>
                         </div>
-                        <h6 className="mb-4 fz-font-lg">
-                            {MOTTO} The first conversation is a free consultation.
+                        <p className="h6 fw-bold neutral-900 mb-4 fz-font-lg">
+                            {MOTTO} The first conversation is a free consultation.{" "}
                             <br />
                             Tell us about your brand in the form, write to{" "}
                             <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>
@@ -171,16 +171,16 @@ export default function Section1() {
                                 </>
                             )}
                             .
-                        </h6>
+                        </p>
                     </div>
                 </div>
                 <div className="row g-5 pt-120 align-items-end">
                     <div className="col-xxl-6 col-lg-7">
-                        <h4>Tell us what you&apos;re cooking</h4>
+                        <h2 className="h4">Tell us what you&apos;re cooking</h2>
                         <ContactForm />
                     </div>
                     <div className="col-xxl-4 col-lg-5 ms-auto pb-40">
-                        <h6 className="fw-600 mb-3">Follow us</h6>
+                        <h2 className="h6 fw-600 mb-3">Follow us</h2>
                         <div className="alt-footer-social-item white-mode w-50">
                             <ul>
                                 {SOCIAL_ITEMS.filter((item) => item.href).map((item) => (

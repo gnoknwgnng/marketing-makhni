@@ -1,0 +1,37 @@
+/*----------------------------------------*/
+/*  Accessibility: keyboard focus and reduced motion
+/*  Loaded after main.css and sticky-cards.css.
+/*----------------------------------------*/
+
+/* Visible focus ring for keyboard users only (mouse clicks stay clean). */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--at-theme-primary, #F0460E);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sec-4-about-form__input:focus-visible {
+  outline-offset: 0;
+}
+
+.at-btn-border-white:focus-visible,
+.at-btn-white:focus-visible {
+  outline-color: #fff;
+}
+
+/* Reduced motion: never leave animated content stuck invisible or offset. */
+@media (prefers-reduced-motion: reduce) {
+  .at_fade_anim,
+  .at-char-animation,
+  .at-char-animation > span,
+  .reveal-text,
+  .reveal-text .split-char,
+  .anim-zoomin {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}

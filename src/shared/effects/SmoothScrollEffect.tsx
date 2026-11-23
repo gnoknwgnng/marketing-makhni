@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { reducedMotion } from "@/shared/utils/motion";
 
 type ScrollSmootherInstance = {
   kill?: () => void;
@@ -63,8 +64,11 @@ export default function SmoothScrollEffect() {
 
       if (!mounted) return;
 
+      // Visitors who prefer reduced motion get native scrolling and a static footer.
+      const skipMotion = reducedMotion();
+
       // ScrollSmoother — optimized for Safari and smooth 60/120Hz scrolling
-      if (smoothWrapper && smoothContent) {
+      if (!skipMotion && smoothWrapper && smoothContent) {
         const ScrollSmootherMod = await import("gsap/ScrollSmoother");
         const ScrollSmoother = ScrollSmootherMod.default as unknown as {
           create: (opts: object) => ScrollSmootherInstance;
@@ -91,7 +95,7 @@ export default function SmoothScrollEffect() {
       updatePlaceholderHeight();
 
       // Footer Fixed Bottom reveal
-      if (footerFixedBottom && footerFixedBottomInner && footerPlaceholder && mainElement) {
+      if (!skipMotion && footerFixedBottom && footerFixedBottomInner && footerPlaceholder && mainElement) {
         gsap.set(footerFixedBottomInner, { scale: 0.95 });
         const tl = gsap
           .timeline({

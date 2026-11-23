@@ -18,7 +18,7 @@ export default function Section1() {
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
                                 <span className="text-1">Marketing + PR, full plate</span>
-                                <span className="text-2">Marketing + PR, full plate</span>
+                                <span aria-hidden="true" className="text-2">Marketing + PR, full plate</span>
                             </span>
                             <i>
                                 {ARROW_SVG}

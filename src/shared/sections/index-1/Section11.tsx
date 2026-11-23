@@ -59,7 +59,7 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                             <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
                                     <span className="text-1">FAQ</span>
-                                    <span className="text-2">FAQ</span>
+                                    <span aria-hidden="true" className="text-2">FAQ</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}

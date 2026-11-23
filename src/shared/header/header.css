@@ -1,0 +1,50 @@
+/* Header additions: "Book a free consultation" button and column sizing so the
+   nav, the button and the icons fit on one line from 1200px up. */
+
+@media (min-width: 1200px) {
+  .mm-header-nav-col {
+    min-width: 0;
+  }
+  .mm-header-nav-col .at-main-menu nav > ul {
+    display: flex;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0;
+  }
+  .mm-header-nav-col .at-main-menu nav > ul > li > a {
+    white-space: nowrap;
+  }
+}
+
+/* 1200-1439px: tighten the nav links a little to make room for the button. */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .mm-header-nav-col .at-main-menu nav > ul > li > a {
+    padding-left: 13px;
+    padding-right: 13px;
+    font-size: 15px;
+  }
+}
+
+.mm-header-cta.at-btn {
+  text-transform: none;
+  padding: 12px 18px;
+  font-size: 14px;
+  white-space: nowrap;
+  /* Readable on the transparent header over the red hero and on dark pages */
+  background-color: #fefefe;
+  color: #111111;
+}
+.mm-header-cta.at-btn:hover,
+.mm-header-cta.at-btn:focus-visible {
+  color: #000000;
+  background-color: #f2f2f2;
+}
+.mm-header-cta.at-btn i svg {
+  color: #111111;
+}
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .mm-header-cta.at-btn {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+}

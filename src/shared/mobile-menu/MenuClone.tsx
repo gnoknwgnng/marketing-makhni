@@ -1,6 +1,20 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { useMobileMenuCloneRefs } from "@/shared/mobile-menu/MobileMenuCloneContext";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useMobileMenuCloneRefs } from "@/shared/mobile-menu/useMobileMenuClone";
+
+/**
+ * Inline plus icon (no icon font). The vertical bar has its own class so the
+ * open state can collapse it into a minus (see sidebar.css).
+ */
+const PLUS_ICON_HTML =
+  '<i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M1 7h12"/><path class="mm-toggle-v" d="M7 1v12"/></svg></i>';
+
+/** True when a menu link should be highlighted for the current path. */
+function isActiveHref(href: string | null, pathname: string) {
+  if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return false;
+  if (href === pathname) return true;
+  return href !== "/" && pathname.startsWith(`${href}/`);
+}
 
 /**
  * Clone desktop menu (.at-mobile-menu-active > ul) into ALL offcanvas navs
@@ -9,6 +23,7 @@ import { useMobileMenuCloneRefs } from "@/shared/mobile-menu/MobileMenuCloneCont
 export default function MenuClone() {
   const { menuSourceRef, offcanvasRootRef } = useMobileMenuCloneRefs();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const sourceUl = menuSourceRef.current;
@@ -67,6 +82,11 @@ export default function MenuClone() {
           swap.replaceWith(replacement);
         });
       }
+      // Desktop-only controls (the services bar toggle) have no place in the offcanvas.
+      clone.querySelectorAll(".mm-desktop-only").forEach((el) => el.remove());
+      // Items with a submenu get the template's dropdown class only here, so the
+      // desktop nav keeps its plain look (the hover bar handles services there).
+      clone.querySelectorAll(".at-submenu").forEach((sub) => sub.parentElement?.classList.add("has-dropdown"));
       const submenus = clone.querySelectorAll(".at-submenu");
       submenus.forEach((sub) => {
         const parentLi = sub.parentElement;
@@ -77,8 +97,9 @@ export default function MenuClone() {
         btn.type = "button";
         btn.className = "at-menu-close";
         btn.setAttribute("aria-expanded", "false");
-        btn.setAttribute("aria-label", "Toggle submenu");
-        btn.innerHTML = '<i class="fa-solid fa-plus"></i>';
+        const label = parentLi.querySelector(":scope > a")?.textContent?.trim();
+        btn.setAttribute("aria-label", label ? `Show ${label} links` : "Toggle submenu");
+        btn.innerHTML = PLUS_ICON_HTML;
         parentLi.appendChild(btn);
       });
 
@@ -115,6 +136,8 @@ export default function MenuClone() {
         const target = e.target as HTMLElement;
         const link = target.closest("a");
         if (!link) return;
+        // A parent item with a submenu only opens/closes its submenu.
+        if (link.matches(".has-dropdown > a")) return;
         const href = link.getAttribute("href");
         if (href && !href.startsWith("#") && !href.startsWith("mailto:") && !href.startsWith("tel:")) {
           e.preventDefault();
@@ -154,6 +177,19 @@ export default function MenuClone() {
     // Refs from context are stable for the app lifetime.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // The clones are a one-time snapshot of the desktop menu, so NavLink's
+  // `active` class would stay on whichever item was active at mount ("Home").
+  useEffect(() => {
+    const root = offcanvasRootRef.current;
+    if (!root) return;
+    root.querySelectorAll<HTMLAnchorElement>(".at-offcanvas-menu a").forEach((link) => {
+      const active = isActiveHref(link.getAttribute("href"), pathname);
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }, [pathname, offcanvasRootRef]);
 
   return null;
 }

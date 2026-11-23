@@ -123,7 +123,7 @@ export default function Section1() {
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
                                 <span className="text-1">From the kitchen</span>
-                                <span className="text-2">From the kitchen</span>
+                                <span aria-hidden="true" className="text-2">From the kitchen</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -187,7 +187,7 @@ export default function Section1() {
                                     >
                                         <span>
                                             <span className="text-1">LOAD MORE BITES</span>
-                                            <span className="text-2">LOAD MORE BITES</span>
+                                            <span aria-hidden="true" className="text-2">LOAD MORE BITES</span>
                                         </span>
                                         <i>
                                             {ARROW_SVG}

@@ -4,6 +4,7 @@ import Section2 from "@/shared/sections/about-2/Section2";
 import OurStory from "@/shared/sections/about-2/OurStory";
 import Section5 from "@/shared/sections/about-2/Section5";
 import ContactBlock from "@/shared/sections/about-1/Section4";
+import HouseRules from "@/shared/sections/content/HouseRules";
 
 export default function About2Page() {
   return (
@@ -14,6 +15,7 @@ export default function About2Page() {
       />
       <Section1 />
       <OurStory />
+      <HouseRules />
       <Section2 />
       <Section5 />
       <ContactBlock />

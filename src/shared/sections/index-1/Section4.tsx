@@ -32,7 +32,7 @@ export default function Section4() {
                             <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
                                     <span className="text-1">What we cook</span>
-                                    <span className="text-2">What we cook</span>
+                                    <span aria-hidden="true" className="text-2">What we cook</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}
@@ -61,7 +61,7 @@ export default function Section4() {
                                 <Link className="at-btn" to="/services">
                                     <span>
                                         <span className="text-1">All Services</span>
-                                        <span className="text-2">All Services</span>
+                                        <span aria-hidden="true" className="text-2">All Services</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}

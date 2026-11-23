@@ -1,0 +1,14 @@
+/* FAQ accordion on service pages: hide the native disclosure marker
+   (including Safari/iOS) and flip the "+" to a minus when open. */
+.service-faq summary {
+    list-style: none;
+}
+.service-faq summary::-webkit-details-marker {
+    display: none;
+}
+.service-faq .service-faq-icon::before {
+    content: "+";
+}
+.service-faq[open] .service-faq-icon::before {
+    content: "\2212";
+}

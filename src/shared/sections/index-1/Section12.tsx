@@ -108,7 +108,7 @@ export default function Section12() {
                                 >
                                     <span>
                                         <span className="text-1">Book a free consultation</span>
-                                        <span className="text-2">Book a free consultation</span>
+                                        <span aria-hidden="true" className="text-2">Book a free consultation</span>
                                     </span>
                                     <i>
                                         {ARROW_SVG}
