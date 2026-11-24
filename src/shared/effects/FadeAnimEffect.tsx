@@ -41,7 +41,12 @@ export default function FadeAnimEffect() {
           y,
         };
 
-        if (onScroll === "1") {
+        // Already on screen at load (e.g. hero buttons on a short laptop screen):
+        // play straight away. A scroll trigger would keep it hidden until the
+        // visitor scrolls, because its start line is 85% down the viewport.
+        const alreadyVisible = el.getBoundingClientRect().top < window.innerHeight;
+
+        if (onScroll === "1" && !alreadyVisible) {
           vars.scrollTrigger = { trigger: el, start: "top 85%" };
         }
 

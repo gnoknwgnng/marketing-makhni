@@ -1,10 +1,7 @@
 import { useEffect } from "react";
-import { reducedMotion } from "@/shared/utils/motion";
 
 export default function CharAnimEffect() {
   useEffect(() => {
-    // Reduced motion: keep the heading as plain, unsplit text.
-    if (reducedMotion()) return;
     let cancelled = false;
     let cleanup: (() => void) | null = null;
 

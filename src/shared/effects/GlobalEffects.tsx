@@ -2,7 +2,6 @@ import { useLocation } from "react-router-dom";
 import { useDataBackground } from "@/shared/hooks/useDataBackground";
 import useCollapse from "@/shared/hooks/useCollapse";
 import useImageHoverEffects from "@/shared/utils/ImageHoverEffects";
-import { reducedMotion } from "@/shared/utils/motion";
 import ParallaxEffect from "@/shared/effects/ParallaxEffect";
 import ParallaxSceneEffect from "@/shared/effects/ParallaxSceneEffect";
 import RevealTextEffect from "@/shared/effects/RevealTextEffect";
@@ -18,9 +17,6 @@ import AnimZoominEffect from "@/shared/effects/AnimZoominEffect";
 /**
  * Remount effects on route change so new page DOM is initialized.
  * SPA navigation doesn't remount MainLayout, so we key by pathname.
- *
- * When the visitor prefers reduced motion, only the non-animation helpers run
- * (data-background, collapse, ticker); scroll-driven GSAP effects are skipped.
  */
 export default function GlobalEffects() {
   const location = useLocation();
@@ -30,10 +26,6 @@ export default function GlobalEffects() {
   useDataBackground();
   useCollapse();
   useImageHoverEffects();
-
-  if (reducedMotion()) {
-    return <CarouselTickerEffect key={`carousel-ticker-${key}`} />;
-  }
 
   return (
     <>

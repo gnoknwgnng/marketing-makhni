@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { reducedMotion } from "@/shared/utils/motion";
 
 const REVEAL_SELECTOR = ".reveal-text";
 const CHAR_SELECTOR = ".split-char";
@@ -113,8 +112,6 @@ export default function RevealTextEffect() {
   const textScaleCleanupsRef = useRef<Array<() => void>>([]);
 
   useEffect(() => {
-    // Reduced motion: leave every heading as plain, unsplit text.
-    if (reducedMotion()) return;
     let mounted = true;
 
     const init = async () => {
