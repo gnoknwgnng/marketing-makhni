@@ -120,7 +120,7 @@ const POSTS: BlogPost[] = [
         category: "brand",
         author: "Team Marketing Makhni",
         date: "2026-11-22",
-        image: "/assets/imgs/brand/hero-maze.webp",
+        image: "/assets/imgs/blog/idea-logo.webp",
         imageAlt: "Marketing Makhni maze artwork",
         body: [
             { type: "p", text: "When Nike and Formula 1 come together, nobody is really selling a shoe. And nobody is really selling a logo. They're selling an identity, one that works on the track and on the street." },
@@ -146,7 +146,7 @@ const POSTS: BlogPost[] = [
         category: "content",
         author: "Samir Passi",
         date: "2026-11-09",
-        image: "/assets/imgs/blog/clarity.webp",
+        image: "/assets/imgs/blog/lightbulb-hand.webp",
         imageAlt: "A note clipped to paper reading “Clarity: more reels, less real”",
         body: [
             { type: "p", text: "My designer made a perfect post. Clean, premium, everything. He said, “Sir, this one is final. It's perfect.” I told him to delete it." },
@@ -166,7 +166,7 @@ const POSTS: BlogPost[] = [
         category: "brand",
         author: "Team Marketing Makhni",
         date: "2026-11-01",
-        image: "/assets/imgs/brand/creative-blocks.webp",
+        image: "/assets/imgs/blog/flaming-skillet.webp",
         imageAlt: "A hand holding blocks of creative tools",
         body: [
             { type: "p", text: "Ever noticed how your sabzi wala never says no to free dhaniya? You buy ₹40 of vegetables and he throws in coriander worth maybe ₹2. No loyalty card. No “download our app to unlock this offer”. No points. And somehow, you keep going back." },
@@ -194,7 +194,7 @@ const POSTS: BlogPost[] = [
         author: "Team Marketing Makhni",
         // Sort key only (keeps Ep 01 before Ep 02). Dates are hidden until the real LinkedIn dates are added.
         date: "2026-10-30",
-        image: "/assets/imgs/brand/strategy-chess.webp",
+        image: "/assets/imgs/blog/coin-stack-collage.webp",
         imageAlt: "Chess pieces on a board, Marketing Makhni strategy artwork",
         body: [
             { type: "p", text: "Ask a wedding photographer for a quote and you rarely get one number. You get three packages. A basic one. A middle one with a little more. And a premium one with everything." },
@@ -272,7 +272,7 @@ const POSTS: BlogPost[] = [
         category: "content",
         author: "Team Marketing Makhni",
         date: "2026-10-18",
-        image: "/assets/imgs/brand/footer-puzzle.webp",
+        image: "/assets/imgs/blog/fintech-hands-collage.webp",
         imageAlt: "A team on ladders fitting together a giant red puzzle",
         body: [
             { type: "p", text: "You know that one person at Garba. They learn ONE step from a reel. Then they do it for three hours straight. Full confidence. Zero variation." },
@@ -303,7 +303,7 @@ const POSTS: BlogPost[] = [
         category: "brand",
         author: "Team Marketing Makhni",
         date: "2026-10-25",
-        image: "/assets/imgs/brand/red-backdrop.webp",
+        image: "/assets/imgs/blog/binoculars-red.webp",
         imageAlt: "A deep red backdrop with soft folds of light",
         body: [
             { type: "p", text: "“2nd October ko kahan the aap?” (Where were you on 2nd October?)" },
@@ -333,7 +333,7 @@ const POSTS: BlogPost[] = [
         category: "brand",
         author: "Team Marketing Makhni",
         date: "2026-11-08",
-        image: "/assets/imgs/brand/creative-blocks.webp",
+        image: "/assets/imgs/blog/pot-imagination.webp",
         imageAlt: "A hand holding blocks of creative tools",
         body: [
             { type: "p", text: "Picture Jethalal running in, all excited: “Bapuji, I put a Diwali offer!”" },
@@ -361,7 +361,7 @@ const POSTS: BlogPost[] = [
         category: "content",
         author: "Team Marketing Makhni",
         date: "2026-11-07",
-        image: "/assets/imgs/blog/makhni-sticker.webp",
+        image: "/assets/imgs/blog/flaming-wok.webp",
         imageAlt: "A Marketing Makhni sticker on a pole",
         body: [
             { type: "p", text: "Your Diwali post is the Soan Papdi of LinkedIn." },
@@ -423,7 +423,7 @@ const POSTS: BlogPost[] = [
         category: "brand",
         author: "Team Marketing Makhni",
         date: "2026-11-19",
-        image: "/assets/imgs/brand/strategy-chess.webp",
+        image: "/assets/imgs/blog/ctrl-key.webp",
         imageAlt: "Chess pieces on a board, Marketing Makhni strategy artwork",
         body: [
             { type: "p", text: "The Finisher has finished. Your brand shouldn't." },
@@ -452,7 +452,7 @@ const POSTS: BlogPost[] = [
         category: "brand",
         author: "Team Marketing Makhni",
         date: "2026-11-17",
-        image: "/assets/imgs/brand/hero-maze.webp",
+        image: "/assets/imgs/blog/paper-airplane-imagination.webp",
         imageAlt: "Marketing Makhni maze artwork",
         body: [
             { type: "p", text: "Every time a new actor is cast as James Bond, the internet fights about it." },

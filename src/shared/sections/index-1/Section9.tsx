@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 import TeamCard1 from "@/shared/cards/TeamCard1";
-import { FOUNDERS } from "@/data/team";
+import { TEAM } from "@/data/team";
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/data/site";
 
 const ARROW_SVG = (
@@ -34,13 +34,22 @@ const REASONS = [
     },
     {
         title: "From first-time founders to a state programme",
-        text: "We led the social media strategy and produced the campaign film for the Government of Uttarakhand's Mukhyamantri Yuva Vidyarthi Manthan.",
+        text: "Social strategy and the campaign film for a state government programme.",
     },
     {
         title: "Picky, on purpose",
         text: "We filter clients so we can build brands, not just posts. We listen before we pitch.",
     },
 ];
+
+// The two people shown here: founder and co-founder.
+const LEADERS = [
+    { slug: "samir-passi", title: "Founder" },
+    { slug: "mayank-dhulia", title: "Co-Founder" },
+].flatMap(({ slug, title }) => {
+    const member = TEAM.find((m) => m.slug === slug);
+    return member?.photo ? [{ member, title }] : [];
+});
 
 export default function Section9() {
     return (
@@ -50,7 +59,7 @@ export default function Section9() {
                 data-bs-theme="dark"
                 style={{
                     backgroundImage:
-                        "linear-gradient(90deg, rgba(12,4,4,.94) 0%, rgba(12,4,4,.82) 45%, rgba(12,4,4,.55) 100%), url(/assets/imgs/team/team-together.webp)",
+                        "linear-gradient(90deg, rgba(12,4,4,.92) 0%, rgba(12,4,4,.7) 55%, rgba(12,4,4,.35) 100%), url(/assets/imgs/brand/red-backdrop.webp)",
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                     color: "#fff",
@@ -103,8 +112,8 @@ export default function Section9() {
                                         </li>
                                     ))}
                                 </ul>
-                                <div className="at-about-content pt-60">
-                                    <div className="d-flex gap-4 justify-content-center">
+                                <div className="at-about-content pt-60" style={{ maxWidth: 560 }}>
+                                    <div className="d-flex gap-4 align-items-start">
                                         {LOCATION_SVG}
                                         <div>
                                             <h6 className="fw-600">We are here</h6>
@@ -127,17 +136,17 @@ export default function Section9() {
                                 </div>
                             </div>
                         </div>
-                        <div className="col-xxl-4 ms-xxl-auto col-lg-8">
+                        <div className="col-xxl-4 ms-xxl-auto col-lg-4 col-md-8 align-self-center">
                             <div className="team-grid-wrap">
                                 <div className="row g-2">
-                                    {FOUNDERS.filter((member) => member.photo).map((member) => (
+                                    {LEADERS.map(({ member, title }) => (
                                         <TeamCard1
                                             key={member.slug}
-                                            classList="col-lg-6 col-md-6 col-sm-6"
+                                            classList="col-6"
                                             linkPost="/about"
                                             img={member.photo!}
                                             name={member.name}
-                                            position={member.role}
+                                            position={title}
                                         />
                                     ))}
                                 </div>

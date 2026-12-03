@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
 
 const ARROW_SVG = (
@@ -60,13 +59,14 @@ export default function Section7() {
                             </div>
                         </div>
                     </div>
-                    <div className="row align-items-end g-4">
+                    <div className="row align-items-stretch g-4">
                         <div className="col-lg-4 col-md-9 col-12">
-                            <div className="d-flex flex-column gap-2">
-                                <div className="at-image-hover p-relative rounded-4 overflow-hidden">
-                                    <div className="anim-zoomin">
+                            <div className="d-flex flex-column gap-2 h-100">
+                                {/* One brand tile that fills the column height */}
+                                <div className="at-image-hover p-relative rounded-4 overflow-hidden h-100" style={{ minHeight: 320 }}>
+                                    <div className="anim-zoomin h-100">
                                         <img
-                                            className="zoom-blur-image img-cover"
+                                            className="zoom-blur-image img-cover h-100"
                                             src="/assets/imgs/brand/red-backdrop.webp"
                                             alt=""
                                             width={600}
@@ -85,28 +85,6 @@ export default function Section7() {
                                         </span>
                                     </div>
                                 </div>
-                                <Link
-                                    to="/contact"
-                                    className="at-image-hover p-relative rounded-4 overflow-hidden d-block"
-                                >
-                                    <div className="anim-zoomin">
-                                        <img
-                                            className="zoom-blur-image img-cover"
-                                            src="/assets/imgs/team/marketing-chefs.webp"
-                                            alt="The Marketing Makhni team"
-                                            width={600}
-                                            height={450} loading="lazy" />
-                                    </div>
-                                    {/* Always visible (no "content" class, which only shows on hover) so touch screens see the invite too */}
-                                    <div
-                                        className="position-absolute bottom-0 start-0 end-0"
-                                        style={{ background: "linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0))" }}
-                                    >
-                                        <h6 className="common-white m-4 pt-40">
-                                            Every good dish starts with a conversation. Pull up a chair.
-                                        </h6>
-                                    </div>
-                                </Link>
                             </div>
                         </div>
                         <div className="col-xxl-6 col-lg-8 ms-auto">
@@ -114,7 +92,7 @@ export default function Section7() {
                                 <div className="col-lg-7 col-md-8 col-12">
                                     <h6 className="reveal-text neutral-800 mb-60">
                                         <RevealText>
-                                            We go beyond marketing campaigns. From building your brand foundation to scaling across digital platforms, we bring the right strategy, creative thinking and execution together to turn business ambitions into measurable progress.
+                                            From brand foundation to marketplace growth, one team handles it all.
                                         </RevealText>
                                     </h6>
                                 </div>
@@ -131,7 +109,7 @@ export default function Section7() {
                                             </h6>
                                             <div className="pt-150">
                                                 <p className="fz-font-lg mt-3 mb-0">
-                                                    From brand positioning and digital presence to performance marketing and marketplace growth.
+                                                    Brand, content, performance and marketplaces under one roof.
                                                 </p>
                                             </div>
                                         </div>
@@ -145,7 +123,7 @@ export default function Section7() {
                                             </h6>
                                             <div className="pt-150">
                                                 <p className="fz-font-lg mt-3 mb-0">
-                                                    Strategy, creativity and execution working together to move your business forward.
+                                                    From positioning and launch to ongoing optimisation, we stay with it.
                                                 </p>
                                             </div>
                                         </div>

@@ -25,11 +25,12 @@ export default function Section11({ classList = "" }: { classList?: string }) {
                         <div className="alt-faq-title-wrap mb-40">
                             <div className="rounded-4 overflow-hidden anim-zoomin">
                                 <img
-                                    src="/assets/imgs/blog/makhni-sticker.webp"
+                                    src="/assets/imgs/brand/paper-airplane-imagination.webp"
                                     width={600}
                                     height={700}
                                     className="w-100"
-                                    alt="A Marketing Makhni sticker reading &quot;Your Brand, Our Flavours&quot; on a street pole" loading="lazy" />
+                                    style={{ aspectRatio: "6 / 7", objectFit: "cover" }}
+                                    alt="A red paper airplane casting the shadow of a jet with the text Use Your Imagination" loading="lazy" />
                             </div>
                             <h6 className="mb-15 pt-50">Still hungry for answers?</h6>
                             <p className="at-faq-dec mb-35">

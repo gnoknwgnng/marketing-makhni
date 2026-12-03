@@ -1,8 +1,9 @@
+import Marquee from "react-fast-marquee";
 import { PORTFOLIO_CLIENTS } from "@/data/portfolio";
+import "./client-logos.css";
 
 // "Brands we've worked with" - client logos from src/data/portfolio.json.
-// The logos come in mixed formats (some have a white background baked in),
-// so each one sits on its own white tile to look consistent in both themes.
+// Shown as one moving line of logos.
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -32,38 +33,22 @@ export default function ClientLogos({ classList = "pt-120 pb-120" }: { classList
                         <h3 className="mb-0">Brands we&apos;ve worked with</h3>
                     </div>
                 </div>
-                <ul
-                    className="list-unstyled m-0 p-0"
-                    style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-                        gap: 12,
-                    }}
-                >
+            </div>
+            {/* Logos only, moving in one line (no tiles). The light band keeps logos with a
+                white background looking clean on the dark site. */}
+            <div className="mm-logo-strip" aria-label="Brands we have worked with">
+                <Marquee speed={45} gradient={false} pauseOnHover autoFill>
                     {PORTFOLIO_CLIENTS.map((client) => (
-                        <li
+                        <img
                             key={client.name}
-                            className="at_fade_anim"
-                            style={{
-                                display: "grid",
-                                placeItems: "center",
-                                height: 110,
-                                padding: "18px 22px",
-                                borderRadius: 14,
-                                background: client.dark ? "#1d1d1d" : "#ffffff",
-                                border: "1px solid rgba(128, 128, 128, 0.25)",
-                            }}
-                        >
-                            <img
-                                src={client.logo}
-                                alt={client.name}
-                                loading="lazy"
-                                decoding="async"
-                                style={{ maxHeight: 60, maxWidth: 130, width: "auto", height: "auto", objectFit: "contain" }}
-                            />
-                        </li>
+                            className={`mm-logo-strip__logo${client.dark ? " is-light" : ""}`}
+                            src={client.logo}
+                            alt={client.name}
+                            loading="lazy"
+                            decoding="async"
+                        />
                     ))}
-                </ul>
+                </Marquee>
             </div>
         </section>
     );

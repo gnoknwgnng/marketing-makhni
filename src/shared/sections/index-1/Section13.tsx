@@ -12,7 +12,15 @@ const ARROW_SVG = (
     </svg>
 );
 
-const BLOG_ITEMS = BLOG_POSTS.slice(0, 4).map((post) => ({
+// Latest four posts whose pictures are all different, so the row never repeats an image.
+const seenImages = new Set<string>();
+const LATEST = BLOG_POSTS.filter((post) => {
+    if (seenImages.has(post.image)) return false;
+    seenImages.add(post.image);
+    return true;
+}).slice(0, 4);
+
+const BLOG_ITEMS = LATEST.map((post) => ({
     classList: "col-lg-3 col-md-6 col-12",
     linkPost: blogLink(post),
     linkAuthor: authorProfile(post.author),

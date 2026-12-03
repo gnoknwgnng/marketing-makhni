@@ -105,8 +105,8 @@ export default function Section1() {
                         <div className="rounded-5 overflow-hidden">
                             <div className="img anim-zoomin">
                                 <img
-                                    src="/assets/imgs/brand/partnership-handshake.webp"
-                                    alt="Two people reaching to shake hands across two platforms"
+                                    src="/assets/imgs/brand/pencil-bridge.webp"
+                                    alt="A giant red pencil drawing a bridge across a gap for a small figure"
                                     width={1700}
                                     height={830}
                                     className="img-cover"

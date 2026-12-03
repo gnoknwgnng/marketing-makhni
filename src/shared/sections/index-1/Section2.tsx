@@ -38,11 +38,7 @@ export default function Section2() {
                 </div>
                 <div className="at-about-border">
                     <div className="row">
-                        <div className="col-xxl-2 col-lg-6 col-md-7 mb-md-5">
-                           
-                       
-                        </div>
-                        <div className="col-lg-1 col-md-3 col-5 align-self-end ms-auto">
+                        <div className="col-lg-1 col-md-3 col-5 align-self-end ms-auto d-none d-lg-block">
                             <div className="at-about-svg-wrap move-up">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="57" height="91" viewBox="0 0 57 91" fill="none">
                                     <path opacity="0.1" d="M0 0L56.4024 33.572V90.336L0 56.46V0Z" fill="#515151" />
@@ -56,7 +52,7 @@ export default function Section2() {
                             </div>
                         </div>
                         <div className="col-lg-12  ms-auto">
-                            <div className="at-about-thumb-wrap ml-75">
+                            <div className="at-about-thumb-wrap pt-40">
                                 <div className="row gx-80">
                                     <div className="col-lg-6 col-md-6">
                                         <div className="at-about-item anim-zoomin-wrap mb-40">
@@ -79,26 +75,16 @@ export default function Section2() {
                                             <div className="at-about-content">
                                                 <h3 className="at-about-title mb-10 at-char-animation">Creative Thinking</h3>
                                                 <p className="at-about-dec at_fade_anim">
-                                               We believe creativity is more than making things look good. It's about finding interesting ways to communicate ideas, express a brand's personality and make people feel something. It is the difference between simply being seen and actually being remembered.<br/><br/>
-
-From developing distinctive visual identities and creative concepts to producing compelling campaigns, engaging content, films, motion graphics and digital experiences, we turn ideas into expressions that give brands character. We bring together imagination, design sensibility and a clear understanding of the audience to create work that feels fresh, purposeful and unmistakably its own.<br/><br/>
-
-Whether it's a complete brand identity, a campaign that challenges the ordinary or content that sparks conversation, we approach every project with curiosity, intent and a willingness to explore what hasn't been done before.   </p>
+                                                    Creativity isn&apos;t about making things look good. It&apos;s about being remembered.
+                                                    From brand identities and campaigns to content, films, motion graphics and digital
+                                                    experiences, we give brands a character that&apos;s unmistakably their own.
+                                                </p>
                                             </div>
                                         </div>
                                     </div>
                                     <div className="col-lg-6 col-md-6">
-                                        <div className="at-about-item mb-40 d-flex flex-column gap-4">
-                                            <div className="at-about-content order-2 order-md-1">
-                                                <h3 className="at-about-title mb-10 at-char-animation">Strategy & Growth</h3>
-                                                <p className="at-about-dec at_fade_anim">
-                                                Creative ideas create possibilities, but the right strategy gives them direction and purpose. We believe meaningful growth begins with understanding how a business works, what its customers value, where the opportunities lie and what it takes to move forward.<br/><br/>
-
-We combine market intelligence, consumer understanding and commercial thinking to develop strategies that connect brand-building with business objectives. From positioning and go-to-market planning to digital marketing, performance campaigns, audience development and commerce expansion, we bring the different pieces of growth together.<br/><br/>
-
-Our approach doesn't end with planning or launching a campaign. We stay close to execution, understand what the numbers are telling us, identify what can be improved and continuously look for ways to create better outcomes. The goal is simple: help businesses build stronger market positions, reach the right people and turn opportunities into sustainable growth.  </p>
-                                            </div>
-                                            <div className="anim-zoomin-wrap order-1 order-md-2">
+                                        <div className="at-about-item anim-zoomin-wrap mb-40">
+                                            <div className="mb-35">
                                                 <div className="at-about-thumb fix anim-zoomin">
                                                     <img
                                                         data-speed=".8"
@@ -110,6 +96,15 @@ Our approach doesn't end with planning or launching a campaign. We stay close to
                                                         width={500}
                                                         height={450} loading="lazy" />
                                                 </div>
+                                            </div>
+                                            <div className="at-about-content">
+                                                <h3 className="at-about-title mb-10 at-char-animation">Strategy & Growth</h3>
+                                                <p className="at-about-dec at_fade_anim">
+                                                    Creative ideas need direction. We start with your business, your customers and where
+                                                    the real opportunities are, then connect brand-building to business goals through
+                                                    positioning, go-to-market planning, performance campaigns and commerce growth. We stay
+                                                    close to execution and the numbers, so every campaign keeps getting better.
+                                                </p>
                                             </div>
                                         </div>
                                     </div>

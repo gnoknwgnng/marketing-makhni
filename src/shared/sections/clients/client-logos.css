@@ -1,0 +1,28 @@
+/* Moving line of client logos. */
+.mm-logo-strip {
+  background: #f6f1ea;
+  padding: 26px 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+.mm-logo-strip__logo {
+  height: 56px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  margin: 0 38px;
+  border-radius: 6px;
+}
+/* Light-coloured logos are darkened so they show on the light band. */
+.mm-logo-strip__logo.is-light {
+  filter: brightness(0);
+}
+@media (max-width: 575px) {
+  .mm-logo-strip {
+    padding: 18px 0;
+  }
+  .mm-logo-strip__logo {
+    height: 40px;
+    margin: 0 22px;
+  }
+}

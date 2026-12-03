@@ -77,7 +77,7 @@ export default function Section12() {
                 <img
                     data-speed=".4"
                     className="img-cover"
-                    src="/assets/imgs/brand/footer-puzzle.webp"
+                    src="/assets/imgs/brand/pencil-bridge.webp"
                     alt="" loading="lazy" />
             </div>
             <div className="position-absolute top-0 bottom-0 start-0 end-0">
@@ -99,7 +99,7 @@ export default function Section12() {
                     <div className="row align-items-end gy-4 pb-lg-5">
                         <div className="col-lg-5 col-md-6">
                             <h2 className="common-white">
-                                Got a brand? <br /> Let&apos;s add the tadka.
+                                Let&apos;s make your brand <br /> impossible to ignore.
                             </h2>
                             <div className="d-flex flex-wrap gap-4 align-items-center pt-30">
                                 <Link
@@ -119,11 +119,10 @@ export default function Section12() {
                         </div>
                         <div className="col-lg-4 col-md-6 ms-auto text-md-end">
                             <span className="common-white fz-font-lg">
-                                [ {MOTTO} Marketing that is soft on the outside and sharp on the inside. Tell us what you&apos;re cooking at{" "}
+                                [ {MOTTO} Tell us what you are building at{" "}
                                 <a className="common-white text-decoration-underline" href={`mailto:${CONTACT_EMAIL}`}>
                                     {CONTACT_EMAIL}
-                                </a>{" "}
-                                and we&apos;ll bring the tadka. ]
+                                </a> ]
                             </span>
                         </div>
                     </div>

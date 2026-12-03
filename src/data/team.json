@@ -22,10 +22,10 @@
   {
     "slug": "mayank-dhulia",
     "name": "Mayank Dhulia",
-    "role": "Partner & Director",
-    "department": "Leadership",
+    "role": "Co-Founder",
+    "department": "Founders",
     "linkedin": "https://www.linkedin.com/in/mayank-dhulia/",
-    "isFounder": false,
+    "isFounder": true,
     "approved": true,
     "photo": "/assets/imgs/team/mayank-dhulia.jpg"
   },

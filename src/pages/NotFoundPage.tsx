@@ -112,8 +112,8 @@ export default function NotFoundPage() {
                                 <img
                                     data-speed=".8"
                                     className="img-cover"
-                                    src="/assets/imgs/blog/makhni-sticker.webp"
-                                    alt="A Marketing Makhni sticker on a pole"
+                                    src="/assets/imgs/brand/binoculars-red.webp"
+                                    alt="Hands holding vintage binoculars against a red backdrop"
                                     width={480}
                                     height={600}
                                     loading="lazy"

@@ -107,6 +107,7 @@ export default function Section1() {
                                         <h3 className="h4 card_case__studies-title">
                                             <Link to={projectLink(featured)}>
                                                 {featured.client}
+                                                {" "}
                                                 <br />
                                                 {featured.title}
                                             </Link>

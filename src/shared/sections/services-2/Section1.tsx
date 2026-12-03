@@ -42,10 +42,10 @@ export default function Section1() {
                 <img
                     className="img-cover scale-up"
                     data-speed=".4"
-                    src="/assets/imgs/brand/footer-puzzle.webp"
-                    alt="A team fitting together a giant puzzle on a red stage"
-                    width={2400}
-                    height={1443}
+                    src="/assets/imgs/brand/pencil-bridge.webp"
+                    alt="A giant red pencil drawing a bridge across a gap for a small figure"
+                    width={2048}
+                    height={1230}
                     loading="lazy"
                 />
             </div>
