@@ -2,22 +2,12 @@
   {
     "slug": "samir-passi",
     "name": "Samir Passi",
-    "role": "Founder & Director",
+    "role": "Founder",
     "department": "Founders",
     "linkedin": "https://www.linkedin.com/in/samir-passi-b7041622a/",
     "isFounder": true,
     "approved": true,
     "photo": "/assets/imgs/team/samir-passi.jpg"
-  },
-  {
-    "slug": "kanan-gangwar",
-    "name": "Kanan Gangwar",
-    "role": "Co-Founder & Director",
-    "department": "Founders",
-    "linkedin": "https://www.linkedin.com/in/kanangangwar/",
-    "isFounder": true,
-    "approved": true,
-    "photo": "/assets/imgs/team/kanan-gangwar.jpg"
   },
   {
     "slug": "mayank-dhulia",

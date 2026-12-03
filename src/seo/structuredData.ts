@@ -9,8 +9,8 @@ import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, LOGO_PATH, SITE_NAME, SITE_URL, 
 
 const ORG_ID = `${SITE_URL}/#organization`;
 
-/** Founders as listed in docs/company-research.md, with their LinkedIn profiles. */
-const FOUNDERS = ["Samir Passi", "Kanan Gangwar"];
+/** Founders listed on the site, with their LinkedIn profiles. */
+const FOUNDERS = ["Samir Passi", "Mayank Dhulia"];
 
 export function organizationJsonLd() {
     return {

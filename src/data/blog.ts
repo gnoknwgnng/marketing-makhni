@@ -36,6 +36,11 @@ export const AUTHORS: Record<string, { role: string; image: string; linkedin: st
         image: "/assets/imgs/team/samir-passi.jpg",
         linkedin: "https://www.linkedin.com/in/samir-passi-b7041622a/",
     },
+    "Mayank Dhulia": {
+        role: "Co-Founder, Marketing Makhni",
+        image: "/assets/imgs/team/mayank-dhulia.jpg",
+        linkedin: "https://www.linkedin.com/in/mayank-dhulia/",
+    },
     "Kanan Gangwar": {
         role: "Co-Founder, Marketing Makhni",
         image: "/assets/imgs/team/kanan-gangwar.jpg",

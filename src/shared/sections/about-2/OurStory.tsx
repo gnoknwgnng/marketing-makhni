@@ -1,13 +1,11 @@
 import { EXTERNAL_LINK } from "@/data/site";
 import { TEAM } from "@/data/team";
 
-// About page: where Marketing Makhni comes from, and the three people who run the kitchen.
+// About page: where Marketing Makhni comes from, and the founder and co-founder who run the kitchen.
 
 const LEADER_NOTES: Record<string, string> = {
     "samir-passi":
         "Samir founded Marketing Makhni in 2024 and keeps it cooking for founders who are just getting started. His promise: brand stories that stick like the smell of a good tadka.",
-    "kanan-gangwar":
-        "Kanan co-founded Marketing Makhni in 2024 and describes his job as “Cooking Hard”. From our own LinkedIn banner to the beer-fest standees, he wants work that doesn't just look good but sticks with you.",
     "mayank-dhulia":
         "“Helping businesses find clarity before they find growth.” Mayank brings an e-commerce and key-account background to the table, and a firm belief that most brands don’t have a marketing problem. They have a clarity problem.",
 };
